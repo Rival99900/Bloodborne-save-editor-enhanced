@@ -268,11 +268,12 @@ impl SaveData {
                 if slot.shape == SlotShape::Closed || gem.upgrade_type != UpgradeType::Gem {
                     continue;
                 }
-                let upgrade = match self.add_direct_upgrade(
+                let upgrade = match self.add_direct_upgrade_with(
                     UpgradeType::Gem,
                     gem.shape.clone(),
                     gem.effects.clone(),
                     location,
+                    true,
                 ) {
                     Ok(upgrade) => upgrade,
                     Err(error) if is_unknown_effect(&error) => {
@@ -305,11 +306,12 @@ impl SaveData {
                 step();
                 continue;
             }
-            match self.add_direct_upgrade(
+            match self.add_direct_upgrade_with(
                 upgrade.upgrade_type,
                 upgrade.shape.clone(),
                 upgrade.effects.clone(),
                 location,
+                true,
             ) {
                 Ok(_) => report.upgrades_added += 1,
                 Err(error) if is_unknown_effect(&error) => report.skipped += 1,
@@ -507,17 +509,42 @@ mod tests {
     }
 
     #[test]
-    fn unknown_effects_are_skipped_not_fatal() {
+    fn effects_from_another_save_are_kept() {
+        // Exported Gems come from a real save: numbers outside the catalogue
+        // (165624 rank 24, 231156 unknown) are imported unchanged.
         let mut save = build_save_data("testsave0");
         let data = ContainerImport {
             upgrades: vec![ImportUpgrade {
                 upgrade_type: UpgradeType::Gem,
                 shape: "Radial".into(),
-                effects: vec![165624],
+                effects: vec![165624, 231156],
             }],
             ..Default::default()
         };
         let report = save.import_container(&data, false).unwrap();
-        assert_eq!((report.skipped, report.upgrades_added), (1, 0));
+        assert_eq!((report.skipped, report.upgrades_added), (0, 1));
+        let added = save.inventory.upgrades[&UpgradeType::Gem]
+            .iter()
+            .find(|gem| gem.effects[0].0 == 165624)
+            .unwrap();
+        assert_eq!(added.effects[1].0, 231156);
+        assert!(added.effects[0].1.contains("rank 24"));
+    }
+}
+
+/// Writes the JSON of a test save for the interface tests (tests/ui):
+/// `BBSE_UI_FIXTURE=<path> cargo test --lib ui_fixture -- --ignored`.
+#[cfg(test)]
+mod ui_fixture {
+    use crate::data_handling::save::SaveData;
+    use std::path::PathBuf;
+
+    #[test]
+    #[ignore]
+    fn export() {
+        let path = std::env::var("BBSE_UI_FIXTURE").expect("BBSE_UI_FIXTURE is not set");
+        let name = std::env::var("BBSE_UI_SAVE").unwrap_or_else(|_| "testsave9".into());
+        let save = SaveData::inspect(&format!("saves/{name}"), PathBuf::from("resources")).unwrap();
+        std::fs::write(&path, serde_json::to_string(&save).unwrap()).unwrap();
     }
 }

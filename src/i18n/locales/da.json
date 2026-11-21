@@ -227,6 +227,48 @@
     "voiceMature": "Moden stemme",
     "voiceYoung": "Ung stemme"
   },
+  "customEffects": {
+    "actions": "Handlinger",
+    "delete": "Slet",
+    "edit": "Redigér",
+    "empty": "Listen er tom. Tilføj et nummer ovenfor eller et fra den åbne ædelsten eller rune.",
+    "export": "Eksportér",
+    "exported": "{{count}} effekt(er) eksporteret.",
+    "fromThisUpgrade": "Effekter på denne ædelsten eller rune, som ikke er i spillets katalog:",
+    "import": "Importér",
+    "importFailed": "Denne fil er ikke en liste over egne effekter.",
+    "imported": "{{count}} effekt(er) tilføjet.",
+    "invalidNumber": "Indtast et nummer (decimalt som 165624 eller hexadecimalt som 0x000286F8).",
+    "kind": "Type",
+    "kinds": {
+      "Gem": "Ædelsten",
+      "Rune": "Rune"
+    },
+    "lead": "Din egen liste over effektnumre, gemt på denne pc. Navngiv dem, notér hvad du så i spillet, og vælg dem i ædelstens- og rune-editorerne.",
+    "name": "Navn",
+    "notes": "Noter",
+    "number": "Nummer",
+    "observed": "Værdi set i spillet",
+    "open": "Egne effekter",
+    "save": "Gem på listen",
+    "saved": "“{{name}}” gemt.",
+    "search": "Søg i listen",
+    "source": "Effektliste",
+    "sources": {
+      "both": "Begge",
+      "custom": "Egne",
+      "game": "Spil"
+    },
+    "status": "Status",
+    "statuses": {
+      "crash": "Får spillet til at crashe",
+      "noEffect": "Ingen synlig effekt",
+      "untested": "Ikke testet",
+      "works": "Virker"
+    },
+    "title": "Egne effekter",
+    "warning": "Numre uden for spillets katalog er eksperimentelle: tag en sikkerhedskopi af gemningen og test i spillet. ✂ markerer en fjernet effekt fra spillets data, ★ en effekt fra din liste."
+  },
   "destinations": {
     "0": "Jægerens drøm",
     "1": "Sygestue på første sal",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Sikkerhedskopihistorik…",
     "clearRecent": "Ryd listen",
+    "diagnostics": "Kopiér diagnose",
+    "diagnosticsCopied": "Diagnose kopieret til udklipsholderen.",
+    "diagnosticsFailed": "Kunne ikke kopiere diagnosen.",
     "label": "Filmenu",
     "noRecent": "Ingen gemning åbnet endnu.",
     "ps4": "PS4/PS5 via FTP…",

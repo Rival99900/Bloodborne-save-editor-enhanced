@@ -227,6 +227,48 @@
     "voiceMature": "Voz Madura",
     "voiceYoung": "Voz Jovem"
   },
+  "customEffects": {
+    "actions": "Ações",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "empty": "A lista está vazia. Adiciona um número acima ou um encontrado na gema ou runa aberta.",
+    "export": "Exportar",
+    "exported": "{{count}} efeito(s) exportado(s).",
+    "fromThisUpgrade": "Efeitos desta gema ou runa que não estão no catálogo do jogo:",
+    "import": "Importar",
+    "importFailed": "Este ficheiro não é uma lista de efeitos personalizados.",
+    "imported": "{{count}} efeito(s) adicionado(s).",
+    "invalidNumber": "Introduz um número (decimal como 165624 ou hexadecimal como 0x000286F8).",
+    "kind": "Tipo",
+    "kinds": {
+      "Gem": "Gema",
+      "Rune": "Runa"
+    },
+    "lead": "A tua lista de números de efeito, guardada neste PC. Dá-lhes um nome, anota o que viste no jogo e escolhe-os nos editores de gemas e runas.",
+    "name": "Nome",
+    "notes": "Notas",
+    "number": "Número",
+    "observed": "Valor visto no jogo",
+    "open": "Efeitos personalizados",
+    "save": "Guardar na lista",
+    "saved": "«{{name}}» guardado.",
+    "search": "Procurar na lista",
+    "source": "Lista de efeitos",
+    "sources": {
+      "both": "Ambas",
+      "custom": "Personalizada",
+      "game": "Jogo"
+    },
+    "status": "Estado",
+    "statuses": {
+      "crash": "Faz o jogo falhar",
+      "noEffect": "Sem efeito visível",
+      "untested": "Não testado",
+      "works": "Funciona"
+    },
+    "title": "Efeitos personalizados",
+    "warning": "Os números fora do catálogo do jogo são experimentais: faz cópia do save e testa no jogo. ✂ marca um efeito cortado encontrado nos dados do jogo, ★ um efeito da tua lista."
+  },
   "destinations": {
     "0": "Sonho do Caçador",
     "1": "Enfermaria do primeiro andar",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Histórico de cópias…",
     "clearRecent": "Limpar a lista",
+    "diagnostics": "Copiar diagnóstico",
+    "diagnosticsCopied": "Diagnóstico copiado para a área de transferência.",
+    "diagnosticsFailed": "Não foi possível copiar o diagnóstico.",
     "label": "Menu Ficheiro",
     "noRecent": "Ainda não foi aberta nenhuma gravação.",
     "ps4": "PS4/PS5 por FTP…",

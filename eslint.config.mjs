@@ -9,7 +9,13 @@ export default [
   { ignores: ["dist/**", "src-tauri/**", "node_modules/**", "coverage/**"] },
   js.configs.recommended,
   {
-    files: ["src/**/*.{js,jsx}", "*.js", ".github/scripts/**/*.mjs"],
+    files: [
+      "src/**/*.{js,jsx}",
+      "*.js",
+      "*.mjs",
+      ".github/scripts/**/*.mjs",
+      "tests/**/*.{js,mjs}",
+    ],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",

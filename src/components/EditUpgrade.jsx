@@ -12,6 +12,8 @@ import {
 import { SaveContext } from "../context/context";
 import { ItemsContext } from "../context/itemsContext";
 import SelectSearch from "./SelectSearch";
+import CustomEffectsDialog from "./CustomEffectsDialog";
+import { buildEffectOptions, isOutsideCatalogue, unlistedEffects } from "../utils/effectOptions";
 import useDraw from "../utils/useDraw";
 import GemPresetPanel from "./GemPresetPanel";
 import ConfirmDialog from "./ConfirmDialog";
@@ -76,7 +78,12 @@ function EditUpgrade({
     duplicateUserForgePreset,
     exportUserForgePresets,
     importUserForgePresets,
+    cutEffects,
+    customEffects,
+    effectListSource,
+    setEffectListSource,
   } = useContext(ItemsContext);
+  const [customEffectsOpen, setCustomEffectsOpen] = useState(false);
   const { drawCanvas } = useDraw();
   const { setSave } = useContext(SaveContext);
   const confirmInFlightRef = useRef(false);
@@ -86,6 +93,11 @@ function EditUpgrade({
   // can still be found, re-selected, and described instead of silently going blank.
   const gemEffectCatalogById = useMemo(
     () => new Map(gemEffectCatalog.map((entry) => [Number(entry.value), entry])),
+    [gemEffectCatalog],
+  );
+
+  const gameEffectIds = useMemo(
+    () => new Set(gemEffectCatalog.map((entry) => Number(entry.value))),
     [gemEffectCatalog],
   );
 
@@ -103,6 +115,17 @@ function EditUpgrade({
     info: { rating, level, name },
     source,
   } = edited;
+  const effectOptions = useMemo(
+    () =>
+      buildEffectOptions({
+        game: gemEffectCatalog,
+        custom: customEffects.filter((entry) => entry.kind === upgrade_type),
+        cut: cutEffects,
+        source: effectListSource,
+        statusLabel: (status) => t(`customEffects.statuses.${status}`),
+      }),
+    [gemEffectCatalog, customEffects, cutEffects, effectListSource, upgrade_type, t],
+  );
   const [isConfirming, setIsConfirming] = useState(false);
   const [forgeOpen, setForgeOpen] = useState(false);
   // Escape closes the editor like Cancel; the Forge and confirmations stack above it.
@@ -205,6 +228,9 @@ function EditUpgrade({
 
       info.isStorage = isStorage;
       info.isGem = upgrade_type === "Gem";
+      // Numbers outside the game catalogue (personal library, cut effects,
+      // effects read from other saves) are written as experimental.
+      info.experimental = effects.some(([id]) => isOutsideCatalogue(id, gameEffectIds));
       const hasChanges =
         shape !== selected.shape ||
         effects.some(
@@ -454,6 +480,20 @@ function EditUpgrade({
                   {t("forge.convertTo", { subject: upgrade_type === "Gem" ? "Rune" : "Gem" })}
                 </button>
               ) : null}
+              <label className="upgrade-editor__effect-source">
+                <span>{t("customEffects.source")}</span>
+                <select
+                  value={effectListSource}
+                  onChange={(event) => setEffectListSource(event.target.value)}
+                >
+                  <option value="game">{t("customEffects.sources.game")}</option>
+                  <option value="custom">{t("customEffects.sources.custom")}</option>
+                  <option value="both">{t("customEffects.sources.both")}</option>
+                </select>
+              </label>
+              <button onClick={() => setCustomEffectsOpen(true)} disabled={isConfirming}>
+                {t("customEffects.open")}
+              </button>
               <button onClick={() => setEditScreen(false)} disabled={isConfirming}>
                 {t("forge.cancel")}
               </button>
@@ -579,7 +619,7 @@ function EditUpgrade({
                       }));
                     }}
                     selected={effectName}
-                    options={gemEffectCatalog}
+                    options={effectOptions}
                   />
                   <div className="line" aria-hidden="true" />
                 </div>
@@ -615,6 +655,13 @@ function EditUpgrade({
           </div>
         </div>
       </div>
+      {customEffectsOpen ? (
+        <CustomEffectsDialog
+          defaultKind={upgrade_type}
+          suggestions={unlistedEffects(effects, gameEffectIds)}
+          onClose={() => setCustomEffectsOpen(false)}
+        />
+      ) : null}
     </>
   );
 }

@@ -68,3 +68,6 @@ __pycache__/
 
 # Backup history created next to opened saves (v0.7.0)
 *.backups/
+tests/ui/fixtures/save.json
+test-results
+playwright-report

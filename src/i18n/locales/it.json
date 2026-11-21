@@ -227,6 +227,48 @@
     "voiceMature": "Voce matura",
     "voiceYoung": "Voce giovane"
   },
+  "customEffects": {
+    "actions": "Azioni",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "empty": "L'elenco è vuoto. Aggiungi un numero qui sopra o uno trovato sulla gemma o runa aperta.",
+    "export": "Esporta",
+    "exported": "{{count}} effetto/i esportato/i.",
+    "fromThisUpgrade": "Effetti di questa gemma o runa non presenti nel catalogo del gioco:",
+    "import": "Importa",
+    "importFailed": "Questo file non è un elenco di effetti personalizzati.",
+    "imported": "{{count}} effetto/i aggiunto/i.",
+    "invalidNumber": "Inserisci un numero (decimale come 165624 o esadecimale come 0x000286F8).",
+    "kind": "Tipo",
+    "kinds": {
+      "Gem": "Gemma",
+      "Rune": "Runa"
+    },
+    "lead": "Il tuo elenco di numeri di effetto, salvato su questo PC. Dagli un nome, annota cosa hai visto in gioco e sceglili negli editor di gemme e rune.",
+    "name": "Nome",
+    "notes": "Note",
+    "number": "Numero",
+    "observed": "Valore visto in gioco",
+    "open": "Effetti personalizzati",
+    "save": "Salva nell'elenco",
+    "saved": "“{{name}}” salvato.",
+    "search": "Cerca nell'elenco",
+    "source": "Elenco effetti",
+    "sources": {
+      "both": "Entrambi",
+      "custom": "Personalizzato",
+      "game": "Gioco"
+    },
+    "status": "Stato",
+    "statuses": {
+      "crash": "Manda in crash il gioco",
+      "noEffect": "Nessun effetto visibile",
+      "untested": "Non testato",
+      "works": "Funziona"
+    },
+    "title": "Effetti personalizzati",
+    "warning": "I numeri fuori dal catalogo del gioco sono sperimentali: fai un backup del salvataggio e prova in gioco. ✂ indica un effetto tagliato trovato nei dati del gioco, ★ un effetto del tuo elenco."
+  },
   "destinations": {
     "0": "Sogno del cacciatore",
     "1": "Clinica al primo piano",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Cronologia dei backup…",
     "clearRecent": "Svuota l’elenco",
+    "diagnostics": "Copia diagnostica",
+    "diagnosticsCopied": "Diagnostica copiata negli appunti.",
+    "diagnosticsFailed": "Impossibile copiare la diagnostica.",
     "label": "Menu File",
     "noRecent": "Nessun salvataggio aperto finora.",
     "ps4": "PS4/PS5 via FTP…",

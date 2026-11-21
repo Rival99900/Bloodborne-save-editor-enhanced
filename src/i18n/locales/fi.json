@@ -227,6 +227,48 @@
     "voiceMature": "Aikuinen ääni",
     "voiceYoung": "Nuori ääni"
   },
+  "customEffects": {
+    "actions": "Toiminnot",
+    "delete": "Poista",
+    "edit": "Muokkaa",
+    "empty": "Luettelo on tyhjä. Lisää numero yllä tai avoimesta jalokivestä tai riimusta löytynyt.",
+    "export": "Vie",
+    "exported": "{{count}} efektiä viety.",
+    "fromThisUpgrade": "Tämän jalokiven tai riimun efektit, joita ei ole pelin luettelossa:",
+    "import": "Tuo",
+    "importFailed": "Tämä tiedosto ei ole omien efektien luettelo.",
+    "imported": "{{count}} efektiä lisätty.",
+    "invalidNumber": "Anna numero (desimaali, kuten 165624, tai heksadesimaali, kuten 0x000286F8).",
+    "kind": "Tyyppi",
+    "kinds": {
+      "Gem": "Jalokivi",
+      "Rune": "Riimu"
+    },
+    "lead": "Oma luettelosi efektinumeroista tällä tietokoneella. Nimeä ne, kirjaa mitä näit pelissä ja valitse ne jalokivi- ja riimueditoreissa.",
+    "name": "Nimi",
+    "notes": "Muistiinpanot",
+    "number": "Numero",
+    "observed": "Pelissä nähty arvo",
+    "open": "Omat efektit",
+    "save": "Tallenna luetteloon",
+    "saved": "”{{name}}” tallennettu.",
+    "search": "Hae luettelosta",
+    "source": "Efektiluettelo",
+    "sources": {
+      "both": "Molemmat",
+      "custom": "Omat",
+      "game": "Peli"
+    },
+    "status": "Tila",
+    "statuses": {
+      "crash": "Kaataa pelin",
+      "noEffect": "Ei näkyvää vaikutusta",
+      "untested": "Ei testattu",
+      "works": "Toimii"
+    },
+    "title": "Omat efektit",
+    "warning": "Pelin luettelon ulkopuoliset numerot ovat kokeellisia: varmuuskopioi tallennus ja testaa pelissä. ✂ merkitsee pelin tiedoista löytynyttä poistettua efektiä, ★ omaa efektiäsi."
+  },
   "destinations": {
     "0": "Metsästäjän uni",
     "1": "Ensimmäisen kerroksen sairashuone",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Varmuuskopiohistoria…",
     "clearRecent": "Tyhjennä luettelo",
+    "diagnostics": "Kopioi vianmääritys",
+    "diagnosticsCopied": "Vianmääritys kopioitu leikepöydälle.",
+    "diagnosticsFailed": "Vianmääritystä ei voitu kopioida.",
     "label": "Tiedostovalikko",
     "noRecent": "Yhtään tallennetta ei ole vielä avattu.",
     "ps4": "PS4/PS5 FTP:n kautta…",

@@ -2,6 +2,7 @@
 
 pub(crate) mod backups;
 pub(crate) mod character;
+pub(crate) mod diagnostics;
 pub(crate) mod file;
 pub(crate) mod flags;
 pub(crate) mod ftp;

@@ -227,6 +227,48 @@
     "voiceMature": "Moden stemme",
     "voiceYoung": "Ung stemme"
   },
+  "customEffects": {
+    "actions": "Handlinger",
+    "delete": "Slett",
+    "edit": "Rediger",
+    "empty": "Listen er tom. Legg til et nummer over, eller et fra den åpne edelstenen eller runen.",
+    "export": "Eksporter",
+    "exported": "{{count}} effekt(er) eksportert.",
+    "fromThisUpgrade": "Effekter på denne edelstenen eller runen som ikke er i spillets katalog:",
+    "import": "Importer",
+    "importFailed": "Denne filen er ikke en liste over egne effekter.",
+    "imported": "{{count}} effekt(er) lagt til.",
+    "invalidNumber": "Skriv inn et nummer (desimalt som 165624 eller heksadesimalt som 0x000286F8).",
+    "kind": "Type",
+    "kinds": {
+      "Gem": "Edelsten",
+      "Rune": "Rune"
+    },
+    "lead": "Din egen liste over effektnumre, lagret på denne PC-en. Gi dem navn, noter hva du så i spillet, og velg dem i edelstens- og runeredigeringen.",
+    "name": "Navn",
+    "notes": "Notater",
+    "number": "Nummer",
+    "observed": "Verdi sett i spillet",
+    "open": "Egne effekter",
+    "save": "Lagre i listen",
+    "saved": "«{{name}}» lagret.",
+    "search": "Søk i listen",
+    "source": "Effektliste",
+    "sources": {
+      "both": "Begge",
+      "custom": "Egne",
+      "game": "Spill"
+    },
+    "status": "Status",
+    "statuses": {
+      "crash": "Får spillet til å krasje",
+      "noEffect": "Ingen synlig effekt",
+      "untested": "Ikke testet",
+      "works": "Fungerer"
+    },
+    "title": "Egne effekter",
+    "warning": "Numre utenfor spillets katalog er eksperimentelle: ta sikkerhetskopi av lagringen og test i spillet. ✂ markerer en fjernet effekt fra spillets data, ★ en effekt fra listen din."
+  },
   "destinations": {
     "0": "Jegerens drøm",
     "1": "Sykerom i første etasje",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Sikkerhetskopihistorikk…",
     "clearRecent": "Tøm listen",
+    "diagnostics": "Kopier diagnose",
+    "diagnosticsCopied": "Diagnose kopiert til utklippstavlen.",
+    "diagnosticsFailed": "Kunne ikke kopiere diagnosen.",
     "label": "Filmeny",
     "noRecent": "Ingen lagring åpnet ennå.",
     "ps4": "PS4/PS5 via FTP…",

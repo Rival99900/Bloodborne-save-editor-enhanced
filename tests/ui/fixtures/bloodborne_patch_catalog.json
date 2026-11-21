@@ -1,0 +1,294 @@
+{
+  "title_ids": ["CUSA00207", "CUSA00900"],
+  "revision": "0b364df6211f508ebda83b5a86fb68c103258730",
+  "file_pattern": "userdata00*",
+  "patches": [
+    {
+      "id": "CUSA00207-001",
+      "name": "Max Blood Stone Shard (Must Have 1 in inventory or Storage)",
+      "kind": "quantity",
+      "item_name": "Blood Stone Shard",
+      "codes": "80010004 B80B0040\n18000004 000003E7\n80020004 B80B0040\n18000004 000003E7"
+    },
+    {
+      "id": "CUSA00207-002",
+      "name": "Max Twin Blood Stone Shards (Must Have 1 in inventory or Storage)",
+      "kind": "quantity",
+      "item_name": "Twin Blood Stone Shards",
+      "codes": "80010004 C20B0040\n18000004 000003E7\n80020004 C20B0040\n18000004 000003E7"
+    },
+    {
+      "id": "CUSA00207-003",
+      "name": "Max Blood Stone Chunk (Must Have 1 in inventory or Storage)",
+      "kind": "quantity",
+      "item_name": "Blood Stone Chunk",
+      "codes": "80010004 CC0B0040\n18000004 000003E7\n80020004 CC0B0040\n18000004 000003E7"
+    },
+    {
+      "id": "CUSA00207-004",
+      "name": "Max Blood Rock (Must Have 1 in inventory or Storage)",
+      "kind": "quantity",
+      "item_name": "Blood Rock",
+      "codes": "80010004 D60B0040\n18000004 000003E7\n80020004 D60B0040\n18000004 000003E7"
+    },
+    {
+      "id": "CUSA00207-005",
+      "name": "Chikage+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Chikage",
+      "codes": "80010004 80841E00\n28000000 001E8868\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-006",
+      "name": "Blade of Mercy+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Blade of Mercy",
+      "codes": "80010004 00093D00\n28000000 003D0CE8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-007",
+      "name": "Hunter Axe+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Hunter Axe",
+      "codes": "80010004 404B4C00\n28000000 004C4F28\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-008",
+      "name": "Burial Blade+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Burial Blade",
+      "codes": "80010004 E0D14D00\n28000000 004DD5C8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-009",
+      "name": "Hunter Blunderbuss+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Hunter Blunderbuss",
+      "codes": "80010004 808D5B00\n28000000 005B9168\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-010",
+      "name": "Ludwig’s Rifle+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Ludwig's Rifle",
+      "codes": "80010004 20145D00\n28000000 005D1808\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-011",
+      "name": "Saw Cleaver+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Saw Cleaver",
+      "codes": "80010004 C0CF6A00\n28000000 006AD3A8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-012",
+      "name": "Saw Spear+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Saw Spear",
+      "codes": "80010004 60566C00\n28000000 006C5A48\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-013",
+      "name": "Kirkhammer+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Kirkhammer",
+      "codes": "80010004 00127A00\n28000000 007A15E8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-014",
+      "name": "Ludwig’s Holy Blade+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Ludwig's Holy Blade",
+      "codes": "80010004 A0987B00\n28000000 007B9C88\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-015",
+      "name": "Beast Claw+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Beast Claw",
+      "codes": "80010004 40548900\n28000000 00895828\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-016",
+      "name": "Cannon+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Cannon",
+      "codes": "80010004 C0E1E400\n28000000 00E4E5A8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-017",
+      "name": "Rosmarinus+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Rosmarinus",
+      "codes": "80010004 80A81201\n28000000 0112AC68\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-018",
+      "name": "Flamesprayer+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Flamesprayer",
+      "codes": "80010004 202F1401\n28000000 01143308\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-019",
+      "name": "Wooden Shield (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Wooden Shield",
+      "codes": "80010004 C0EA2101\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-020",
+      "name": "Loch Shield (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Loch Shield",
+      "codes": "80010004 60712301\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-021",
+      "name": "Hunter’s Torch+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Hunter's Torch",
+      "codes": "80010004 002D3101\n28000000 013130E8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-022",
+      "name": "Torch (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Torch",
+      "codes": "80010004 A0B33201\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-023",
+      "name": "Threaded Cane+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Threaded Cane",
+      "codes": "80010004 80B14F01\n28000000 014FB568\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-024",
+      "name": "Beasthunter Saif+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Beasthunter Saif",
+      "codes": "80010004 C0F35E01\n28000000 015EF7A8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-025",
+      "name": "Beast Cutter+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Beast Cutter",
+      "codes": "80010004 00366E01\n28000000 016E39E8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-026",
+      "name": "Amygdalan Arm+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Amygdalan Arm",
+      "codes": "80010004 40787D01\n28000000 017D7C28\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-027",
+      "name": "Holy Moonlight Sword+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Holy Moonlight Sword",
+      "codes": "80010004 80BA8C01\n28000000 018CBE68\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-028",
+      "name": "Rakuyo+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Rakuyo",
+      "codes": "80010004 C0FC9B01\n28000000 019C00A8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-029",
+      "name": "Boom Hammer+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Boom Hammer",
+      "codes": "80010004 003FAB01\n28000000 01AB42E8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-030",
+      "name": "Bloodletter+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Bloodletter",
+      "codes": "80010004 4081BA01\n28000000 01BA8528\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-031",
+      "name": "Church Pick+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Church Pick",
+      "codes": "80010004 80C3C901\n28000000 01C9C768\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-032",
+      "name": "Whirligig Saw+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Whirligig Saw",
+      "codes": "80010004 C005D901\n28000000 01D909A8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-033",
+      "name": "Simon’s Bowblade+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Simon's Bowblade",
+      "codes": "80010004 0048E801\n28000000 01E84BE8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-034",
+      "name": "Gatling Gun+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Gatling Gun",
+      "codes": "80010004 408AF701\n28000000 01F78E28\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-035",
+      "name": "Fist of Gratia+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Fist of Gratia",
+      "codes": "80010004 80CC0602\n28000000 0206D068\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-036",
+      "name": "Church Cannon+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Church Cannon",
+      "codes": "80010004 C00E1602\n28000000 021612A8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-037",
+      "name": "Piercing Rifle+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Piercing Rifle",
+      "codes": "80010004 00512502\n28000000 022554E8\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-038",
+      "name": "Kos Parasite+10 (Must be +0)",
+      "kind": "weapon",
+      "item_name": "Kos Parasite",
+      "codes": "80010004 80D54302\n28000000 0243D968\n28000010 0000003F\n28000018 0000003F\n28000020 0000003F\n28000028 0000003F\n28000030 0000003F"
+    },
+    {
+      "id": "CUSA00207-039",
+      "name": "Revered Great One Coldblood (Converts amount of Great One Coldblood, must have one Great One Coldblood in inventory)",
+      "kind": "coldblood",
+      "item_name": "Revered Great One Coldblood (Converts amount of Great One Coldblood, must have one Great One Coldblood in inventory)",
+      "codes": "80010004 380600B0\n08000000 0000003A\n92000000 00000004\n08000000 0000003A"
+    },
+    {
+      "id": "CUSA00207-040",
+      "name": "Guidance Rune Tier 3 (Converts Tier 1 to Tier 3, must have Guidance Rune Tier 1 in inventory)",
+      "kind": "guidance",
+      "item_name": "Guidance Rune Tier 3 (Converts Tier 1 to Tier 3, must have Guidance Rune Tier 1 in inventory)",
+      "codes": "80010004 40960180\n08000000 00000042\n80010004 08691100\n08000000 0000000A\n80010004 40960180\n08000000 00000042"
+    },
+    {
+      "id": "CUSA00207-041",
+      "name": "Isz Glitch Cure (Fixes Isz Glitch, character may or may not be affected by Isz Glitch)",
+      "kind": "isz",
+      "item_name": "Isz Glitch Cure (Fixes Isz Glitch, character may or may not be affected by Isz Glitch)",
+      "codes": "80010008 03000000\n05000100 00000000\n92000000 00000DD1\nD8000000 020130FF\nD8000000 0103C0FF\n08000001 00000030\nD8000000 0100C0FF\n08000001 000000FF"
+    }
+  ]
+}

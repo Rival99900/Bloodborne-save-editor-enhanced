@@ -4,6 +4,7 @@ pub mod backups;
 pub mod bosses;
 pub mod catalogs;
 pub mod constants;
+pub mod effects;
 pub mod enums;
 pub mod file;
 pub mod inventory;

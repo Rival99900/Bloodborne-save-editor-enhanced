@@ -227,6 +227,48 @@
     "voiceMature": "Mature Voice",
     "voiceYoung": "Young Voice"
   },
+  "customEffects": {
+    "actions": "Actions",
+    "delete": "Delete",
+    "edit": "Edit",
+    "empty": "The list is empty. Add a number above, or one found on the open Gem or Rune.",
+    "export": "Export",
+    "exported": "{{count}} effect(s) exported.",
+    "fromThisUpgrade": "Effects of this Gem or Rune that are not in the game catalogue:",
+    "import": "Import",
+    "importFailed": "This file is not a custom effects list.",
+    "imported": "{{count}} effect(s) added.",
+    "invalidNumber": "Enter a number (decimal like 165624, or hexadecimal like 0x000286F8).",
+    "kind": "Type",
+    "kinds": {
+      "Gem": "Gem",
+      "Rune": "Rune"
+    },
+    "lead": "Your own list of effect numbers, kept on this PC. Name them, note what you saw in game, and pick them in the Gem and Rune editors.",
+    "name": "Name",
+    "notes": "Notes",
+    "number": "Number",
+    "observed": "Value seen in game",
+    "open": "Custom effects",
+    "save": "Save to the list",
+    "saved": "“{{name}}” saved.",
+    "search": "Search the list",
+    "source": "Effect list",
+    "sources": {
+      "both": "Both",
+      "custom": "Custom",
+      "game": "Game"
+    },
+    "status": "Status",
+    "statuses": {
+      "crash": "Crashes the game",
+      "noEffect": "No visible effect",
+      "untested": "Not tested",
+      "works": "Works"
+    },
+    "title": "Custom effects",
+    "warning": "Numbers outside the game catalogue are experimental: back up the save and test in game. ✂ marks a cut effect found in the game data, ★ an effect from your list."
+  },
   "destinations": {
     "0": "Hunter's Dream",
     "1": "1st Floor Sickroom",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Backup history…",
     "clearRecent": "Clear the list",
+    "diagnostics": "Copy diagnostics",
+    "diagnosticsCopied": "Diagnostics copied to the clipboard.",
+    "diagnosticsFailed": "Could not copy the diagnostics.",
     "label": "File menu",
     "noRecent": "No save opened yet.",
     "ps4": "PS4/PS5 over FTP…",

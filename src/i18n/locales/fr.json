@@ -227,6 +227,48 @@
     "voiceMature": "Voix mature",
     "voiceYoung": "Voix jeune"
   },
+  "customEffects": {
+    "actions": "Actions",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "empty": "La liste est vide. Ajoute un numéro au-dessus, ou un numéro trouvé sur la gemme ou la rune ouverte.",
+    "export": "Exporter",
+    "exported": "{{count}} effet(s) exporté(s).",
+    "fromThisUpgrade": "Effets de cette gemme ou rune absents du catalogue du jeu :",
+    "import": "Importer",
+    "importFailed": "Ce fichier n'est pas une liste d'effets custom.",
+    "imported": "{{count}} effet(s) ajouté(s).",
+    "invalidNumber": "Entre un numéro (décimal comme 165624, ou hexadécimal comme 0x000286F8).",
+    "kind": "Type",
+    "kinds": {
+      "Gem": "Gemme",
+      "Rune": "Rune"
+    },
+    "lead": "Ta liste de numéros d'effets, gardée sur ce PC. Donne-leur un nom, note ce que tu as vu en jeu, et choisis-les dans les éditeurs de gemmes et de runes.",
+    "name": "Nom",
+    "notes": "Notes",
+    "number": "Numéro",
+    "observed": "Valeur vue en jeu",
+    "open": "Effets custom",
+    "save": "Ajouter à la liste",
+    "saved": "« {{name}} » enregistré.",
+    "search": "Chercher dans la liste",
+    "source": "Liste d'effets",
+    "sources": {
+      "both": "Les deux",
+      "custom": "Custom",
+      "game": "Jeu"
+    },
+    "status": "Statut",
+    "statuses": {
+      "crash": "Fait planter le jeu",
+      "noEffect": "Aucun effet visible",
+      "untested": "Pas testé",
+      "works": "Fonctionne"
+    },
+    "title": "Effets custom",
+    "warning": "Les numéros hors catalogue du jeu sont expérimentaux : sauvegarde avant et teste en jeu. ✂ marque un effet coupé trouvé dans les données du jeu, ★ un effet de ta liste."
+  },
   "destinations": {
     "0": "Rêve du chasseur",
     "1": "Infirmerie du 1er étage",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Historique des sauvegardes…",
     "clearRecent": "Vider la liste",
+    "diagnostics": "Copier le diagnostic",
+    "diagnosticsCopied": "Diagnostic copié dans le presse-papiers.",
+    "diagnosticsFailed": "Impossible de copier le diagnostic.",
     "label": "Menu Fichier",
     "noRecent": "Aucune sauvegarde ouverte pour l’instant.",
     "ps4": "PS4/PS5 via FTP…",

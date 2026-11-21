@@ -227,6 +227,48 @@
     "voiceMature": "Reife Stimme",
     "voiceYoung": "Junge Stimme"
   },
+  "customEffects": {
+    "actions": "Aktionen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "empty": "Die Liste ist leer. Füge oben eine Nummer hinzu oder eine vom geöffneten Edelstein bzw. der Rune.",
+    "export": "Exportieren",
+    "exported": "{{count}} Effekt(e) exportiert.",
+    "fromThisUpgrade": "Effekte dieses Edelsteins oder dieser Rune, die nicht im Spielkatalog stehen:",
+    "import": "Importieren",
+    "importFailed": "Diese Datei ist keine Liste eigener Effekte.",
+    "imported": "{{count}} Effekt(e) hinzugefügt.",
+    "invalidNumber": "Gib eine Nummer ein (dezimal wie 165624 oder hexadezimal wie 0x000286F8).",
+    "kind": "Typ",
+    "kinds": {
+      "Gem": "Edelstein",
+      "Rune": "Rune"
+    },
+    "lead": "Deine eigene Liste von Effektnummern, auf diesem PC gespeichert. Benenne sie, notiere, was du im Spiel gesehen hast, und wähle sie in den Edelstein- und Runen-Editoren.",
+    "name": "Name",
+    "notes": "Notizen",
+    "number": "Nummer",
+    "observed": "Im Spiel gesehener Wert",
+    "open": "Eigene Effekte",
+    "save": "In die Liste speichern",
+    "saved": "„{{name}}“ gespeichert.",
+    "search": "Liste durchsuchen",
+    "source": "Effektliste",
+    "sources": {
+      "both": "Beide",
+      "custom": "Eigene",
+      "game": "Spiel"
+    },
+    "status": "Status",
+    "statuses": {
+      "crash": "Bringt das Spiel zum Absturz",
+      "noEffect": "Keine sichtbare Wirkung",
+      "untested": "Nicht getestet",
+      "works": "Funktioniert"
+    },
+    "title": "Eigene Effekte",
+    "warning": "Nummern außerhalb des Spielkatalogs sind experimentell: Sichere den Spielstand und teste im Spiel. ✂ markiert einen gestrichenen Effekt aus den Spieldaten, ★ einen Effekt aus deiner Liste."
+  },
   "destinations": {
     "0": "Traum des Jägers",
     "1": "Krankenzimmer, 1. Stock",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Sicherungsverlauf…",
     "clearRecent": "Liste leeren",
+    "diagnostics": "Diagnose kopieren",
+    "diagnosticsCopied": "Diagnose in die Zwischenablage kopiert.",
+    "diagnosticsFailed": "Diagnose konnte nicht kopiert werden.",
     "label": "Dateimenü",
     "noRecent": "Noch kein Speicherstand geöffnet.",
     "ps4": "PS4/PS5 über FTP…",

@@ -227,6 +227,48 @@
     "voiceMature": "Volwassen stem",
     "voiceYoung": "Jonge stem"
   },
+  "customEffects": {
+    "actions": "Acties",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "empty": "De lijst is leeg. Voeg hierboven een nummer toe, of een nummer van de geopende edelsteen of rune.",
+    "export": "Exporteren",
+    "exported": "{{count}} effect(en) geëxporteerd.",
+    "fromThisUpgrade": "Effecten van deze edelsteen of rune die niet in de spelcatalogus staan:",
+    "import": "Importeren",
+    "importFailed": "Dit bestand is geen lijst met eigen effecten.",
+    "imported": "{{count}} effect(en) toegevoegd.",
+    "invalidNumber": "Voer een nummer in (decimaal zoals 165624 of hexadecimaal zoals 0x000286F8).",
+    "kind": "Type",
+    "kinds": {
+      "Gem": "Edelsteen",
+      "Rune": "Rune"
+    },
+    "lead": "Je eigen lijst met effectnummers, bewaard op deze pc. Geef ze een naam, noteer wat je in het spel zag en kies ze in de edelsteen- en runeneditors.",
+    "name": "Naam",
+    "notes": "Notities",
+    "number": "Nummer",
+    "observed": "Waarde gezien in het spel",
+    "open": "Eigen effecten",
+    "save": "Opslaan in de lijst",
+    "saved": "‘{{name}}’ opgeslagen.",
+    "search": "Zoeken in de lijst",
+    "source": "Effectenlijst",
+    "sources": {
+      "both": "Beide",
+      "custom": "Eigen",
+      "game": "Spel"
+    },
+    "status": "Status",
+    "statuses": {
+      "crash": "Laat het spel crashen",
+      "noEffect": "Geen zichtbaar effect",
+      "untested": "Niet getest",
+      "works": "Werkt"
+    },
+    "title": "Eigen effecten",
+    "warning": "Nummers buiten de spelcatalogus zijn experimenteel: maak een back-up van de save en test in het spel. ✂ markeert een geschrapt effect uit de spelgegevens, ★ een effect uit je lijst."
+  },
   "destinations": {
     "0": "Jagersdroom",
     "1": "Ziekenkamer op de eerste verdieping",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Back-upgeschiedenis…",
     "clearRecent": "Lijst wissen",
+    "diagnostics": "Diagnose kopiëren",
+    "diagnosticsCopied": "Diagnose naar het klembord gekopieerd.",
+    "diagnosticsFailed": "Kan de diagnose niet kopiëren.",
     "label": "Bestandsmenu",
     "noRecent": "Nog geen opslag geopend.",
     "ps4": "PS4/PS5 via FTP…",

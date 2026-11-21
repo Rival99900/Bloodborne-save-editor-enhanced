@@ -227,6 +227,48 @@
     "voiceMature": "Mogen röst",
     "voiceYoung": "Ung röst"
   },
+  "customEffects": {
+    "actions": "Åtgärder",
+    "delete": "Ta bort",
+    "edit": "Redigera",
+    "empty": "Listan är tom. Lägg till ett nummer ovan eller ett från den öppna ädelstenen eller runan.",
+    "export": "Exportera",
+    "exported": "{{count}} effekt(er) exporterade.",
+    "fromThisUpgrade": "Effekter på den här ädelstenen eller runan som inte finns i spelets katalog:",
+    "import": "Importera",
+    "importFailed": "Den här filen är inte en lista med egna effekter.",
+    "imported": "{{count}} effekt(er) tillagda.",
+    "invalidNumber": "Ange ett nummer (decimalt som 165624 eller hexadecimalt som 0x000286F8).",
+    "kind": "Typ",
+    "kinds": {
+      "Gem": "Ädelsten",
+      "Rune": "Runa"
+    },
+    "lead": "Din egen lista med effektnummer, sparad på den här datorn. Namnge dem, anteckna vad du såg i spelet och välj dem i ädelstens- och runredigerarna.",
+    "name": "Namn",
+    "notes": "Anteckningar",
+    "number": "Nummer",
+    "observed": "Värde sett i spelet",
+    "open": "Egna effekter",
+    "save": "Spara i listan",
+    "saved": "”{{name}}” sparad.",
+    "search": "Sök i listan",
+    "source": "Effektlista",
+    "sources": {
+      "both": "Båda",
+      "custom": "Egna",
+      "game": "Spel"
+    },
+    "status": "Status",
+    "statuses": {
+      "crash": "Kraschar spelet",
+      "noEffect": "Ingen synlig effekt",
+      "untested": "Inte testad",
+      "works": "Fungerar"
+    },
+    "title": "Egna effekter",
+    "warning": "Nummer utanför spelets katalog är experimentella: säkerhetskopiera sparfilen och testa i spelet. ✂ markerar en borttagen effekt ur spelets data, ★ en effekt från din lista."
+  },
   "destinations": {
     "0": "Jägarens dröm",
     "1": "Sjukrum på första våningen",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Säkerhetskopieringshistorik…",
     "clearRecent": "Töm listan",
+    "diagnostics": "Kopiera diagnostik",
+    "diagnosticsCopied": "Diagnostik kopierad till urklipp.",
+    "diagnosticsFailed": "Det gick inte att kopiera diagnostiken.",
     "label": "Filmeny",
     "noRecent": "Ingen sparning öppnad än.",
     "ps4": "PS4/PS5 via FTP…",

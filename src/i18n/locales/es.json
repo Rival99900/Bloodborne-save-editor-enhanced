@@ -227,6 +227,48 @@
     "voiceMature": "Voz madura",
     "voiceYoung": "Voz joven"
   },
+  "customEffects": {
+    "actions": "Acciones",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "empty": "La lista está vacía. Añade un número arriba o uno encontrado en la gema o runa abierta.",
+    "export": "Exportar",
+    "exported": "{{count}} efecto(s) exportado(s).",
+    "fromThisUpgrade": "Efectos de esta gema o runa que no están en el catálogo del juego:",
+    "import": "Importar",
+    "importFailed": "Este archivo no es una lista de efectos personalizados.",
+    "imported": "{{count}} efecto(s) añadido(s).",
+    "invalidNumber": "Introduce un número (decimal como 165624 o hexadecimal como 0x000286F8).",
+    "kind": "Tipo",
+    "kinds": {
+      "Gem": "Gema",
+      "Rune": "Runa"
+    },
+    "lead": "Tu lista de números de efecto, guardada en este PC. Ponles nombre, anota lo que viste en el juego y elígelos en los editores de gemas y runas.",
+    "name": "Nombre",
+    "notes": "Notas",
+    "number": "Número",
+    "observed": "Valor visto en el juego",
+    "open": "Efectos personalizados",
+    "save": "Guardar en la lista",
+    "saved": "«{{name}}» guardado.",
+    "search": "Buscar en la lista",
+    "source": "Lista de efectos",
+    "sources": {
+      "both": "Ambas",
+      "custom": "Personalizada",
+      "game": "Juego"
+    },
+    "status": "Estado",
+    "statuses": {
+      "crash": "Bloquea el juego",
+      "noEffect": "Sin efecto visible",
+      "untested": "Sin probar",
+      "works": "Funciona"
+    },
+    "title": "Efectos personalizados",
+    "warning": "Los números fuera del catálogo del juego son experimentales: haz copia de la partida y prueba en el juego. ✂ marca un efecto recortado de los datos del juego, ★ un efecto de tu lista."
+  },
   "destinations": {
     "0": "Sueño del cazador",
     "1": "Enfermería de la primera planta",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Historial de copias…",
     "clearRecent": "Vaciar la lista",
+    "diagnostics": "Copiar diagnóstico",
+    "diagnosticsCopied": "Diagnóstico copiado al portapapeles.",
+    "diagnosticsFailed": "No se pudo copiar el diagnóstico.",
     "label": "Menú Archivo",
     "noRecent": "Todavía no se ha abierto ningún guardado.",
     "ps4": "PS4/PS5 por FTP…",

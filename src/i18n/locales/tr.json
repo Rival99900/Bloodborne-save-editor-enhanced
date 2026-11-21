@@ -227,6 +227,48 @@
     "voiceMature": "Olgun ses",
     "voiceYoung": "Genç ses"
   },
+  "customEffects": {
+    "actions": "İşlemler",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "empty": "Liste boş. Yukarıdan bir numara ekle ya da açık mücevher veya ründe bulunanı.",
+    "export": "Dışa aktar",
+    "exported": "{{count}} efekt dışa aktarıldı.",
+    "fromThisUpgrade": "Bu mücevher veya rünün oyun kataloğunda olmayan efektleri:",
+    "import": "İçe aktar",
+    "importFailed": "Bu dosya bir özel efekt listesi değil.",
+    "imported": "{{count}} efekt eklendi.",
+    "invalidNumber": "Bir numara gir (165624 gibi ondalık veya 0x000286F8 gibi onaltılık).",
+    "kind": "Tür",
+    "kinds": {
+      "Gem": "Mücevher",
+      "Rune": "Rün"
+    },
+    "lead": "Bu bilgisayarda tutulan kendi efekt numarası listen. Onlara ad ver, oyunda gördüğünü not al ve mücevher ile rün düzenleyicilerinde seç.",
+    "name": "Ad",
+    "notes": "Notlar",
+    "number": "Numara",
+    "observed": "Oyunda görülen değer",
+    "open": "Özel efektler",
+    "save": "Listeye kaydet",
+    "saved": "“{{name}}” kaydedildi.",
+    "search": "Listede ara",
+    "source": "Efekt listesi",
+    "sources": {
+      "both": "İkisi",
+      "custom": "Özel",
+      "game": "Oyun"
+    },
+    "status": "Durum",
+    "statuses": {
+      "crash": "Oyunu çökertiyor",
+      "noEffect": "Görünür etki yok",
+      "untested": "Test edilmedi",
+      "works": "Çalışıyor"
+    },
+    "title": "Özel efektler",
+    "warning": "Oyun kataloğu dışındaki numaralar deneyseldir: kaydı yedekle ve oyunda dene. ✂ oyun verilerinde bulunan kesilmiş bir efekti, ★ listendeki bir efekti gösterir."
+  },
   "destinations": {
     "0": "Avcının Rüyası",
     "1": "Birinci Kat Hasta Odası",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Yedek geçmişi…",
     "clearRecent": "Listeyi temizle",
+    "diagnostics": "Tanılamayı kopyala",
+    "diagnosticsCopied": "Tanılama panoya kopyalandı.",
+    "diagnosticsFailed": "Tanılama kopyalanamadı.",
     "label": "Dosya menüsü",
     "noRecent": "Henüz kayıt açılmadı.",
     "ps4": "FTP ile PS4/PS5…",

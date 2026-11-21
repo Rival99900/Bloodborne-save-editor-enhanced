@@ -1,0 +1,130 @@
+/* v0.8.0: custom effect lists (game / custom / both) and the personal library. */
+.upgrade-editor__effect-source,
+.direct-upgrade-builder__source {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+
+  select {
+    min-height: 2.2rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid rgba(226, 195, 125, 0.4);
+    background: rgba(14, 14, 16, 0.9);
+    border-radius: 0.22rem;
+    color: var(--color-text);
+    font: inherit;
+  }
+}
+
+.direct-upgrade-builder__source {
+  margin-bottom: 0.6rem;
+}
+
+.custom-effects-backdrop {
+  z-index: calc(var(--z-dialog) + 20);
+}
+
+.bulk-dialog.custom-effects {
+  grid-template-rows: auto;
+  width: min(62rem, 94vw);
+  overflow: auto;
+}
+
+.custom-effects__form {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  align-items: end;
+
+  label {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    min-height: 2.2rem;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid rgba(226, 195, 125, 0.35);
+    background: rgba(8, 8, 10, 0.9);
+    border-radius: 0.2rem;
+    color: var(--color-text);
+    font: inherit;
+  }
+}
+
+.custom-effects__notes {
+  grid-column: span 2;
+}
+
+.custom-effects__list {
+  max-height: 18rem;
+  overflow: auto;
+
+  small {
+    opacity: 0.7;
+  }
+}
+
+.custom-effects__note {
+  display: block;
+}
+
+.custom-effects__actions {
+  display: flex;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.custom-effects__status {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid rgba(226, 195, 125, 0.35);
+  border-radius: 1rem;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.custom-effects__status--works {
+  border-color: rgba(120, 190, 120, 0.7);
+}
+
+.custom-effects__status--noEffect {
+  border-color: rgba(170, 170, 170, 0.6);
+}
+
+.custom-effects__status--crash {
+  border-color: rgba(220, 90, 80, 0.8);
+}
+
+.custom-effects .bulk-dialog__header button {
+  white-space: nowrap;
+}
+
+.custom-effects .bulk-dialog__inline input[type="search"] {
+  flex: 1;
+  min-height: 2.2rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid rgba(226, 195, 125, 0.35);
+  background: rgba(8, 8, 10, 0.9);
+  border-radius: 0.2rem;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
+.custom-effects__list table {
+  width: 100%;
+
+  th,
+  td {
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+}

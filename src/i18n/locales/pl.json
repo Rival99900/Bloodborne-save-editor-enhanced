@@ -227,6 +227,48 @@
     "voiceMature": "Dojrzały głos",
     "voiceYoung": "Młody głos"
   },
+  "customEffects": {
+    "actions": "Akcje",
+    "delete": "Usuń",
+    "edit": "Edytuj",
+    "empty": "Lista jest pusta. Dodaj numer powyżej lub znaleziony na otwartym klejnocie lub runie.",
+    "export": "Eksportuj",
+    "exported": "Wyeksportowano efekty: {{count}}.",
+    "fromThisUpgrade": "Efekty tego klejnotu lub runy spoza katalogu gry:",
+    "import": "Importuj",
+    "importFailed": "Ten plik nie jest listą własnych efektów.",
+    "imported": "Dodano efekty: {{count}}.",
+    "invalidNumber": "Podaj numer (dziesiętny, np. 165624, lub szesnastkowy, np. 0x000286F8).",
+    "kind": "Typ",
+    "kinds": {
+      "Gem": "Klejnot",
+      "Rune": "Runa"
+    },
+    "lead": "Twoja lista numerów efektów, zapisana na tym komputerze. Nazwij je, zanotuj, co widzisz w grze, i wybieraj je w edytorach klejnotów i run.",
+    "name": "Nazwa",
+    "notes": "Notatki",
+    "number": "Numer",
+    "observed": "Wartość widziana w grze",
+    "open": "Własne efekty",
+    "save": "Zapisz na liście",
+    "saved": "Zapisano „{{name}}”.",
+    "search": "Szukaj na liście",
+    "source": "Lista efektów",
+    "sources": {
+      "both": "Obie",
+      "custom": "Własna",
+      "game": "Gra"
+    },
+    "status": "Status",
+    "statuses": {
+      "crash": "Zawiesza grę",
+      "noEffect": "Brak widocznego efektu",
+      "untested": "Nie testowano",
+      "works": "Działa"
+    },
+    "title": "Własne efekty",
+    "warning": "Numery spoza katalogu gry są eksperymentalne: zrób kopię zapisu i sprawdź w grze. ✂ oznacza wycięty efekt z danych gry, ★ efekt z twojej listy."
+  },
   "destinations": {
     "0": "Sen tropiciela",
     "1": "Izba chorych, pierwsze piętro",
@@ -294,6 +336,9 @@
   "fileMenu": {
     "backups": "Historia kopii zapasowych…",
     "clearRecent": "Wyczyść listę",
+    "diagnostics": "Kopiuj diagnostykę",
+    "diagnosticsCopied": "Diagnostykę skopiowano do schowka.",
+    "diagnosticsFailed": "Nie udało się skopiować diagnostyki.",
     "label": "Menu Plik",
     "noRecent": "Nie otwarto jeszcze żadnego zapisu.",
     "ps4": "PS4/PS5 przez FTP…",

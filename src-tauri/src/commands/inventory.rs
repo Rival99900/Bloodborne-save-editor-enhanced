@@ -148,6 +148,7 @@ pub(crate) fn add_direct_upgrade(
     shape: String,
     effect_ids: Vec<u32>,
     is_storage: bool,
+    experimental: Option<bool>,
     state_save: tauri::State<MutexSave>,
 ) -> Result<Value, String> {
     let mut save_option = state_save
@@ -164,7 +165,13 @@ pub(crate) fn add_direct_upgrade(
         Location::Inventory
     };
     let upgrade = save
-        .add_direct_upgrade(upgrade_type, shape, effect_ids, location)
+        .add_direct_upgrade_with(
+            upgrade_type,
+            shape,
+            effect_ids,
+            location,
+            experimental.unwrap_or(false),
+        )
         .map_err(|error| error.to_string())?;
 
     Ok(json!({

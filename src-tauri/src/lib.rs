@@ -126,6 +126,8 @@ pub fn run() -> Result<(), Box<dyn Error>> {
         })
         .invoke_handler(tauri::generate_handler![
             commands::window::show_main_window,
+            commands::diagnostics::append_log,
+            commands::diagnostics::log_location,
             commands::patches::bloodborne_patch_catalog,
             commands::patches::preview_bloodborne_patches,
             commands::patches::apply_bloodborne_patches,
@@ -139,6 +141,7 @@ pub fn run() -> Result<(), Box<dyn Error>> {
             commands::file::return_items,
             commands::file::return_gem_effects,
             commands::file::return_rune_effects,
+            commands::file::return_cut_effects,
             commands::inventory::transform_item,
             commands::upgrades::transform_upgrade,
             commands::character::edit_stat,

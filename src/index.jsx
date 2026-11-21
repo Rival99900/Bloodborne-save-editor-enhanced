@@ -4,6 +4,9 @@ import "./index.css";
 import App from "./App";
 import { LocalizationProvider } from "./i18n/localization";
 import { invoke } from "@tauri-apps/api/core";
+import { installDiagnostics } from "./utils/diagnostics";
+
+installDiagnostics();
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

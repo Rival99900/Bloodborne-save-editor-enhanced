@@ -4,6 +4,7 @@ import { SaveContext } from "../../context/context";
 import { ItemsContext } from "../../context/itemsContext";
 import SearchAllitems from "../../components/SearchAllitems";
 import SelectSearch from "../../components/SelectSearch";
+import { buildEffectOptions, isOutsideCatalogue } from "../../utils/effectOptions";
 import DarkSelect from "../../components/DarkSelect";
 import { useLocalization } from "../../i18n/localization";
 
@@ -31,7 +32,14 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasDirectUpgradeCapacity, setHasDirectUpgradeCapacity] = useState(null);
   const { setSave } = useContext(SaveContext);
-  const { gemEffectCatalog, runeEffects } = useContext(ItemsContext);
+  const {
+    gemEffectCatalog,
+    runeEffects,
+    cutEffects,
+    customEffects,
+    effectListSource,
+    setEffectListSource,
+  } = useContext(ItemsContext);
   const { t } = useLocalization();
   const destinationLabel = isStorage ? t("sidebar.storage") : t("sidebar.inventory");
 
@@ -47,9 +55,22 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
       })),
     [catalog, t],
   );
+  const gameEffectIds = useMemo(
+    () => new Set(gemEffectCatalog.map((entry) => Number(entry.value))),
+    [gemEffectCatalog],
+  );
   const effectOptions = useMemo(
-    () => (catalog === "gem" ? gemEffectCatalog : runeEffects),
-    [catalog, gemEffectCatalog, runeEffects],
+    () =>
+      buildEffectOptions({
+        game: catalog === "gem" ? gemEffectCatalog : runeEffects,
+        custom: customEffects.filter(
+          (entry) => entry.kind === (catalog === "gem" ? "Gem" : "Rune"),
+        ),
+        cut: cutEffects,
+        source: effectListSource,
+        statusLabel: (status) => t(`customEffects.statuses.${status}`),
+      }),
+    [catalog, gemEffectCatalog, runeEffects, customEffects, cutEffects, effectListSource, t],
   );
   // Equipment can now be inserted into a verified free storage slot as well
   // as into the main inventory. The backend still rejects unsupported or full
@@ -156,6 +177,9 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
           shape,
           effectIds,
           isStorage,
+          experimental: effectIds.some(
+            (id) => id !== NO_EFFECT_ID && isOutsideCatalogue(id, gameEffectIds),
+          ),
         });
         return result.save;
       });
@@ -266,6 +290,17 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
               aria-label={t("inventory.directUpgradeBuilder")}
             >
               <p className="inventory-dialog__notice">{t("inventory.directUpgradeNotice")}</p>
+              <label className="direct-upgrade-builder__source">
+                <span>{t("customEffects.source")}</span>
+                <select
+                  value={effectListSource}
+                  onChange={(event) => setEffectListSource(event.target.value)}
+                >
+                  <option value="game">{t("customEffects.sources.game")}</option>
+                  <option value="custom">{t("customEffects.sources.custom")}</option>
+                  <option value="both">{t("customEffects.sources.both")}</option>
+                </select>
+              </label>
               <div className="direct-upgrade-builder__effects">
                 {effects.map((effect, index) => (
                   <label key={index}>

@@ -25,6 +25,8 @@ import {
   rememberRecentFile,
 } from "./utils/recentFiles";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
+import packageInfo from "../package.json";
+import { buildDiagnostics } from "./utils/diagnostics";
 
 function UnsavedChangesDialog({ onSave, onDiscard, onCancel, saving }) {
   const { t } = useLocalization();
@@ -145,7 +147,7 @@ function buildRevisionSummary(baseline, current) {
 }
 
 function App() {
-  const { t } = useLocalization();
+  const { t, language } = useLocalization();
   const [save, setSaveState] = useState(null);
   const [loading, setLoading] = useState(false);
   const [saveName, setSaveName] = useState("");
@@ -153,6 +155,29 @@ function App() {
   const [currentFile, setCurrentFile] = useState(null);
   const [recentFiles, setRecentFiles] = useState(readRecentFiles);
   const [toolDialog, setToolDialog] = useState(null);
+  // Short confirmation shown at the bottom of the window (toast).
+  const [toast, setToast] = useState("");
+  const toastTimer = useRef(null);
+  const showToast = useCallback((text) => {
+    setToast(text);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), 3500);
+  }, []);
+
+  async function copyDiagnostics() {
+    try {
+      const text = await buildDiagnostics({
+        version: packageInfo.version,
+        language,
+        saveName,
+      });
+      await navigator.clipboard.writeText(text);
+      showToast(t("fileMenu.diagnosticsCopied"));
+    } catch (error) {
+      console.error("Unable to copy the diagnostics.", error);
+      showToast(t("fileMenu.diagnosticsFailed"));
+    }
+  }
   const pendingOpenRef = useRef(null);
   const [saveStatusKey, setSaveStatusKey] = useState("");
   const [isDirty, setIsDirty] = useState(false);
@@ -605,6 +630,11 @@ function App() {
   return (
     <div className="App App--comfortable">
       <UpdateModal />
+      {toast ? (
+        <p className="app-toast" role="status">
+          {toast}
+        </p>
+      ) : null}
       {openSaveDialog === "discard" ? (
         <SaveFlowDialog
           eyebrow={t("unsaved.eyebrow")}
@@ -754,6 +784,7 @@ function App() {
               onBackups={() => setToolDialog("backups")}
               onPs4={() => setToolDialog("ps4")}
               onShortcuts={() => setToolDialog("shortcuts")}
+              onDiagnostics={copyDiagnostics}
             />
           }
         />

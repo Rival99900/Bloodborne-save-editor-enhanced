@@ -11,6 +11,7 @@ function FileMenu({
   onBackups,
   onPs4,
   onShortcuts,
+  onDiagnostics,
 }) {
   const { t } = useLocalization();
   const [open, setOpen] = useState(false);
@@ -99,6 +100,14 @@ function FileMenu({
             onClick={run(onShortcuts)}
           >
             {t("fileMenu.shortcuts")}
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            className="file-menu__item"
+            onClick={run(onDiagnostics)}
+          >
+            {t("fileMenu.diagnostics")}
           </button>
         </div>
       ) : null}

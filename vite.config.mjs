@@ -10,6 +10,8 @@ export default defineConfig({
     // older WebKitGTK of some Linux distributions reads it too.
     cssTarget: ["chrome105", "safari15"],
   },
+  // Playwright specs live in tests/ui and run with `npm run test:ui`.
+  test: { exclude: ["**/node_modules/**", "tests/ui/**"] },
   server: {
     watch: {
       ignored: ["**/src-tauri/**"],

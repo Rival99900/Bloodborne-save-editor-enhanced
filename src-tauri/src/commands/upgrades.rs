@@ -68,6 +68,15 @@ pub(crate) fn edit_effect(
             .get(&effect_id)
             .is_some();
 
+    // Cut and custom effects (Gem Forge / Rune Forge library) are sent with
+    // "experimental": true; numbers we can name are always accepted.
+    let experimental = info
+        .get("experimental")
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    let is_known_effect = is_known_effect
+        || crate::data_handling::effects::describe_unlisted(new_effect_id).is_some()
+        || (experimental && new_effect_id != 0);
     if !is_known_effect {
         return Err(format!(
             "This effect identifier is not valid for a {}.",

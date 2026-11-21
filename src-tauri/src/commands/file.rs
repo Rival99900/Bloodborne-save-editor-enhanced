@@ -138,3 +138,19 @@ pub(crate) fn read_text_document(path: String) -> Result<String, String> {
 pub(crate) fn write_text_document(path: String, contents: String) -> Result<(), String> {
     std::fs::write(&path, contents).map_err(|error| error.to_string())
 }
+
+/// Cut Gem and Rune effects (Argagaes' 1.09 research) for the effect lists:
+/// number -> name, rating, level and note, like return_gem_effects.
+#[tauri::command]
+pub(crate) fn return_cut_effects() -> Value {
+    let map: serde_json::Map<String, Value> = crate::data_handling::effects::cut_effect_list()
+        .into_iter()
+        .map(|(id, info)| {
+            (
+                id.to_string(),
+                serde_json::to_value(info).unwrap_or(Value::Null),
+            )
+        })
+        .collect();
+    Value::Object(map)
+}
