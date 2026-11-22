@@ -7,14 +7,8 @@
   font-family: var(--font-ui);
   font-size: 0.78rem;
 
-  select {
-    min-height: 2.2rem;
-    padding: 0.25rem 0.5rem;
-    border: 1px solid rgba(226, 195, 125, 0.4);
-    background: rgba(14, 14, 16, 0.9);
-    border-radius: 0.22rem;
-    color: var(--color-text);
-    font: inherit;
+  .dark-select {
+    min-width: 9rem;
   }
 }
 
@@ -44,8 +38,7 @@
     font-size: 0.75rem;
   }
 
-  input,
-  select {
+  input {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
@@ -127,4 +120,36 @@
     text-align: left;
     vertical-align: middle;
   }
+}
+
+.bulk-dialog.custom-effects {
+  position: relative;
+}
+
+.custom-effects__header {
+  padding-right: 3rem;
+
+  h2 {
+    margin: 0 0 0.3rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.custom-effects__suggestions {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.effect-source-select {
+  min-width: 9rem;
+}
+
+.custom-effects__form .dark-select {
+  width: 100%;
+  min-width: 0;
 }

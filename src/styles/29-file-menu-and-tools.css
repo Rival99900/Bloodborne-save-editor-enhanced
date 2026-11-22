@@ -144,3 +144,38 @@
   display: flex;
   gap: 0.4rem;
 }
+
+/* Recent save with its own remove button. */
+.file-menu__recent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem;
+
+  .file-menu__item {
+    min-width: 0;
+  }
+}
+
+.file-menu__forget {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba(230, 191, 112, 0.6);
+    background: rgba(197, 155, 84, 0.18);
+    color: var(--color-text);
+    outline: none;
+  }
+}

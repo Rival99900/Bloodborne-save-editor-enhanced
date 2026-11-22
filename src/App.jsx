@@ -781,6 +781,7 @@ function App() {
                 })
               }
               onClearRecent={() => setRecentFiles(clearRecentFiles())}
+              onForgetRecent={(entry) => setRecentFiles(forgetRecentFile(entry.path))}
               onBackups={() => setToolDialog("backups")}
               onPs4={() => setToolDialog("ps4")}
               onShortcuts={() => setToolDialog("shortcuts")}

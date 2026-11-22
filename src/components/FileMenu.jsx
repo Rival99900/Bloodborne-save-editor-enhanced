@@ -8,6 +8,7 @@ function FileMenu({
   hasPath,
   onOpenRecent,
   onClearRecent,
+  onForgetRecent,
   onBackups,
   onPs4,
   onShortcuts,
@@ -57,17 +58,28 @@ function FileMenu({
             <p className="file-menu__empty">{t("fileMenu.noRecent")}</p>
           ) : (
             recentFiles.map((entry) => (
-              <button
-                key={entry.path}
-                type="button"
-                role="menuitem"
-                className="file-menu__item"
-                title={entry.path}
-                onClick={run(() => onOpenRecent(entry))}
-              >
-                <span>{entry.name}</span>
-                <small>{entry.remote ? `PS4 · ${entry.remote.path}` : entry.path}</small>
-              </button>
+              <div key={entry.path} className="file-menu__recent">
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="file-menu__item"
+                  title={entry.path}
+                  onClick={run(() => onOpenRecent(entry))}
+                >
+                  <span>{entry.name}</span>
+                  <small>{entry.remote ? `PS4 · ${entry.remote.path}` : entry.path}</small>
+                </button>
+                {/* Removes one entry; the menu stays open. */}
+                <button
+                  type="button"
+                  className="file-menu__forget"
+                  aria-label={t("fileMenu.forgetRecent", { name: entry.name })}
+                  title={t("fileMenu.forgetRecent", { name: entry.name })}
+                  onClick={() => onForgetRecent(entry)}
+                >
+                  ×
+                </button>
+              </div>
             ))
           )}
           {recentFiles.length ? (

@@ -292,14 +292,16 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
               <p className="inventory-dialog__notice">{t("inventory.directUpgradeNotice")}</p>
               <label className="direct-upgrade-builder__source">
                 <span>{t("customEffects.source")}</span>
-                <select
+                <DarkSelect
+                  className="effect-source-select"
+                  ariaLabel={t("customEffects.source")}
                   value={effectListSource}
-                  onChange={(event) => setEffectListSource(event.target.value)}
-                >
-                  <option value="game">{t("customEffects.sources.game")}</option>
-                  <option value="custom">{t("customEffects.sources.custom")}</option>
-                  <option value="both">{t("customEffects.sources.both")}</option>
-                </select>
+                  onChange={setEffectListSource}
+                  options={["game", "custom", "both"].map((value) => ({
+                    value,
+                    label: t(`customEffects.sources.${value}`),
+                  }))}
+                />
               </label>
               <div className="direct-upgrade-builder__effects">
                 {effects.map((effect, index) => (

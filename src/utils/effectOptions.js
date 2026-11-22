@@ -62,8 +62,11 @@ export function isOutsideCatalogue(value, gameIds) {
 }
 
 /** Effects of an upgrade that are not in the game catalogue (to add to the library). */
+// One entry per number: a Gem can carry the same effect in several slots.
 export function unlistedEffects(effects = [], gameIds) {
+  const seen = new Set();
   return effects
     .filter(([value]) => isOutsideCatalogue(value, gameIds))
-    .map(([value, label]) => ({ value: Number(value), label }));
+    .map(([value, label]) => ({ value: Number(value), label }))
+    .filter((entry) => !seen.has(entry.value) && seen.add(entry.value));
 }

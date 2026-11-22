@@ -12,6 +12,7 @@ import {
 import { SaveContext } from "../context/context";
 import { ItemsContext } from "../context/itemsContext";
 import SelectSearch from "./SelectSearch";
+import DarkSelect from "./DarkSelect";
 import CustomEffectsDialog from "./CustomEffectsDialog";
 import { buildEffectOptions, isOutsideCatalogue, unlistedEffects } from "../utils/effectOptions";
 import useDraw from "../utils/useDraw";
@@ -482,14 +483,16 @@ function EditUpgrade({
               ) : null}
               <label className="upgrade-editor__effect-source">
                 <span>{t("customEffects.source")}</span>
-                <select
+                <DarkSelect
+                  className="effect-source-select"
+                  ariaLabel={t("customEffects.source")}
                   value={effectListSource}
-                  onChange={(event) => setEffectListSource(event.target.value)}
-                >
-                  <option value="game">{t("customEffects.sources.game")}</option>
-                  <option value="custom">{t("customEffects.sources.custom")}</option>
-                  <option value="both">{t("customEffects.sources.both")}</option>
-                </select>
+                  onChange={setEffectListSource}
+                  options={["game", "custom", "both"].map((value) => ({
+                    value,
+                    label: t(`customEffects.sources.${value}`),
+                  }))}
+                />
               </label>
               <button onClick={() => setCustomEffectsOpen(true)} disabled={isConfirming}>
                 {t("customEffects.open")}

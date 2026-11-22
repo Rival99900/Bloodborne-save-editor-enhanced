@@ -3,6 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import * as dialog from "@tauri-apps/plugin-dialog";
 import { useLocalization } from "../i18n/localization";
 import useDialogFocus from "../utils/useDialogFocus";
+import DarkSelect from "./DarkSelect";
 
 const SETTINGS_KEY = "bloodborne-save-editor.ps4-ftp.v1";
 // Default FTP ports: GoldHEN on PS4, etaHEN on PS5 (ftpsrv uses 2121 too).
@@ -404,22 +405,18 @@ function Ps4Dialog({ current, dirty, onOpenRemote, onClose }) {
               </span>
             </div>
             {saveFolders.length > 1 ? (
-              <div className="ps4-dialog__folders" role="group" aria-label={t("ps4.saves")}>
+              <label className="ps4-dialog__folders ps4-dialog__folders--select">
                 <span>{t("ps4.saves")}</span>
-                {saveFolders.map((folder) => (
-                  <button
-                    key={folder}
-                    type="button"
-                    title={folder}
-                    aria-pressed={folder === settings.dir}
-                    className={`control-button control-button--quiet ${folder === settings.dir ? "is-active" : ""}`}
-                    disabled={busy}
-                    onClick={() => browse(folder)}
-                  >
-                    {folder.split("/").filter(Boolean).slice(-2).join("/")}
-                  </button>
-                ))}
-              </div>
+                <DarkSelect
+                  className="ps4-dialog__folder-select"
+                  ariaLabel={t("ps4.saves")}
+                  disabled={busy}
+                  placeholder={t("ps4.pickFolder", { count: saveFolders.length })}
+                  value={saveFolders.includes(settings.dir) ? settings.dir : ""}
+                  options={saveFolders.map((folder) => ({ value: folder, label: folder }))}
+                  onChange={(folder) => browse(folder)}
+                />
+              </label>
             ) : saveFolders.length === 1 && saveFolders[0] !== settings.dir ? (
               <div className="ps4-dialog__folders">
                 <button

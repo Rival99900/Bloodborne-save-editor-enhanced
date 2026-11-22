@@ -1,6 +1,7 @@
 import { useContext, useMemo, useState } from "react";
 import * as dialog from "@tauri-apps/plugin-dialog";
 import { ItemsContext } from "../context/itemsContext";
+import DarkSelect from "./DarkSelect";
 import {
   CUSTOM_EFFECT_KINDS,
   CUSTOM_EFFECT_STATUSES,
@@ -45,8 +46,9 @@ function CustomEffectsDialog({ defaultKind = "Gem", suggestions = [], onClose })
           .includes(needle),
     );
   }, [customEffects, filter]);
-  const known = new Set(customEffects.map((entry) => `${entry.kind}|${entry.value}`));
-  const pending = suggestions.filter((entry) => !known.has(`${defaultKind}|${entry.value}`));
+  // Numbers already in the library are no longer suggested.
+  const known = new Set(customEffects.map((entry) => Number(entry.value)));
+  const pending = suggestions.filter((entry) => !known.has(Number(entry.value)));
 
   function submit(event) {
     event.preventDefault();
@@ -103,37 +105,43 @@ function CustomEffectsDialog({ defaultKind = "Gem", suggestions = [], onClose })
         aria-labelledby="custom-effects-title"
         ref={dialogRef}
       >
-        <header className="bulk-dialog__header">
-          <div>
-            <h2 id="custom-effects-title">{t("customEffects.title")}</h2>
-            <p>{t("customEffects.lead")}</p>
-          </div>
-          <button type="button" className="control-button control-button--quiet" onClick={onClose}>
-            {t("forge.close")}
-          </button>
+        <button
+          type="button"
+          className="inventory-dialog__close custom-effects__close"
+          onClick={onClose}
+          aria-label={t("forge.close")}
+          title={t("forge.close")}
+        >
+          ×
+        </button>
+        <header className="custom-effects__header">
+          <h2 id="custom-effects-title">{t("customEffects.title")}</h2>
+          <p>{t("customEffects.lead")}</p>
         </header>
 
         {pending.length ? (
-          <div className="bulk-dialog__preview">
-            <p>{t("customEffects.fromThisUpgrade")}</p>
-            {pending.map((entry) => (
-              <button
-                key={entry.value}
-                type="button"
-                className="control-button control-button--quiet"
-                onClick={() =>
+          <label className="custom-effects__suggestions">
+            <span>{t("customEffects.fromThisUpgrade")}</span>
+            <DarkSelect
+              ariaLabel={t("customEffects.fromThisUpgrade")}
+              placeholder={t("customEffects.pickSuggestion", { count: pending.length })}
+              value=""
+              options={pending.map((entry) => ({
+                value: entry.value,
+                label: `${hex(entry.value)} · ${entry.label}`,
+              }))}
+              onChange={(value) => {
+                const entry = pending.find((item) => String(item.value) === String(value));
+                if (entry)
                   setForm({
                     ...EMPTY_FORM,
                     kind: defaultKind,
                     value: String(entry.value),
                     name: entry.label,
-                  })
-                }
-              >
-                {hex(entry.value)} · {entry.label}
-              </button>
-            ))}
-          </div>
+                  });
+              }}
+            />
+          </label>
         ) : null}
 
         <form className="custom-effects__form" onSubmit={submit}>
@@ -164,29 +172,27 @@ function CustomEffectsDialog({ defaultKind = "Gem", suggestions = [], onClose })
           </label>
           <label>
             <span>{t("customEffects.kind")}</span>
-            <select
+            <DarkSelect
+              ariaLabel={t("customEffects.kind")}
               value={form.kind}
-              onChange={(event) => setForm({ ...form, kind: event.target.value })}
-            >
-              {CUSTOM_EFFECT_KINDS.map((kind) => (
-                <option key={kind} value={kind}>
-                  {t(`customEffects.kinds.${kind}`)}
-                </option>
-              ))}
-            </select>
+              onChange={(kind) => setForm({ ...form, kind })}
+              options={CUSTOM_EFFECT_KINDS.map((kind) => ({
+                value: kind,
+                label: t(`customEffects.kinds.${kind}`),
+              }))}
+            />
           </label>
           <label>
             <span>{t("customEffects.status")}</span>
-            <select
+            <DarkSelect
+              ariaLabel={t("customEffects.status")}
               value={form.status}
-              onChange={(event) => setForm({ ...form, status: event.target.value })}
-            >
-              {CUSTOM_EFFECT_STATUSES.map((name) => (
-                <option key={name} value={name}>
-                  {t(`customEffects.statuses.${name}`)}
-                </option>
-              ))}
-            </select>
+              onChange={(status) => setForm({ ...form, status })}
+              options={CUSTOM_EFFECT_STATUSES.map((name) => ({
+                value: name,
+                label: t(`customEffects.statuses.${name}`),
+              }))}
+            />
           </label>
           <label className="custom-effects__notes">
             <span>{t("customEffects.notes")}</span>

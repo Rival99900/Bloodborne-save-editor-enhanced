@@ -143,3 +143,14 @@
     text-decoration: underline;
   }
 }
+
+/* Several Apollo folders: one dropdown instead of a row of buttons. */
+.ps4-dialog__folders--select {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+
+  .ps4-dialog__folder-select {
+    width: 100%;
+    min-width: 0;
+  }
+}

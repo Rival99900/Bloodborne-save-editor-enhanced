@@ -59,7 +59,9 @@ test("custom effect lists: library, cut effects and experimental add", async ({ 
   await page.getByRole("button", { name: "Add an item" }).click();
   await page.locator('.inventory-dialog__controls [aria-label="Catalog"]').first().click();
   await page.locator('[role="option"]', { hasText: "Blood Gems" }).click();
-  await expect(page.locator(".direct-upgrade-builder__source select")).toHaveValue("custom");
+  await expect(page.locator(".direct-upgrade-builder__source .dark-select__trigger")).toContainText(
+    "Custom",
+  );
 
   const first = page.locator(".direct-upgrade-builder__effects .select-search input").first();
   await first.click();
@@ -73,5 +75,21 @@ test("custom effect lists: library, cut effects and experimental add", async ({ 
   const add = calls.find(([name]) => name === "add_direct_upgrade");
   expect(add?.[1]).toMatchObject({ upgradeType: "Gem", experimental: true });
   expect(add?.[1].effectIds[0]).toBe(165624);
+  expect(errors).toEqual([]);
+});
+
+test("recent saves can be removed one by one", async ({ page }) => {
+  const errors = await openEditor(page, "en", {
+    "bloodborne-save-editor.recent-files.v1": JSON.stringify([
+      { path: "D:/a/userdata0001", name: "userdata0001", openedAt: 2 },
+      { path: "D:/a/userdata0002", name: "userdata0002", openedAt: 1 },
+    ]),
+  });
+  await page.locator(".file-menu__trigger").click();
+  const before = await page.locator(".file-menu__recent").count();
+  await page.getByRole("button", { name: "Remove userdata0002 from the list" }).click();
+  await expect(page.locator(".file-menu__recent")).toHaveCount(before - 1);
+  await expect(page.locator(".file-menu__panel")).toContainText("userdata0001");
+  await expect(page.locator(".file-menu__panel")).not.toContainText("userdata0002");
   expect(errors).toEqual([]);
 });
