@@ -181,6 +181,54 @@
     "storage": "Magazyn",
     "title": "Wolne miejsca"
   },
+  "chalices": {
+    "all": "Wszystkie",
+    "altar": "Ołtarz {{slot}}",
+    "altars": "Ołtarze",
+    "assign": "Umieść na ołtarzu {{slot}}",
+    "assigned": "{{glyph}} jest teraz na ołtarzu {{slot}}.",
+    "catalogue": "Katalog lochów",
+    "categories": {
+      "bloodgems": "Krwawe klejnoty",
+      "equipment": "Ekwipunek",
+      "farming": "Echa i materiały",
+      "research": "Mapy badawcze",
+      "research_crash": "Zgłoszone awarie",
+      "testing": "Testy i wycięta zawartość"
+    },
+    "categoryFilter": "Kategorie",
+    "count": "Lochy: {{count}}",
+    "countLimited": "Pokazano {{shown}} z {{count}} lochów: zawęź wyszukiwanie",
+    "crashAccept": "Rozumiem: ta mapa według zgłoszeń zawiesza grę. Mam kopię.",
+    "credit": "Katalog i układ ołtarzy: bloodborne-save-editor-tool od Argagaes i Chalice Editor od Noxde (GPL-3.0). Opisy to notatki społeczności po angielsku.",
+    "empty": "Pusty",
+    "emptyHint": "Brak lochu",
+    "favorite": "Ulubiony: {{glyph}}",
+    "findGlyph": "Sprawdź",
+    "glyph": "Glif",
+    "glyphFound": "Znaleziono „{{glyph}}” w katalogu.",
+    "glyphPlaceholder": "Wpisz glif (np. cummmfpk)",
+    "glyphUnknown": "„{{glyph}}” nie ma w katalogu: edytor nie zbuduje lochu z samego glifu.",
+    "lead": "Umieść znany loch na jednym z sześciu ołtarzy Snu Łowcy. Zapisywane są tylko wpisy z katalogu: 458 lochów oraz 145 map badawczych, które według zgłoszeń zawieszają grę.",
+    "onlyFavorites": "Tylko ulubione ({{count}})",
+    "pick": "Wybierz loch z listy albo sprawdź glif.",
+    "researchNotice": "Mapy badawcze i testowe powstały z lochu testowego z innymi identyfikatorami mapy. Ich działanie nie jest sprawdzone.",
+    "rewardFilter": "Nagroda",
+    "rewards": {
+      "echoes": "Echa krwi",
+      "gems": "Klejnoty",
+      "lost": "Zagubiona broń",
+      "materials": "Materiały",
+      "uncanny": "Niesamowita broń"
+    },
+    "search": "Szukaj glifu lub nagrody",
+    "selection": "Wybrany loch",
+    "showCrashes": "Pokaż zgłoszone awarie",
+    "target": "Ołtarz {{slot}}",
+    "title": "Ołtarze kielichów",
+    "unlisted": "Spoza katalogu",
+    "unsupported": "Ten zapis nie ma obsługiwanego układu ołtarzy."
+  },
   "character": {
     "playtimeHours": "Godziny",
     "playtimeMinutes": "Minuty",
@@ -333,6 +381,20 @@
     "shape": "Kształt",
     "slots": "Gniazda klejnotów",
     "unavailable": "Ta operacja nie ma porównywalnych udostępnionych pól. Może zmieniać dane, które nie są tu wyświetlane."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Wywnioskowane",
+      "tested": "Sprawdzone w grze",
+      "untested": "Nie testowano"
+    },
+    "levelHelp": {
+      "inferred": "Wywnioskowane z porównań zapisów, nigdy nie sprawdzone osobno.",
+      "tested": "Sprawdzone w grze na prawdziwym zapisie.",
+      "untested": "Nigdy nie sprawdzone w grze."
+    },
+    "notice": "Ten zapis nie jest w pełni sprawdzony w grze. Zachowaj kopię i przetestuj przed dalszą grą.",
+    "title": "Eksperymentalne"
   },
   "fileMenu": {
     "backups": "Historia kopii zapasowych…",
@@ -529,6 +591,66 @@
     "title": "Zweryfikowane efekty i zestawy własne",
     "unableToApply": "Nie można zastosować tej zmiany."
   },
+  "hex": {
+    "bit": "bit {{mask}}: {{state}}",
+    "bytes": "bajtów",
+    "errors": {
+      "length": "Zapisz od 1 do 256 bajtów naraz.",
+      "offset": "To przesunięcie wykracza poza zapis.",
+      "pattern": "Podaj dwie cyfry szesnastkowe na bajt, np. 40 F0 FF FF.",
+      "range": "Te bajty wychodzą poza koniec zapisu.",
+      "structure": "Odrzucono: z tymi bajtami edytor nie odczyta zapisu albo przedmioty pojawiłyby się lub zniknęły. Nic nie zapisano.",
+      "unchanged": "Te bajty już są w zapisie."
+    },
+    "field": "Przejdź do znanego pola",
+    "fields": {
+      "lamp": "Lampa",
+      "shortcut": "Skrót",
+      "username": "Imię łowcy"
+    },
+    "found": "Znaleziono pod {{offset}}.",
+    "goTo": "Przejdź",
+    "lead": "Przeglądaj cały zapis, szukaj wzorca bajtów i zapisuj surowe bajty. Znane obszary są pokolorowane.",
+    "legend": "Legenda",
+    "modes": {
+      "hex": "Bajty hex",
+      "text": "Tekst"
+    },
+    "next": "Następny",
+    "notFound": "Nie znaleziono wzorca.",
+    "notice": "Surowe bajty mogą uszkodzić zapis. Zapis jest odrzucany, gdy edytor nie może już odczytać zapisu albo gdy przedmioty pojawiają się lub znikają; każdy zapis można cofnąć.",
+    "off": "wyłączony",
+    "offset": "Przesunięcie",
+    "on": "włączony",
+    "pageDown": "Następna strona",
+    "pageUp": "Poprzednia strona",
+    "patternMode": "Tryb wyszukiwania",
+    "previous": "Poprzedni",
+    "region": "Przejdź do obszaru",
+    "regions": {
+      "altar": "Ołtarz",
+      "altarFlags": "Postęp ołtarza",
+      "appearance": "Wygląd",
+      "character": "Postać i statystyki",
+      "equipment": "Wpisy ekwipunku",
+      "flags": "Flagi zdarzeń",
+      "header": "Nagłówek",
+      "inventory": "Ekwipunek",
+      "keyItems": "Przedmioty kluczowe",
+      "storage": "Magazyn",
+      "upgrades": "Klejnoty i runy"
+    },
+    "search": "Szukany wzorzec",
+    "title": "Edytor szesnastkowy",
+    "unknownZone": "Nierozpoznany",
+    "value": "Bajt",
+    "word": "Wartość 32-bitowa (little-endian)",
+    "write": "Zapisz",
+    "writeAt": "Bajty do zapisu od {{offset}}",
+    "writeHelp": "Dwie cyfry szesnastkowe na bajt (do 256 bajtów). Rozmiar pliku nigdy się nie zmienia.",
+    "written": "Zapisano bajty ({{count}}) pod {{offset}}.",
+    "zone": "Obszar"
+  },
   "home": {
     "eyebrow": "Zarządzanie postacią w trybie offline",
     "guide": "Przeczytaj poradnik odszyfrowywania",
@@ -629,6 +751,7 @@
       "key": "przedmiot",
       "weapon": "broń"
     },
+    "viewBytes": "Pokaż bajty",
     "weaponLevel": "Poziom broni:"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "Wysłano na konsolę i sprawdzono: {{path}}. Poprzednia wersja z konsoli została dodana do historii kopii."
   },
   "revision": {
+    "altarChanged": "Zmieniono ołtarz kielicha",
     "bossUpdated": "Zaktualizowano postęp bossów",
+    "bytesWritten": "Zapisano bajty",
     "changes": "{{count}} zmian",
     "characterUpdated": "Zaktualizowano dane postaci",
     "close": "Zamknij dziennik zmian",
@@ -860,6 +985,7 @@
     "patchesApplied": "Zastosowano łatki Bloodborne",
     "quantityChanged": "Zmieniono ilość przedmiotu",
     "redo": "Ponów",
+    "shortcutsChanged": "Zmieniono skróty",
     "slotGemChanged": "Zmieniono zawartość gniazda wyposażenia",
     "slotShapeChanged": "Zmieniono kształt gniazda wyposażenia",
     "statsUpdated": "Zaktualizowano statystyki postaci",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Niezapisane zmiany"
   },
   "shortcuts": {
+    "applied": "Zmieniono skróty: {{count}}.",
+    "areaCount": "{{open}}/{{count}} otwarte",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Budynek Wykładowy",
+      "cainhurst": "Opuszczony zamek Cainhurst",
+      "cathedralWard": "Rewir Katedralny",
+      "centralYharnam": "Centrum Yharnam",
+      "fishingHamlet": "Wioska Rybacka",
+      "forbiddenWoods": "Zakazany Las",
+      "hemwick": "Zaułek kostnic Hemwick",
+      "huntersNightmare": "Koszmar tropiciela",
+      "mensis": "Koszmar Mensis",
+      "nightmareFrontier": "Granica Koszmaru",
+      "oldYharnam": "Stare Yharnam",
+      "other": "Inne",
+      "researchHall": "Sala Badań",
+      "upperCathedral": "Górny Rewir Katedralny",
+      "yahargul": "Yahar'gul, Niewidzialna Wioska"
+    },
     "close": "Zamknij otwarte okno",
+    "confirm": "Zatwierdź",
+    "credit": "Tabela skrótów: bloodborne-save-editor-tool od Argagaes (GPL-3.0). Nazwy obiektów to wewnętrzne nazwy gry.",
     "dragDrop": "Możesz też upuścić plik zapisu na okno, aby go otworzyć.",
     "help": "Pokaż tę listę",
-    "open": "Otwórz zapis",
+    "includeInferred": "Uwzględnij wywnioskowane wpisy w akcjach grupowych",
+    "kinds": {
+      "door": "Drzwi",
+      "flag": "Flaga {{flag}}",
+      "lever": "Dźwignia",
+      "object": "Obiekt"
+    },
+    "lead": "Otwieraj lub blokuj drzwi, dźwignie i windy według obszaru. {{tested}} z {{count}} wpisów sprawdzono w grze pojedynczo; pozostałe są wywnioskowane.",
+    "lockAll": "Zablokuj wszystko",
+    "lockTested": "Zablokuj sprawdzone",
+    "locked": "Zablokowane",
+    "noChange": "Zaznacz lub odznacz skrót, a potem zatwierdź.",
+    "notice": "Skrót może być powiązany z postępem (boss, NPC, obszar). Wywnioskowane wpisy pochodzą z porównań zapisów ze wszystkimi otwartymi skrótami i nie były sprawdzane osobno: zachowaj kopię.",
+    "onlyTested": "Tylko sprawdzone",
+    "open": "Otwarte",
+    "openAll": "Otwórz wszystko",
+    "openArea": "Otwórz obszar",
+    "openTested": "Otwórz sprawdzone",
+    "pending": "Zmiany do zatwierdzenia: {{count}}",
     "redo": "Ponów",
     "save": "Zapisz zmiany",
-    "title": "Skróty klawiszowe",
+    "title": "Skróty",
     "undo": "Cofnij",
     "zoom": "Powiększ / pomniejsz",
     "zoomReset": "Resetuj powiększenie"
@@ -940,17 +1105,29 @@
     "backupTitle": "Najpierw kopia zapasowa",
     "bosses": "Bossowie",
     "bossesDescription": "Stan postępu",
+    "chalices": "Kielichy",
+    "chalicesDescription": "Ołtarze i lochy",
     "character": "Postać",
     "characterData": "Dane postaci",
     "characterDescription": "Tożsamość i pozycja",
     "flags": "Flagi",
     "flagsDescription": "Ustawienia zaawansowane",
+    "groups": {
+      "character": "Postać",
+      "items": "Przedmioty",
+      "tools": "Narzędzia",
+      "world": "Świat"
+    },
+    "hex": "Edytor hex",
+    "hexDescription": "Surowe bajty zapisu",
     "inventory": "Ekwipunek",
     "inventoryDescription": "Przedmioty i wyposażenie",
     "npcs": "NPC",
     "npcsDescription": "Badanie przywracania",
     "patches": "Łatki",
     "patchesDescription": "Łatki zapisów gry",
+    "shortcuts": "Skróty",
+    "shortcutsDescription": "Drzwi, dźwignie, windy",
     "stats": "Statystyki",
     "statsDescription": "Atrybuty i echa",
     "storage": "Magazyn",

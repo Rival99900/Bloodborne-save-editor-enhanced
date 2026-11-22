@@ -36,6 +36,7 @@ export function mockData() {
       },
     },
     add_direct_upgrade: { save: readJson(path.join(here, "fixtures/save.json")) },
+    world: readJson(path.join(here, "fixtures/world.json")),
   };
 }
 
@@ -63,7 +64,11 @@ export async function openEditor(page, language = "en", storage = {}) {
 export async function rawKeys(page) {
   return page.evaluate(() =>
     [...document.querySelectorAll("body *")]
-      .filter((element) => element.children.length === 0 && element.offsetParent)
+      // Raw bytes shown as ASCII are data, not text of the interface.
+      .filter(
+        (element) =>
+          element.children.length === 0 && element.offsetParent && !element.closest(".hex__ascii"),
+      )
       .map((element) => element.textContent.trim())
       .filter(
         (text) =>

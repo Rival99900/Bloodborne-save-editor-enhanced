@@ -181,6 +181,54 @@
     "storage": "Lager",
     "title": "Freie Plätze"
   },
+  "chalices": {
+    "all": "Alle",
+    "altar": "Altar {{slot}}",
+    "altars": "Altäre",
+    "assign": "Auf Altar {{slot}} legen",
+    "assigned": "{{glyph}} liegt jetzt auf Altar {{slot}}.",
+    "catalogue": "Verlieskatalog",
+    "categories": {
+      "bloodgems": "Blutedelsteine",
+      "equipment": "Ausrüstung",
+      "farming": "Echos und Materialien",
+      "research": "Forschungskarten",
+      "research_crash": "Gemeldete Abstürze",
+      "testing": "Tests und gestrichene Inhalte"
+    },
+    "categoryFilter": "Kategorien",
+    "count": "{{count}} Verlies(e)",
+    "countLimited": "{{shown}} von {{count}} Verliesen angezeigt: Suche eingrenzen",
+    "crashAccept": "Verstanden: Diese Karte ist als Absturzursache gemeldet. Ich habe eine Sicherung.",
+    "credit": "Katalog und Altar-Layout: bloodborne-save-editor-tool von Argagaes und Chalice Editor von Noxde (GPL-3.0). Die Beschreibungen sind Community-Notizen auf Englisch.",
+    "empty": "Leer",
+    "emptyHint": "Kein Verlies",
+    "favorite": "Favorit: {{glyph}}",
+    "findGlyph": "Prüfen",
+    "glyph": "Glyphe",
+    "glyphFound": "„{{glyph}}“ im Katalog gefunden.",
+    "glyphPlaceholder": "Glyphe eingeben (z. B. cummmfpk)",
+    "glyphUnknown": "„{{glyph}}“ ist nicht im Katalog: Der Editor kann aus einer Glyphe allein kein Verlies bauen.",
+    "lead": "Lege ein bekanntes Verlies auf einen der sechs Altäre des Jägertraums. Es werden nur Einträge des Katalogs geschrieben: 458 Verliese und 145 Forschungskarten, die als Absturzursache gemeldet sind.",
+    "onlyFavorites": "Nur Favoriten ({{count}})",
+    "pick": "Wähle ein Verlies in der Liste oder prüfe eine Glyphe.",
+    "researchNotice": "Forschungs- und Testkarten basieren auf einem Testverlies mit anderen Karten-IDs. Ihr Verhalten ist nicht geprüft.",
+    "rewardFilter": "Belohnung",
+    "rewards": {
+      "echoes": "Blutechos",
+      "gems": "Edelsteine",
+      "lost": "Verlorene Waffen",
+      "materials": "Materialien",
+      "uncanny": "Unheimliche Waffen"
+    },
+    "search": "Glyphe oder Belohnung suchen",
+    "selection": "Gewähltes Verlies",
+    "showCrashes": "Gemeldete Abstürze zeigen",
+    "target": "Altar {{slot}}",
+    "title": "Kelchaltäre",
+    "unlisted": "Nicht im Katalog",
+    "unsupported": "Dieser Spielstand hat kein unterstütztes Altar-Layout."
+  },
   "character": {
     "playtimeHours": "Stunden",
     "playtimeMinutes": "Minuten",
@@ -333,6 +381,20 @@
     "shape": "Form",
     "slots": "Edelsteinplätze",
     "unavailable": "Dieser Vorgang hat keine vergleichbaren offengelegten Felder. Er kann hier nicht angezeigte Daten verändern."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Abgeleitet",
+      "tested": "Im Spiel getestet",
+      "untested": "Nicht getestet"
+    },
+    "levelHelp": {
+      "inferred": "Aus Spielstandvergleichen abgeleitet, nie einzeln ausprobiert.",
+      "tested": "Im Spiel an einem echten Spielstand geprüft.",
+      "untested": "Nie im Spiel ausprobiert."
+    },
+    "notice": "Dieser Schreibvorgang ist im Spiel nicht vollständig geprüft. Behalte eine Sicherung und teste vor dem Weiterspielen.",
+    "title": "Experimentell"
   },
   "fileMenu": {
     "backups": "Sicherungsverlauf…",
@@ -529,6 +591,66 @@
     "title": "Validierte Effekte und benutzerdefinierte Sets",
     "unableToApply": "Diese Änderung konnte nicht angewendet werden."
   },
+  "hex": {
+    "bit": "Bit {{mask}}: {{state}}",
+    "bytes": "Bytes",
+    "errors": {
+      "length": "Schreibe 1 bis 256 Bytes auf einmal.",
+      "offset": "Dieser Offset liegt außerhalb des Spielstands.",
+      "pattern": "Gib zwei Hex-Ziffern pro Byte ein, z. B. 40 F0 FF FF.",
+      "range": "Diese Bytes reichen über das Ende des Spielstands hinaus.",
+      "structure": "Abgelehnt: Mit diesen Bytes kann der Editor den Spielstand nicht mehr lesen, oder Gegenstände würden erscheinen oder verschwinden. Nichts wurde geschrieben.",
+      "unchanged": "Diese Bytes stehen bereits im Spielstand."
+    },
+    "field": "Zu einem bekannten Feld",
+    "fields": {
+      "lamp": "Laterne",
+      "shortcut": "Abkürzung",
+      "username": "Jägername"
+    },
+    "found": "Gefunden bei {{offset}}.",
+    "goTo": "Gehe zu",
+    "lead": "Durchsuche den ganzen Spielstand, finde Bytefolgen und schreibe rohe Bytes. Bekannte Bereiche sind eingefärbt.",
+    "legend": "Legende",
+    "modes": {
+      "hex": "Hex-Bytes",
+      "text": "Text"
+    },
+    "next": "Weiter",
+    "notFound": "Folge nicht gefunden.",
+    "notice": "Rohe Bytes können einen Spielstand beschädigen. Ein Schreibvorgang wird abgelehnt, wenn der Editor den Spielstand nicht mehr lesen kann oder Gegenstände erscheinen oder verschwinden; jeder Schreibvorgang lässt sich rückgängig machen.",
+    "off": "aus",
+    "offset": "Offset",
+    "on": "an",
+    "pageDown": "Nächste Seite",
+    "pageUp": "Vorherige Seite",
+    "patternMode": "Suchmodus",
+    "previous": "Zurück",
+    "region": "Zu einem Bereich",
+    "regions": {
+      "altar": "Altar",
+      "altarFlags": "Altarfortschritt",
+      "appearance": "Aussehen",
+      "character": "Charakter und Werte",
+      "equipment": "Ausrüstungseinträge",
+      "flags": "Ereignis-Flags",
+      "header": "Kopfbereich",
+      "inventory": "Inventar",
+      "keyItems": "Schlüsselgegenstände",
+      "storage": "Lager",
+      "upgrades": "Edelsteine und Runen"
+    },
+    "search": "Gesuchte Folge",
+    "title": "Hex-Editor",
+    "unknownZone": "Nicht erkannt",
+    "value": "Byte",
+    "word": "32-Bit-Wert (Little Endian)",
+    "write": "Schreiben",
+    "writeAt": "Bytes zum Schreiben ab {{offset}}",
+    "writeHelp": "Zwei Hex-Ziffern pro Byte (bis 256 Bytes). Die Dateigröße ändert sich nie.",
+    "written": "{{count}} Byte(s) bei {{offset}} geschrieben.",
+    "zone": "Bereich"
+  },
   "home": {
     "eyebrow": "Offline-Charakterverwaltung",
     "guide": "Lies die Entschlüsselungsanleitung",
@@ -629,6 +751,7 @@
       "key": "Gegenstand",
       "weapon": "Waffe"
     },
+    "viewBytes": "Bytes anzeigen",
     "weaponLevel": "Waffenstufe:"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "An die Konsole gesendet und geprüft: {{path}}. Die vorherige Version der Konsole wurde zum Sicherungsverlauf hinzugefügt."
   },
   "revision": {
+    "altarChanged": "Kelchaltar geändert",
     "bossUpdated": "Boss-Fortschritt aktualisiert",
+    "bytesWritten": "Bytes geschrieben",
     "changes": "{{count}} Änderungen",
     "characterUpdated": "Charakterdaten aktualisiert",
     "close": "Änderungsprotokoll schließen",
@@ -860,6 +985,7 @@
     "patchesApplied": "Bloodborne-Patches angewendet",
     "quantityChanged": "Gegenstandsmenge aktualisiert",
     "redo": "Wiederherstellen",
+    "shortcutsChanged": "Abkürzungen geändert",
     "slotGemChanged": "Inhalt des Ausrüstungs-Slots aktualisiert",
     "slotShapeChanged": "Ausrüstungs-Slotform aktualisiert",
     "statsUpdated": "Charakterwerte aktualisiert",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Ungespeicherte Änderungen"
   },
   "shortcuts": {
+    "applied": "{{count}} Abkürzung(en) geändert.",
+    "areaCount": "{{open}}/{{count}} offen",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Unterrichtsgebäude",
+      "cainhurst": "Verlassenes Schloss Cainhurst",
+      "cathedralWard": "Kathedralenbezirk",
+      "centralYharnam": "Zentrum von Yharnam",
+      "fishingHamlet": "Fischerdorf",
+      "forbiddenWoods": "Verbotener Wald",
+      "hemwick": "Hemwick-Knochenstraße",
+      "huntersNightmare": "Albtraum des Jägers",
+      "mensis": "Mensis-Albtraum",
+      "nightmareFrontier": "Albtraumfront",
+      "oldYharnam": "Alt-Yharnam",
+      "other": "Sonstiges",
+      "researchHall": "Forschungshalle",
+      "upperCathedral": "Oberer Kathedralenbezirk",
+      "yahargul": "Yahar'gul, das unsichtbare Dorf"
+    },
     "close": "Geöffnetes Fenster schließen",
+    "confirm": "Bestätigen",
+    "credit": "Abkürzungstabelle: bloodborne-save-editor-tool von Argagaes (GPL-3.0). Objektnamen sind die internen Namen des Spiels.",
     "dragDrop": "Du kannst eine Speicherdatei auch auf das Fenster ziehen, um sie zu öffnen.",
     "help": "Diese Liste anzeigen",
-    "open": "Speicherstand öffnen",
+    "includeInferred": "Abgeleitete Einträge in Sammelaktionen einbeziehen",
+    "kinds": {
+      "door": "Tür",
+      "flag": "Flag {{flag}}",
+      "lever": "Hebel",
+      "object": "Objekt"
+    },
+    "lead": "Öffne oder sperre Türen, Hebel und Aufzüge nach Gebiet. {{tested}} der {{count}} Einträge wurden einzeln im Spiel getestet, die übrigen sind abgeleitet.",
+    "lockAll": "Alle sperren",
+    "lockTested": "Getestete sperren",
+    "locked": "Gesperrt",
+    "noChange": "Hake eine Abkürzung an oder ab und bestätige dann.",
+    "notice": "Eine Abkürzung kann auch am Fortschritt hängen (Boss, NPC, Gebiet). Die abgeleiteten Einträge stammen aus Vergleichen mit allen geöffneten Abkürzungen und wurden nie einzeln probiert: Behalte eine Sicherung.",
+    "onlyTested": "Nur getestete",
+    "open": "Offen",
+    "openAll": "Alle öffnen",
+    "openArea": "Gebiet öffnen",
+    "openTested": "Getestete öffnen",
+    "pending": "{{count}} Änderung(en) zu bestätigen",
     "redo": "Wiederholen",
     "save": "Änderungen speichern",
-    "title": "Tastenkürzel",
+    "title": "Abkürzungen",
     "undo": "Rückgängig",
     "zoom": "Vergrößern / Verkleinern",
     "zoomReset": "Zoom zurücksetzen"
@@ -940,17 +1105,29 @@
     "backupTitle": "Backup zuerst",
     "bosses": "Bosse",
     "bossesDescription": "Fortschrittsstatus",
+    "chalices": "Kelche",
+    "chalicesDescription": "Altäre und Verliese",
     "character": "Charakter",
     "characterData": "Charakterdaten",
     "characterDescription": "Identität und Position",
     "flags": "Flaggen",
     "flagsDescription": "Erweiterte Einstellungen",
+    "groups": {
+      "character": "Charakter",
+      "items": "Gegenstände",
+      "tools": "Werkzeuge",
+      "world": "Welt"
+    },
+    "hex": "Hex-Editor",
+    "hexDescription": "Rohe Bytes des Spielstands",
     "inventory": "Inventar",
     "inventoryDescription": "Gegenstände und Ausrüstung",
     "npcs": "NPCs",
     "npcsDescription": "Wiederbelebungsforschung",
     "patches": "Patch",
     "patchesDescription": "Spielstand-Patches",
+    "shortcuts": "Abkürzungen",
+    "shortcutsDescription": "Türen, Hebel, Aufzüge",
     "stats": "Werte",
     "statsDescription": "Attribute und Echos",
     "storage": "Lager",

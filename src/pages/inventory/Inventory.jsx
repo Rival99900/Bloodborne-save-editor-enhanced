@@ -382,6 +382,24 @@ function Inventory({ inv, isStorage }) {
         >
           {t("bulk.open")}
         </button>
+        <button
+          className="control-button control-button--quiet inventory-btn"
+          disabled={!selected}
+          onClick={async () => {
+            // Gems and Runes are referenced by id/source, other items by
+            // their two item ids.
+            const first = selected.upgrade_type ? selected.id : selected.first_part;
+            const second = selected.upgrade_type ? selected.source : selected.second_part;
+            const offset = await invoke("locate_save_record", {
+              first,
+              second,
+              storage: isStorage,
+            }).catch(() => null);
+            nav(offset == null ? "/hex" : `/hex?offset=${offset}`);
+          }}
+        >
+          {t("inventory.viewBytes")}
+        </button>
       </div>
       {bulkScreen ? (
         <BulkActions isStorage={isStorage} onClose={() => setBulkScreen(false)} />

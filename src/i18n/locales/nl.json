@@ -181,6 +181,54 @@
     "storage": "Opslag",
     "title": "Vrije plaatsen"
   },
+  "chalices": {
+    "all": "Alle",
+    "altar": "Altaar {{slot}}",
+    "altars": "Altaren",
+    "assign": "Op altaar {{slot}} zetten",
+    "assigned": "{{glyph}} staat nu op altaar {{slot}}.",
+    "catalogue": "Kerkercatalogus",
+    "categories": {
+      "bloodgems": "Bloedjuwelen",
+      "equipment": "Uitrusting",
+      "farming": "Echo's en materialen",
+      "research": "Onderzoekskaarten",
+      "research_crash": "Gemelde crashes",
+      "testing": "Tests en geschrapte inhoud"
+    },
+    "categoryFilter": "Categorieën",
+    "count": "{{count}} kerker(s)",
+    "countLimited": "{{shown}} van {{count}} kerkers getoond: verfijn de zoekopdracht",
+    "crashAccept": "Begrepen: deze kaart laat het spel volgens meldingen crashen. Ik heb een back-up.",
+    "credit": "Catalogus en altaarindeling: bloodborne-save-editor-tool van Argagaes en Chalice Editor van Noxde (GPL-3.0). Beschrijvingen zijn communitynotities in het Engels.",
+    "empty": "Leeg",
+    "emptyHint": "Geen kerker",
+    "favorite": "Favoriet: {{glyph}}",
+    "findGlyph": "Controleren",
+    "glyph": "Glief",
+    "glyphFound": "‘{{glyph}}’ gevonden in de catalogus.",
+    "glyphPlaceholder": "Typ een glief (bv. cummmfpk)",
+    "glyphUnknown": "‘{{glyph}}’ staat niet in de catalogus: de editor kan geen kerker bouwen uit alleen een glief.",
+    "lead": "Zet een bekende kerker op een van de zes altaren van de Droom van de jager. Alleen records uit de catalogus worden geschreven: 458 kerkers, plus 145 onderzoekskaarten waarvan crashes gemeld zijn.",
+    "onlyFavorites": "Alleen favorieten ({{count}})",
+    "pick": "Kies een kerker in de lijst of controleer een glief.",
+    "researchNotice": "Onderzoeks- en testkaarten zijn gemaakt van een testkerker met andere kaart-ID's. Hun gedrag is niet gecontroleerd.",
+    "rewardFilter": "Beloning",
+    "rewards": {
+      "echoes": "Bloedecho's",
+      "gems": "Juwelen",
+      "lost": "Verloren wapens",
+      "materials": "Materialen",
+      "uncanny": "Griezelige wapens"
+    },
+    "search": "Zoek een glief of beloning",
+    "selection": "Gekozen kerker",
+    "showCrashes": "Gemelde crashes tonen",
+    "target": "Altaar {{slot}}",
+    "title": "Kelkaltaren",
+    "unlisted": "Niet in de catalogus",
+    "unsupported": "Deze save heeft geen ondersteunde altaarindeling."
+  },
   "character": {
     "playtimeHours": "Uren",
     "playtimeMinutes": "Minuten",
@@ -333,6 +381,20 @@
     "shape": "Vorm",
     "slots": "Edelsteensleuven",
     "unavailable": "Deze bewerking heeft geen vergelijkbare zichtbare velden. Er kunnen gegevens veranderen die hier niet worden getoond."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Afgeleid",
+      "tested": "Getest in het spel",
+      "untested": "Niet getest"
+    },
+    "levelHelp": {
+      "inferred": "Afgeleid uit save-vergelijkingen, nooit apart geprobeerd.",
+      "tested": "Gecontroleerd in het spel op een echte save.",
+      "untested": "Nooit in het spel geprobeerd."
+    },
+    "notice": "Deze wijziging is niet volledig in het spel gecontroleerd. Houd een back-up en test voor je verder speelt.",
+    "title": "Experimenteel"
   },
   "fileMenu": {
     "backups": "Back-upgeschiedenis…",
@@ -529,6 +591,66 @@
     "title": "Gevalideerde effecten en aangepaste sets",
     "unableToApply": "Kan deze wijziging niet toepassen."
   },
+  "hex": {
+    "bit": "bit {{mask}}: {{state}}",
+    "bytes": "bytes",
+    "errors": {
+      "length": "Schrijf 1 tot 256 bytes tegelijk.",
+      "offset": "Dit offset valt buiten de save.",
+      "pattern": "Voer twee hexcijfers per byte in, bv. 40 F0 FF FF.",
+      "range": "Deze bytes gaan voorbij het einde van de save.",
+      "structure": "Geweigerd: met deze bytes kan de editor de save niet meer lezen, of zouden voorwerpen verschijnen of verdwijnen. Er is niets geschreven.",
+      "unchanged": "Deze bytes staan al in de save."
+    },
+    "field": "Naar een bekend veld",
+    "fields": {
+      "lamp": "Lantaarn",
+      "shortcut": "Route",
+      "username": "Naam van de jager"
+    },
+    "found": "Gevonden op {{offset}}.",
+    "goTo": "Ga naar",
+    "lead": "Blader door de hele save, zoek een bytepatroon en schrijf ruwe bytes. Bekende gebieden zijn gekleurd.",
+    "legend": "Legenda",
+    "modes": {
+      "hex": "Hexbytes",
+      "text": "Tekst"
+    },
+    "next": "Volgende",
+    "notFound": "Patroon niet gevonden.",
+    "notice": "Ruwe bytes kunnen een save beschadigen. Een schrijfactie wordt geweigerd als de editor de save niet meer kan lezen of als voorwerpen verschijnen of verdwijnen, en elke schrijfactie kan ongedaan worden gemaakt.",
+    "off": "uit",
+    "offset": "Offset",
+    "on": "aan",
+    "pageDown": "Volgende pagina",
+    "pageUp": "Vorige pagina",
+    "patternMode": "Zoekmodus",
+    "previous": "Vorige",
+    "region": "Naar een gebied",
+    "regions": {
+      "altar": "Altaar",
+      "altarFlags": "Altaarvoortgang",
+      "appearance": "Uiterlijk",
+      "character": "Personage en statistieken",
+      "equipment": "Uitrustingsrecords",
+      "flags": "Gebeurtenisvlaggen",
+      "header": "Header",
+      "inventory": "Inventaris",
+      "keyItems": "Sleutelvoorwerpen",
+      "storage": "Opslag",
+      "upgrades": "Juwelen en runen"
+    },
+    "search": "Te zoeken patroon",
+    "title": "Hex-editor",
+    "unknownZone": "Niet herkend",
+    "value": "Byte",
+    "word": "32-bitwaarde (little-endian)",
+    "write": "Schrijven",
+    "writeAt": "Te schrijven bytes op {{offset}}",
+    "writeHelp": "Twee hexcijfers per byte (tot 256 bytes). De bestandsgrootte verandert nooit.",
+    "written": "{{count}} byte(s) geschreven op {{offset}}.",
+    "zone": "Gebied"
+  },
   "home": {
     "eyebrow": "Offline personagebeheer",
     "guide": "Lees de ontsleutelingsgids",
@@ -629,6 +751,7 @@
       "key": "sleutelvoorwerp",
       "weapon": "wapen"
     },
+    "viewBytes": "Bytes bekijken",
     "weaponLevel": "Wapenlevel:"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "Naar de console gestuurd en gecontroleerd: {{path}}. De vorige versie van de console is aan de back-upgeschiedenis toegevoegd."
   },
   "revision": {
+    "altarChanged": "Kelkaltaar gewijzigd",
     "bossUpdated": "Voortgang van baas bijgewerkt",
+    "bytesWritten": "Bytes geschreven",
     "changes": "{{count}} wijzigingen",
     "characterUpdated": "Personagegegevens bijgewerkt",
     "close": "Wijzigingslogboek sluiten",
@@ -860,6 +985,7 @@
     "patchesApplied": "Bloodborne-patches toegepast",
     "quantityChanged": "Itemaantal bijgewerkt",
     "redo": "Opnieuw uitvoeren",
+    "shortcutsChanged": "Kortere routes gewijzigd",
     "slotGemChanged": "Inhoud van uitrustingsslot bijgewerkt",
     "slotShapeChanged": "Uitrustingsslotvorm bijgewerkt",
     "statsUpdated": "Personage-statistieken bijgewerkt",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Niet‑opgeslagen wijzigingen"
   },
   "shortcuts": {
+    "applied": "{{count}} route(s) gewijzigd.",
+    "areaCount": "{{open}}/{{count}} open",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Collegegebouw",
+      "cainhurst": "Verlaten kasteel Cainhurst",
+      "cathedralWard": "Kathedraalwijk",
+      "centralYharnam": "Centraal Yharnam",
+      "fishingHamlet": "Vissersdorp",
+      "forbiddenWoods": "Verboden woud",
+      "hemwick": "Hemwicks knekelsteeg",
+      "huntersNightmare": "Jagersnachtmerrie",
+      "mensis": "Nachtmerrie van Mensis",
+      "nightmareFrontier": "Nachtmerriegrens",
+      "oldYharnam": "Oud Yharnam",
+      "other": "Overig",
+      "researchHall": "Onderzoekszaal",
+      "upperCathedral": "Bovenste kathedraalwijk",
+      "yahargul": "Yahar'gul, het Ongeziene Dorp"
+    },
     "close": "Open venster sluiten",
+    "confirm": "Bevestigen",
+    "credit": "Routetabel: bloodborne-save-editor-tool van Argagaes (GPL-3.0). Objectnamen zijn de interne namen van het spel.",
     "dragDrop": "Je kunt ook een opslagbestand op het venster slepen om het te openen.",
     "help": "Deze lijst tonen",
-    "open": "Opslag openen",
+    "includeInferred": "Afgeleide items meenemen in groepsacties",
+    "kinds": {
+      "door": "Deur",
+      "flag": "Flag {{flag}}",
+      "lever": "Hendel",
+      "object": "Object"
+    },
+    "lead": "Open of vergrendel deuren, hendels en liften per gebied. {{tested}} van de {{count}} items zijn één voor één in het spel getest; de rest is afgeleid.",
+    "lockAll": "Alles vergrendelen",
+    "lockTested": "Geteste vergrendelen",
+    "locked": "Vergrendeld",
+    "noChange": "Vink een route aan of uit en bevestig.",
+    "notice": "Een route kan ook aan de voortgang vastzitten (baas, NPC, gebied). De afgeleide items komen uit vergelijkingen met alle routes open en zijn nooit apart geprobeerd: houd een back-up.",
+    "onlyTested": "Alleen geteste",
+    "open": "Open",
+    "openAll": "Alles openen",
+    "openArea": "Gebied openen",
+    "openTested": "Geteste openen",
+    "pending": "{{count}} wijziging(en) te bevestigen",
     "redo": "Opnieuw",
     "save": "Wijzigingen opslaan",
-    "title": "Sneltoetsen",
+    "title": "Kortere routes",
     "undo": "Ongedaan maken",
     "zoom": "In- / uitzoomen",
     "zoomReset": "Zoom herstellen"
@@ -940,17 +1105,29 @@
     "backupTitle": "Eerst een back-up",
     "bosses": "Bazen",
     "bossesDescription": "Voortgangsstatus",
+    "chalices": "Kelken",
+    "chalicesDescription": "Altaren en kerkers",
     "character": "Personage",
     "characterData": "Personagegegevens",
     "characterDescription": "Identiteit en positie",
     "flags": "Vlaggen",
     "flagsDescription": "Geavanceerde instellingen",
+    "groups": {
+      "character": "Personage",
+      "items": "Voorwerpen",
+      "tools": "Hulpmiddelen",
+      "world": "Wereld"
+    },
+    "hex": "Hex-editor",
+    "hexDescription": "Ruwe bytes van de save",
     "inventory": "Inventaris",
     "inventoryDescription": "Voorwerpen en uitrusting",
     "npcs": "NPC's",
     "npcsDescription": "Onderzoek naar herstel",
     "patches": "Patch",
     "patchesDescription": "Patches voor opgeslagen spellen",
+    "shortcuts": "Kortere routes",
+    "shortcutsDescription": "Deuren, hendels, liften",
     "stats": "Statistieken",
     "statsDescription": "Attributen en echo’s",
     "storage": "Opslag",

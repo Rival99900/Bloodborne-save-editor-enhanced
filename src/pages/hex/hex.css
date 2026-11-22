@@ -1,0 +1,230 @@
+/* Byte editor (v0.8.0). Region colours are tints, the selected byte is gold. */
+.hex__controls,
+.hex__inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.hex__controls .hex__select {
+  min-width: 15rem;
+  flex: 1;
+}
+
+.hex__inline input {
+  min-width: 0;
+  min-height: 2.3rem;
+  box-sizing: border-box;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid rgba(226, 195, 125, 0.35);
+  background: rgba(8, 8, 10, 0.9);
+  border-radius: 0.2rem;
+  color: var(--color-text);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.hex__search input {
+  flex: 1;
+}
+
+.hex__mode {
+  width: 9rem;
+}
+
+.hex__body {
+  display: grid;
+  grid-template-columns: max-content minmax(15rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.hex__grid {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--color-line);
+  background: rgba(8, 8, 10, 0.88);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  outline: none;
+
+  &:focus-visible {
+    border-color: var(--color-gold);
+  }
+}
+
+.hex__row {
+  display: grid;
+  grid-template-columns: 5.6rem repeat(16, 1.6rem) 9.5rem;
+  align-items: center;
+  height: 1.45rem;
+}
+
+.hex__row--head {
+  color: var(--color-gold);
+  font-size: 0.7rem;
+}
+
+.hex__offset {
+  color: var(--color-muted);
+}
+
+.hex__col {
+  text-align: center;
+}
+
+.hex__ascii {
+  padding-left: 0.6rem;
+  overflow: hidden;
+  color: var(--color-muted);
+  white-space: pre;
+}
+
+.hex__byte {
+  height: 1.3rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0.15rem;
+  background: transparent;
+  color: var(--color-text-soft);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    border-color: rgba(239, 225, 193, 0.35);
+  }
+
+  &.is-selected {
+    border-color: var(--color-gold-strong);
+    background: rgba(216, 174, 91, 0.45);
+    color: #fff;
+  }
+}
+
+.hex__byte--upgrades {
+  background: rgba(176, 72, 86, 0.22);
+}
+
+.hex__byte--character {
+  background: rgba(98, 140, 196, 0.22);
+}
+
+.hex__byte--inventory,
+.hex__byte--keyItems {
+  background: rgba(110, 160, 104, 0.2);
+}
+
+.hex__byte--storage {
+  background: rgba(70, 140, 140, 0.22);
+}
+
+.hex__byte--flags {
+  background: rgba(150, 110, 190, 0.18);
+}
+
+.hex__byte--altar,
+.hex__byte--altarFlags {
+  background: rgba(214, 150, 60, 0.3);
+}
+
+.hex__byte--appearance {
+  background: rgba(200, 120, 170, 0.22);
+}
+
+.hex__detail {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  font-family: var(--font-ui);
+
+  h2 {
+    margin: 0;
+    color: var(--color-gold-strong);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 1.15rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+  }
+
+  dt {
+    margin-top: 0.35rem;
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.hex__write {
+  display: grid;
+  gap: 0.45rem;
+
+  label {
+    display: grid;
+    gap: 0.3rem;
+    color: var(--color-text-soft);
+    font-size: 0.8rem;
+  }
+
+  input {
+    min-height: 2.3rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid rgba(226, 195, 125, 0.35);
+    background: rgba(8, 8, 10, 0.9);
+    border-radius: 0.2rem;
+    color: var(--color-text);
+    font-family: ui-monospace, Consolas, monospace;
+  }
+}
+
+.hex__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+
+  span {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+  }
+}
+
+.hex__swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.15rem;
+}
+
+.hex__pager {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+@media (max-width: 1180px) {
+  .hex__body {
+    grid-template-columns: 1fr;
+  }
+
+  .hex__grid {
+    overflow-x: auto;
+  }
+}

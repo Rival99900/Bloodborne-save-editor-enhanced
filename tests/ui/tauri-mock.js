@@ -91,6 +91,59 @@
         }
         return [...window.__LAMPS__];
       }
+      // World pages and byte editor (v0.8.0).
+      if (data.world) {
+        const world = data.world;
+        window.__ALTARS__ ??= structuredClone(world.altars);
+        window.__SHORTCUTS__ ??= [...world.shortcutStates];
+        window.__BYTES__ ??= Uint8Array.from(world.bytes.match(/../g), (h) => parseInt(h, 16));
+        const bytes = window.__BYTES__;
+        if (cmd === "return_chalice_dungeons") return world.dungeons;
+        if (cmd === "get_altars") return structuredClone(window.__ALTARS__);
+        if (cmd === "set_altar") {
+          const dungeon = world.dungeons[args.index];
+          if (dungeon.category === "research_crash" && !args.allowCrash)
+            throw "This dungeon is reported to crash the game.";
+          window.__ALTARS__[args.slot - 1] = {
+            ...window.__ALTARS__[args.slot - 1],
+            empty: false,
+            dungeon: args.index,
+          };
+          return structuredClone(window.__ALTARS__);
+        }
+        if (cmd === "return_shortcuts") return world.shortcuts;
+        if (cmd === "get_shortcut_states") return [...window.__SHORTCUTS__];
+        if (cmd === "set_shortcuts") {
+          for (const change of args.changes) {
+            const i = world.shortcuts.findIndex((s) => s.eventFlag === change.eventFlag);
+            window.__SHORTCUTS__[i] = change.open;
+          }
+          return [...window.__SHORTCUTS__];
+        }
+        if (cmd === "get_byte_map") return world.byteMap;
+        if (cmd === "read_save_bytes")
+          return [...bytes.slice(args.offset, Math.min(bytes.length, args.offset + args.length))];
+        if (cmd === "find_save_bytes") {
+          const p = args.pattern;
+          const at = (i) => p.every((b, j) => bytes[i + j] === b);
+          const last = bytes.length - p.length;
+          if (args.backwards) {
+            for (let i = args.from - 1; i >= 0; i--) if (at(i)) return i;
+            for (let i = last; i >= args.from; i--) if (at(i)) return i;
+          } else {
+            for (let i = args.from + 1; i <= last; i++) if (at(i)) return i;
+            for (let i = 0; i <= args.from; i++) if (at(i)) return i;
+          }
+          return null;
+        }
+        if (cmd === "locate_save_record")
+          return world.byteMap.regions.find((r) => r.key === "inventory")?.start ?? null;
+        if (cmd === "write_save_bytes") {
+          if (args.data.length > 256) throw "hex.errors.length";
+          bytes.set(args.data, args.offset);
+          return structuredClone(data.make_save);
+        }
+      }
       if (cmd === "ps4_ftp_find_saves")
         return [
           "/data/apollo/1ce41b0d/CUSA00900",

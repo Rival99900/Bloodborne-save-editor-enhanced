@@ -193,6 +193,17 @@ pub fn run() -> Result<(), Box<dyn Error>> {
             commands::revisions::redo_revision,
             commands::tools::compare_npc_flag_regions,
             commands::tools::inspect_save,
+            commands::world::return_chalice_dungeons,
+            commands::world::get_altars,
+            commands::world::set_altar,
+            commands::world::return_shortcuts,
+            commands::world::get_shortcut_states,
+            commands::world::set_shortcuts,
+            commands::bytes::get_byte_map,
+            commands::bytes::read_save_bytes,
+            commands::bytes::find_save_bytes,
+            commands::bytes::locate_save_record,
+            commands::bytes::write_save_bytes,
         ])
         .run(tauri::generate_context!())?;
 

@@ -1,0 +1,144 @@
+/* Shortcuts (v0.8.0). */
+.shortcuts__toolbar,
+.shortcuts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.shortcuts__spacer {
+  flex: 1;
+}
+
+.shortcuts__actions {
+  position: sticky;
+  z-index: 2;
+  bottom: -1.75rem;
+  justify-content: flex-end;
+  margin: 0 -2rem;
+  padding: 0.75rem 2rem 1rem;
+  border-top: 1px solid var(--color-line);
+  background: #0c0c0e;
+  box-shadow: 0 -0.8rem 1.2rem rgba(0, 0, 0, 0.55);
+
+  > p {
+    margin-right: auto;
+  }
+}
+
+.shortcuts__areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.shortcuts__area {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  font-family: var(--font-ui);
+
+  header {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+
+    h2 {
+      margin: 0;
+      color: var(--color-text);
+      font-size: 0.95rem;
+    }
+
+    span {
+      margin-right: auto;
+      color: var(--color-muted);
+      font-size: 0.75rem;
+    }
+
+    .control-button {
+      min-height: 1.9rem;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.75rem;
+    }
+  }
+
+  ul {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "toggle badge state"
+      "flag flag flag";
+    gap: 0.1rem 0.5rem;
+    align-items: center;
+    padding: 0.35rem 0.45rem;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.025);
+
+    &.is-changed {
+      border-color: rgba(216, 174, 91, 0.55);
+    }
+  }
+}
+
+.shortcuts__toggle {
+  display: flex;
+  grid-area: toggle;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+
+  input {
+    accent-color: var(--color-gold);
+  }
+}
+
+.shortcuts__name {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: 0.84rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shortcuts__flag {
+  grid-area: flag;
+  padding-left: 1.5rem;
+  color: var(--color-muted);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.68rem;
+}
+
+.shortcuts__area .exp-badge {
+  grid-area: badge;
+}
+
+.shortcuts__state {
+  grid-area: state;
+  min-width: 4.5rem;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  text-align: right;
+
+  &.is-open {
+    color: var(--color-ok);
+  }
+}
+
+@media (max-width: 1100px) {
+  .shortcuts__areas {
+    grid-template-columns: 1fr;
+  }
+}

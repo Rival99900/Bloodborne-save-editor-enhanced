@@ -181,6 +181,54 @@
     "storage": "Depolama",
     "title": "Boş yuvalar"
   },
+  "chalices": {
+    "all": "Tümü",
+    "altar": "Sunak {{slot}}",
+    "altars": "Sunaklar",
+    "assign": "{{slot}}. sunağa koy",
+    "assigned": "{{glyph}} artık {{slot}}. sunakta.",
+    "catalogue": "Zindan kataloğu",
+    "categories": {
+      "bloodgems": "Kan mücevherleri",
+      "equipment": "Teçhizat",
+      "farming": "Yankılar ve malzemeler",
+      "research": "Araştırma haritaları",
+      "research_crash": "Bildirilen çökmeler",
+      "testing": "Testler ve kesilmiş içerik"
+    },
+    "categoryFilter": "Kategoriler",
+    "count": "{{count}} zindan",
+    "countLimited": "{{count}} zindandan {{shown}} gösteriliyor: aramayı daralt",
+    "crashAccept": "Anladım: bu haritanın oyunu çökerttiği bildirildi. Yedeğim var.",
+    "credit": "Katalog ve sunak düzeni: Argagaes'in bloodborne-save-editor-tool'u ve Noxde'un Chalice Editor'ü (GPL-3.0). Açıklamalar topluluğun İngilizce notlarıdır.",
+    "empty": "Boş",
+    "emptyHint": "Zindan yok",
+    "favorite": "Favori: {{glyph}}",
+    "findGlyph": "Kontrol et",
+    "glyph": "Glif",
+    "glyphFound": "“{{glyph}}” katalogda bulundu.",
+    "glyphPlaceholder": "Bir glif yaz (ör. cummmfpk)",
+    "glyphUnknown": "“{{glyph}}” katalogda yok: düzenleyici yalnızca bir glifle zindan oluşturamaz.",
+    "lead": "Avcı Rüyası'ndaki altı sunaktan birine bilinen bir zindan koy. Yalnızca katalogdaki kayıtlar yazılır: 458 zindan ve oyunu çökerttiği bildirilen 145 araştırma haritası.",
+    "onlyFavorites": "Yalnızca favoriler ({{count}})",
+    "pick": "Listeden bir zindan seç ya da bir glifi kontrol et.",
+    "researchNotice": "Araştırma ve test haritaları, başka harita kimlikleriyle bir test zindanından oluşturuldu. Davranışları doğrulanmadı.",
+    "rewardFilter": "Ödül",
+    "rewards": {
+      "echoes": "Kan yankıları",
+      "gems": "Mücevherler",
+      "lost": "Kayıp silahlar",
+      "materials": "Malzemeler",
+      "uncanny": "Tekinsiz silahlar"
+    },
+    "search": "Glif veya ödül ara",
+    "selection": "Seçilen zindan",
+    "showCrashes": "Bildirilen çökmeleri göster",
+    "target": "Sunak {{slot}}",
+    "title": "Kadeh sunakları",
+    "unlisted": "Katalogda yok",
+    "unsupported": "Bu kayıtta desteklenen bir sunak düzeni yok."
+  },
   "character": {
     "playtimeHours": "Saat",
     "playtimeMinutes": "Dakika",
@@ -333,6 +381,20 @@
     "shape": "Şekil",
     "slots": "Cevher yuvaları",
     "unavailable": "Bu işlemde karşılaştırılabilir açık alan yok. Burada gösterilmeyen verileri etkileyebilir."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Çıkarım",
+      "tested": "Oyunda denendi",
+      "untested": "Denenmedi"
+    },
+    "levelHelp": {
+      "inferred": "Kayıt karşılaştırmalarından çıkarıldı, tek başına hiç denenmedi.",
+      "tested": "Gerçek bir kayıtla oyunda kontrol edildi.",
+      "untested": "Oyunda hiç denenmedi."
+    },
+    "notice": "Bu yazma işlemi oyunda tam olarak doğrulanmadı. Yedek tut ve devam etmeden önce dene.",
+    "title": "Deneysel"
   },
   "fileMenu": {
     "backups": "Yedek geçmişi…",
@@ -529,6 +591,66 @@
     "title": "Doğrulanmış etkiler ve özel setler",
     "unableToApply": "Bu değişiklik uygulanamadı."
   },
+  "hex": {
+    "bit": "bit {{mask}}: {{state}}",
+    "bytes": "bayt",
+    "errors": {
+      "length": "Bir seferde 1 ile 256 bayt arası yaz.",
+      "offset": "Bu konum kaydın dışında.",
+      "pattern": "Bayt başına iki onaltılık rakam gir, ör. 40 F0 FF FF.",
+      "range": "Bu baytlar kaydın sonunu aşıyor.",
+      "structure": "Reddedildi: bu baytlarla düzenleyici kaydı artık okuyamaz ya da eşyalar ortaya çıkar veya kaybolur. Hiçbir şey yazılmadı.",
+      "unchanged": "Bu baytlar zaten kayıtta."
+    },
+    "field": "Bilinen bir alana git",
+    "fields": {
+      "lamp": "Fener",
+      "shortcut": "Kısayol",
+      "username": "Avcı adı"
+    },
+    "found": "{{offset}} konumunda bulundu.",
+    "goTo": "Git",
+    "lead": "Kaydın tamamına göz at, bayt deseni ara ve ham bayt yaz. Bilinen bölgeler renklidir.",
+    "legend": "Açıklama",
+    "modes": {
+      "hex": "Onaltılık bayt",
+      "text": "Metin"
+    },
+    "next": "Sonraki",
+    "notFound": "Desen bulunamadı.",
+    "notice": "Ham baytlar kaydı bozabilir. Düzenleyici kaydı artık okuyamazsa veya eşyalar ortaya çıkar ya da kaybolursa yazma reddedilir; her yazma geri alınabilir.",
+    "off": "kapalı",
+    "offset": "Konum",
+    "on": "açık",
+    "pageDown": "Sonraki sayfa",
+    "pageUp": "Önceki sayfa",
+    "patternMode": "Arama modu",
+    "previous": "Önceki",
+    "region": "Bir bölgeye git",
+    "regions": {
+      "altar": "Sunak",
+      "altarFlags": "Sunak ilerlemesi",
+      "appearance": "Görünüm",
+      "character": "Karakter ve istatistikler",
+      "equipment": "Teçhizat kayıtları",
+      "flags": "Olay bayrakları",
+      "header": "Başlık",
+      "inventory": "Envanter",
+      "keyItems": "Önemli eşyalar",
+      "storage": "Depo",
+      "upgrades": "Mücevherler ve rünler"
+    },
+    "search": "Aranacak desen",
+    "title": "Onaltılık düzenleyici",
+    "unknownZone": "Tanımlanmadı",
+    "value": "Bayt",
+    "word": "32 bit değer (little-endian)",
+    "write": "Yaz",
+    "writeAt": "{{offset}} konumuna yazılacak baytlar",
+    "writeHelp": "Bayt başına iki onaltılık rakam (en çok 256 bayt). Dosya boyutu asla değişmez.",
+    "written": "{{offset}} konumuna {{count}} bayt yazıldı.",
+    "zone": "Bölge"
+  },
   "home": {
     "eyebrow": "Çevrimdışı karakter yönetimi",
     "guide": "Şifre çözme kılavuzunu okuyun",
@@ -629,6 +751,7 @@
       "key": "eşya",
       "weapon": "silah"
     },
+    "viewBytes": "Baytları göster",
     "weaponLevel": "Silah seviyesi:"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "Konsola gönderildi ve doğrulandı: {{path}}. Konsoldaki önceki sürüm yedek geçmişine eklendi."
   },
   "revision": {
+    "altarChanged": "Kadeh sunağı değişti",
     "bossUpdated": "Boss ilerlemesi güncellendi",
+    "bytesWritten": "Baytlar yazıldı",
     "changes": "{{count}} değişiklik",
     "characterUpdated": "Karakter verileri güncellendi",
     "close": "Değişiklik günlüğünü kapat",
@@ -860,6 +985,7 @@
     "patchesApplied": "Bloodborne yamaları uygulandı",
     "quantityChanged": "Eşya miktarı güncellendi",
     "redo": "Yinele",
+    "shortcutsChanged": "Kısayollar değişti",
     "slotGemChanged": "Ekipman yuvası içeriği güncellendi",
     "slotShapeChanged": "Ekipman yuvası şekli güncellendi",
     "statsUpdated": "Karakter istatistikleri güncellendi",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Kaydedilmemiş değişiklikler"
   },
   "shortcuts": {
+    "applied": "{{count}} kısayol değişti.",
+    "areaCount": "{{open}}/{{count}} açık",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Derslik Binası",
+      "cainhurst": "Terk Edilmiş Cainhurst Kalesi",
+      "cathedralWard": "Katedral Bölgesi",
+      "centralYharnam": "Merkez Yharnam",
+      "fishingHamlet": "Balıkçı Köyü",
+      "forbiddenWoods": "Yasak Orman",
+      "hemwick": "Hemwick Kemiklik Sokağı",
+      "huntersNightmare": "Avcının Kâbusu",
+      "mensis": "Mensis Kâbusu",
+      "nightmareFrontier": "Kâbus Sınırı",
+      "oldYharnam": "Eski Yharnam",
+      "other": "Diğer",
+      "researchHall": "Araştırma Salonu",
+      "upperCathedral": "Üst Katedral Bölgesi",
+      "yahargul": "Yahar'gul, Görünmez Köy"
+    },
     "close": "Açık pencereyi kapat",
+    "confirm": "Onayla",
+    "credit": "Kısayol tablosu: Argagaes'in bloodborne-save-editor-tool'u (GPL-3.0). Nesne adları oyunun iç adlarıdır.",
     "dragDrop": "Bir kayıt dosyasını açmak için pencereye de bırakabilirsiniz.",
     "help": "Bu listeyi göster",
-    "open": "Kayıt aç",
+    "includeInferred": "Toplu işlemlere çıkarım kayıtlarını dahil et",
+    "kinds": {
+      "door": "Kapı",
+      "flag": "Bayrak {{flag}}",
+      "lever": "Kol",
+      "object": "Nesne"
+    },
+    "lead": "Kapıları, kolları ve asansörleri bölgeye göre aç ya da kilitle. {{count}} kaydın {{tested}} tanesi oyunda tek tek denendi; diğerleri çıkarımdır.",
+    "lockAll": "Tümünü kilitle",
+    "lockTested": "Denenenleri kilitle",
+    "locked": "Kilitli",
+    "noChange": "Bir kısayolu işaretle ya da kaldır, sonra onayla.",
+    "notice": "Bir kısayol ilerlemeye de bağlı olabilir (boss, NPC, bölge). Çıkarım kayıtları tüm kısayollar açıkken yapılan karşılaştırmalardan gelir ve hiç tek başına denenmedi: yedek tut.",
+    "onlyTested": "Yalnızca denenenler",
+    "open": "Açık",
+    "openAll": "Tümünü aç",
+    "openArea": "Bölgeyi aç",
+    "openTested": "Denenenleri aç",
+    "pending": "Onaylanacak {{count}} değişiklik",
     "redo": "Yinele",
     "save": "Değişiklikleri kaydet",
-    "title": "Klavye kısayolları",
+    "title": "Kısayollar",
     "undo": "Geri al",
     "zoom": "Yakınlaştır / uzaklaştır",
     "zoomReset": "Yakınlaştırmayı sıfırla"
@@ -940,17 +1105,29 @@
     "backupTitle": "Önce yedek",
     "bosses": "Bosslar",
     "bossesDescription": "İlerleme durumu",
+    "chalices": "Kadehler",
+    "chalicesDescription": "Sunaklar ve zindanlar",
     "character": "Karakter",
     "characterData": "Karakter verileri",
     "characterDescription": "Kimlik ve konum",
     "flags": "Bayraklar",
     "flagsDescription": "Gelişmiş ayarlar",
+    "groups": {
+      "character": "Karakter",
+      "items": "Eşyalar",
+      "tools": "Araçlar",
+      "world": "Dünya"
+    },
+    "hex": "Hex düzenleyici",
+    "hexDescription": "Kaydın ham baytları",
     "inventory": "Envanter",
     "inventoryDescription": "Eşyalar ve ekipman",
     "npcs": "NPC'ler",
     "npcsDescription": "Canlandırma araştırması",
     "patches": "Yama",
     "patchesDescription": "Kayıt yamaları",
+    "shortcuts": "Kısayollar",
+    "shortcutsDescription": "Kapılar, kollar, asansörler",
     "stats": "İstatistikler",
     "statsDescription": "Nitelikler ve yankılar",
     "storage": "Depolama",

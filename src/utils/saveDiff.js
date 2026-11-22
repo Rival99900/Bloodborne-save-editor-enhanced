@@ -17,6 +17,9 @@ export const REVISION_LABEL_KEYS = [
   "bossUpdated",
   "flagUpdated",
   "patchesApplied",
+  "altarChanged",
+  "shortcutsChanged",
+  "bytesWritten",
 ].map((key) => `revision.${key}`);
 export function buildSaveDiff(before, after, limit = 200) {
   const rows = [];

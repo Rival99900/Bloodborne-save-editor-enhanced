@@ -181,6 +181,54 @@
     "storage": "Lager",
     "title": "Ledige pladser"
   },
+  "chalices": {
+    "all": "Alle",
+    "altar": "Alter {{slot}}",
+    "altars": "Altre",
+    "assign": "Sæt på alter {{slot}}",
+    "assigned": "{{glyph}} er nu på alter {{slot}}.",
+    "catalogue": "Katalog over fangekældre",
+    "categories": {
+      "bloodgems": "Blodædelsten",
+      "equipment": "Udstyr",
+      "farming": "Ekkoer og materialer",
+      "research": "Forskningskort",
+      "research_crash": "Rapporterede crashes",
+      "testing": "Test og fjernet indhold"
+    },
+    "categoryFilter": "Kategorier",
+    "count": "{{count}} fangekælder(e)",
+    "countLimited": "{{shown}} af {{count}} vist: præcisér søgningen",
+    "crashAccept": "Forstået: dette kort er meldt at få spillet til at crashe. Jeg har en sikkerhedskopi.",
+    "credit": "Katalog og alterlayout: Argagaes' bloodborne-save-editor-tool og Noxdes Chalice Editor (GPL-3.0). Beskrivelserne er fællesskabets noter på engelsk.",
+    "empty": "Tomt",
+    "emptyHint": "Ingen fangekælder",
+    "favorite": "Favorit: {{glyph}}",
+    "findGlyph": "Kontrollér",
+    "glyph": "Glyf",
+    "glyphFound": "“{{glyph}}” fundet i kataloget.",
+    "glyphPlaceholder": "Skriv et glyf (f.eks. cummmfpk)",
+    "glyphUnknown": "“{{glyph}}” er ikke i kataloget: editoren kan ikke bygge en fangekælder ud fra et glyf alene.",
+    "lead": "Sæt en kendt fangekælder på et af de seks altre i Jægerens drøm. Kun poster fra kataloget skrives: 458 fangekældre plus 145 forskningskort, der er meldt at få spillet til at crashe.",
+    "onlyFavorites": "Kun favoritter ({{count}})",
+    "pick": "Vælg en fangekælder på listen, eller kontrollér et glyf.",
+    "researchNotice": "Forsknings- og testkort er bygget af en testfangekælder med andre kort-id'er. Deres opførsel er ikke afprøvet.",
+    "rewardFilter": "Belønning",
+    "rewards": {
+      "echoes": "Blodekkoer",
+      "gems": "Ædelsten",
+      "lost": "Tabte våben",
+      "materials": "Materialer",
+      "uncanny": "Uhyggelige våben"
+    },
+    "search": "Søg efter et glyf eller en belønning",
+    "selection": "Valgt fangekælder",
+    "showCrashes": "Vis rapporterede crashes",
+    "target": "Alter {{slot}}",
+    "title": "Bægeraltre",
+    "unlisted": "Ikke i kataloget",
+    "unsupported": "Denne gemning har ikke et understøttet alterlayout."
+  },
   "character": {
     "playtimeHours": "Timer",
     "playtimeMinutes": "Minutter",
@@ -333,6 +381,20 @@
     "shape": "Form",
     "slots": "Ædelstenspladser",
     "unavailable": "Denne handling har ingen tilgængelige felter, der kan sammenlignes. Den kan påvirke data, der ikke vises her."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Udledt",
+      "tested": "Testet i spillet",
+      "untested": "Ikke testet"
+    },
+    "levelHelp": {
+      "inferred": "Udledt af sammenligninger af gemninger, aldrig prøvet alene.",
+      "tested": "Afprøvet i spillet på en rigtig gemning.",
+      "untested": "Aldrig prøvet i spillet."
+    },
+    "notice": "Denne skrivning er ikke fuldt afprøvet i spillet. Behold en sikkerhedskopi og test før du spiller videre.",
+    "title": "Eksperimentelt"
   },
   "fileMenu": {
     "backups": "Sikkerhedskopihistorik…",
@@ -529,6 +591,66 @@
     "title": "Validerede effekter og brugerdefinerede sæt",
     "unableToApply": "Kan ikke anvende denne ændring."
   },
+  "hex": {
+    "bit": "bit {{mask}}: {{state}}",
+    "bytes": "bytes",
+    "errors": {
+      "length": "Skriv mellem 1 og 256 bytes ad gangen.",
+      "offset": "Denne offset er uden for gemningen.",
+      "pattern": "Skriv to hex-cifre pr. byte, f.eks. 40 F0 FF FF.",
+      "range": "Disse bytes går ud over gemningens slutning.",
+      "structure": "Afvist: med disse bytes kan editoren ikke længere læse gemningen, eller genstande ville dukke op eller forsvinde. Intet blev skrevet.",
+      "unchanged": "Disse bytes står allerede i gemningen."
+    },
+    "field": "Gå til et kendt felt",
+    "fields": {
+      "lamp": "Lygte",
+      "shortcut": "Genvej",
+      "username": "Jægernavn"
+    },
+    "found": "Fundet ved {{offset}}.",
+    "goTo": "Gå til",
+    "lead": "Gennemse hele gemningen, find et bytemønster og skriv rå bytes. Kendte områder er farvet.",
+    "legend": "Forklaring",
+    "modes": {
+      "hex": "Hex-bytes",
+      "text": "Tekst"
+    },
+    "next": "Næste",
+    "notFound": "Mønsteret blev ikke fundet.",
+    "notice": "Rå bytes kan ødelægge en gemning. En skrivning afvises, hvis editoren ikke længere kan læse gemningen, eller hvis genstande dukker op eller forsvinder, og hver skrivning kan fortrydes.",
+    "off": "fra",
+    "offset": "Offset",
+    "on": "til",
+    "pageDown": "Næste side",
+    "pageUp": "Forrige side",
+    "patternMode": "Søgetilstand",
+    "previous": "Forrige",
+    "region": "Gå til et område",
+    "regions": {
+      "altar": "Alter",
+      "altarFlags": "Alterfremskridt",
+      "appearance": "Udseende",
+      "character": "Karakter og statistik",
+      "equipment": "Udstyrsposter",
+      "flags": "Hændelsesflag",
+      "header": "Header",
+      "inventory": "Inventar",
+      "keyItems": "Nøglegenstande",
+      "storage": "Lager",
+      "upgrades": "Ædelsten og runer"
+    },
+    "search": "Mønster at finde",
+    "title": "Hex-editor",
+    "unknownZone": "Ikke identificeret",
+    "value": "Byte",
+    "word": "32-bit værdi (little-endian)",
+    "write": "Skriv",
+    "writeAt": "Bytes at skrive ved {{offset}}",
+    "writeHelp": "To hex-cifre pr. byte (op til 256 bytes). Filstørrelsen ændres aldrig.",
+    "written": "{{count}} byte(s) skrevet ved {{offset}}.",
+    "zone": "Område"
+  },
   "home": {
     "eyebrow": "Offline karakteradministration",
     "guide": "Læs dekrypteringsvejledningen",
@@ -629,6 +751,7 @@
       "key": "nøglegenstand",
       "weapon": "våben"
     },
+    "viewBytes": "Vis bytes",
     "weaponLevel": "Våbenniveau:"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "Sendt til konsollen og kontrolleret: {{path}}. Konsollens tidligere version blev føjet til backuphistorikken."
   },
   "revision": {
+    "altarChanged": "Bægeralter ændret",
     "bossUpdated": "Opdaterede boss-fremgang",
+    "bytesWritten": "Bytes skrevet",
     "changes": "{{count}} ændringer",
     "characterUpdated": "Opdaterede karakterdata",
     "close": "Luk ændringsloggen",
@@ -860,6 +985,7 @@
     "patchesApplied": "Bloodborne-patches anvendt",
     "quantityChanged": "Opdateret vareantal",
     "redo": "Gentag",
+    "shortcutsChanged": "Genveje ændret",
     "slotGemChanged": "Opdaterede indholdet i udstyrspladsen",
     "slotShapeChanged": "Opdaterede udstyrspladsens form",
     "statsUpdated": "Opdaterede karakterstatistikker",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Ugemte ændringer"
   },
   "shortcuts": {
+    "applied": "{{count}} genvej(e) ændret.",
+    "areaCount": "{{open}}/{{count}} åbne",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Forelæsningsbygningen",
+      "cainhurst": "Det forladte Cainhurst-slot",
+      "cathedralWard": "Katedralkvarteret",
+      "centralYharnam": "Det centrale Yharnam",
+      "fishingHamlet": "Fiskerlejet",
+      "forbiddenWoods": "Den forbudte skov",
+      "hemwick": "Hemwicks benhusgyde",
+      "huntersNightmare": "Jægerens mareridt",
+      "mensis": "Mensis' mareridt",
+      "nightmareFrontier": "Mareridtets grænse",
+      "oldYharnam": "Det gamle Yharnam",
+      "other": "Andet",
+      "researchHall": "Forskningssalen",
+      "upperCathedral": "Det øvre katedralkvarter",
+      "yahargul": "Yahar'gul, den usete landsby"
+    },
     "close": "Luk det åbne vindue",
+    "confirm": "Bekræft",
+    "credit": "Genvejstabel: Argagaes' bloodborne-save-editor-tool (GPL-3.0). Objektnavne er spillets interne navne.",
     "dragDrop": "Du kan også slippe en gemmefil på vinduet for at åbne den.",
     "help": "Vis denne liste",
-    "open": "Åbn en gemning",
+    "includeInferred": "Medtag udledte poster i massehandlinger",
+    "kinds": {
+      "door": "Dør",
+      "flag": "Flag {{flag}}",
+      "lever": "Håndtag",
+      "object": "Objekt"
+    },
+    "lead": "Åbn eller lås døre, håndtag og elevatorer efter område. {{tested}} af de {{count}} poster er testet én ad gangen i spillet; resten er udledt.",
+    "lockAll": "Lås alle",
+    "lockTested": "Lås de testede",
+    "locked": "Låst",
+    "noChange": "Sæt eller fjern flueben ved en genvej, og bekræft.",
+    "notice": "En genvej kan også hænge sammen med fremskridt (boss, NPC, område). De udledte poster stammer fra sammenligninger med alle genveje åbne og er aldrig prøvet alene: behold en sikkerhedskopi.",
+    "onlyTested": "Kun testede",
+    "open": "Åben",
+    "openAll": "Åbn alle",
+    "openArea": "Åbn område",
+    "openTested": "Åbn de testede",
+    "pending": "{{count}} ændring(er) at bekræfte",
     "redo": "Gentag",
     "save": "Gem ændringer",
-    "title": "Tastaturgenveje",
+    "title": "Genveje",
     "undo": "Fortryd",
     "zoom": "Zoom ind / ud",
     "zoomReset": "Nulstil zoom"
@@ -940,17 +1105,29 @@
     "backupTitle": "Backup-først arbejdsgang",
     "bosses": "Bosser",
     "bossesDescription": "Fremdriftsstatus",
+    "chalices": "Bægre",
+    "chalicesDescription": "Altre og fangekældre",
     "character": "Karakter",
     "characterData": "Karakterdata",
     "characterDescription": "Identitet og placering",
     "flags": "Flag",
     "flagsDescription": "Avancerede indstillinger",
+    "groups": {
+      "character": "Karakter",
+      "items": "Genstande",
+      "tools": "Værktøjer",
+      "world": "Verden"
+    },
+    "hex": "Hex-editor",
+    "hexDescription": "Rå bytes i gemningen",
     "inventory": "Inventar",
     "inventoryDescription": "Genstande og udstyr",
     "npcs": "NPC'er",
     "npcsDescription": "Forskning i genoplivning",
     "patches": "Patch",
     "patchesDescription": "Patches til gemte spil",
+    "shortcuts": "Genveje",
+    "shortcutsDescription": "Døre, håndtag, elevatorer",
     "stats": "Statistik",
     "statsDescription": "Attributter og ekkoer",
     "storage": "Opbevaring",

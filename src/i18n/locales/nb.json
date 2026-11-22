@@ -181,6 +181,54 @@
     "storage": "Lager",
     "title": "Ledige plasser"
   },
+  "chalices": {
+    "all": "Alle",
+    "altar": "Alter {{slot}}",
+    "altars": "Altere",
+    "assign": "Sett på alter {{slot}}",
+    "assigned": "{{glyph}} er nå på alter {{slot}}.",
+    "catalogue": "Katalog over fangehull",
+    "categories": {
+      "bloodgems": "Blodedelstener",
+      "equipment": "Utstyr",
+      "farming": "Ekko og materialer",
+      "research": "Forskningskart",
+      "research_crash": "Rapporterte krasj",
+      "testing": "Tester og fjernet innhold"
+    },
+    "categoryFilter": "Kategorier",
+    "count": "{{count}} fangehull",
+    "countLimited": "{{shown}} av {{count}} vist: avgrens søket",
+    "crashAccept": "Forstått: dette kartet er meldt å krasje spillet. Jeg har en sikkerhetskopi.",
+    "credit": "Katalog og alteroppsett: Argagaes' bloodborne-save-editor-tool og Noxdes Chalice Editor (GPL-3.0). Beskrivelsene er notater fra fellesskapet på engelsk.",
+    "empty": "Tomt",
+    "emptyHint": "Intet fangehull",
+    "favorite": "Favoritt: {{glyph}}",
+    "findGlyph": "Sjekk",
+    "glyph": "Glyf",
+    "glyphFound": "«{{glyph}}» funnet i katalogen.",
+    "glyphPlaceholder": "Skriv et glyf (f.eks. cummmfpk)",
+    "glyphUnknown": "«{{glyph}}» er ikke i katalogen: redigeringen kan ikke bygge et fangehull bare fra et glyf.",
+    "lead": "Sett et kjent fangehull på ett av de seks alterne i Jegerens drøm. Bare oppføringer fra katalogen skrives: 458 fangehull, pluss 145 forskningskart som er meldt å krasje spillet.",
+    "onlyFavorites": "Bare favoritter ({{count}})",
+    "pick": "Velg et fangehull i listen, eller sjekk et glyf.",
+    "researchNotice": "Forsknings- og testkart er bygget fra et testfangehull med andre kart-ID-er. Oppførselen er ikke testet.",
+    "rewardFilter": "Belønning",
+    "rewards": {
+      "echoes": "Blodekko",
+      "gems": "Edelstener",
+      "lost": "Tapte våpen",
+      "materials": "Materialer",
+      "uncanny": "Uhyggelige våpen"
+    },
+    "search": "Søk etter et glyf eller en belønning",
+    "selection": "Valgt fangehull",
+    "showCrashes": "Vis rapporterte krasj",
+    "target": "Alter {{slot}}",
+    "title": "Begeraltere",
+    "unlisted": "Ikke i katalogen",
+    "unsupported": "Denne lagringen har ikke et støttet alteroppsett."
+  },
   "character": {
     "playtimeHours": "Timer",
     "playtimeMinutes": "Minutter",
@@ -333,6 +381,20 @@
     "shape": "Form",
     "slots": "Edelsteinsplasser",
     "unavailable": "Denne handlingen har ingen tilgjengelige felt som kan sammenlignes. Den kan påvirke data som ikke vises her."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Utledet",
+      "tested": "Testet i spillet",
+      "untested": "Ikke testet"
+    },
+    "levelHelp": {
+      "inferred": "Utledet fra sammenligninger av lagringer, aldri prøvd alene.",
+      "tested": "Sjekket i spillet på en ekte lagring.",
+      "untested": "Aldri prøvd i spillet."
+    },
+    "notice": "Denne skrivingen er ikke fullt testet i spillet. Behold en sikkerhetskopi og test før du spiller videre.",
+    "title": "Eksperimentelt"
   },
   "fileMenu": {
     "backups": "Sikkerhetskopihistorikk…",
@@ -529,6 +591,66 @@
     "title": "Validerte effekter og egendefinerte sett",
     "unableToApply": "Kan ikke anvende denne endringen."
   },
+  "hex": {
+    "bit": "bit {{mask}}: {{state}}",
+    "bytes": "byte",
+    "errors": {
+      "length": "Skriv mellom 1 og 256 byte om gangen.",
+      "offset": "Denne offseten er utenfor lagringen.",
+      "pattern": "Skriv to heks-sifre per byte, f.eks. 40 F0 FF FF.",
+      "range": "Disse bytene går forbi slutten av lagringen.",
+      "structure": "Avvist: med disse bytene kan redigeringen ikke lenger lese lagringen, eller gjenstander ville dukke opp eller forsvinne. Ingenting ble skrevet.",
+      "unchanged": "Disse bytene står allerede i lagringen."
+    },
+    "field": "Gå til et kjent felt",
+    "fields": {
+      "lamp": "Lykt",
+      "shortcut": "Snarvei",
+      "username": "Jegernavn"
+    },
+    "found": "Funnet ved {{offset}}.",
+    "goTo": "Gå til",
+    "lead": "Bla gjennom hele lagringen, finn et bytemønster og skriv rå byte. Kjente områder er farget.",
+    "legend": "Forklaring",
+    "modes": {
+      "hex": "Hex-byte",
+      "text": "Tekst"
+    },
+    "next": "Neste",
+    "notFound": "Fant ikke mønsteret.",
+    "notice": "Rå byte kan ødelegge en lagring. En skriving avvises hvis redigeringen ikke lenger kan lese lagringen, eller hvis gjenstander dukker opp eller forsvinner, og hver skriving kan angres.",
+    "off": "av",
+    "offset": "Offset",
+    "on": "på",
+    "pageDown": "Neste side",
+    "pageUp": "Forrige side",
+    "patternMode": "Søkemodus",
+    "previous": "Forrige",
+    "region": "Gå til et område",
+    "regions": {
+      "altar": "Alter",
+      "altarFlags": "Alterfremdrift",
+      "appearance": "Utseende",
+      "character": "Karakter og statistikk",
+      "equipment": "Utstyrsoppføringer",
+      "flags": "Hendelsesflagg",
+      "header": "Hode",
+      "inventory": "Inventar",
+      "keyItems": "Nøkkelgjenstander",
+      "storage": "Lager",
+      "upgrades": "Edelstener og runer"
+    },
+    "search": "Mønster å finne",
+    "title": "Hex-redigering",
+    "unknownZone": "Ikke identifisert",
+    "value": "Byte",
+    "word": "32-bits verdi (little-endian)",
+    "write": "Skriv",
+    "writeAt": "Byte å skrive ved {{offset}}",
+    "writeHelp": "To heks-sifre per byte (opptil 256 byte). Filstørrelsen endres aldri.",
+    "written": "{{count}} byte skrevet ved {{offset}}.",
+    "zone": "Område"
+  },
   "home": {
     "eyebrow": "Offline karakterbehandling",
     "guide": "Les dekrypteringsveiledningen",
@@ -629,6 +751,7 @@
       "key": "gjenstand",
       "weapon": "våpen"
     },
+    "viewBytes": "Vis byte",
     "weaponLevel": "Våpennivå:"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "Sendt til konsollen og kontrollert: {{path}}. Konsollens forrige versjon ble lagt til i sikkerhetskopihistorikken."
   },
   "revision": {
+    "altarChanged": "Begeralter endret",
     "bossUpdated": "Oppdatert bossframgang",
+    "bytesWritten": "Byte skrevet",
     "changes": "{{count}} endringer",
     "characterUpdated": "Oppdatert karakterdata",
     "close": "Lukk endringslogg",
@@ -860,6 +985,7 @@
     "patchesApplied": "Bloodborne-patcher brukt",
     "quantityChanged": "Oppdatert gjenstandsantall",
     "redo": "Gjør om",
+    "shortcutsChanged": "Snarveier endret",
     "slotGemChanged": "Oppdatert innhold i utstyrsplass",
     "slotShapeChanged": "Oppdatert utstyrsplassens form",
     "statsUpdated": "Oppdatert karakterstatistikk",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Ulagrede endringer"
   },
   "shortcuts": {
+    "applied": "{{count}} snarvei(er) endret.",
+    "areaCount": "{{open}}/{{count}} åpne",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Forelesningsbygningen",
+      "cainhurst": "Det forlatte Cainhurst-slottet",
+      "cathedralWard": "Katedralkvartalet",
+      "centralYharnam": "Sentrale Yharnam",
+      "fishingHamlet": "Fiskeværet",
+      "forbiddenWoods": "Den forbudte skogen",
+      "hemwick": "Hemwicks beinhusgate",
+      "huntersNightmare": "Jegerens mareritt",
+      "mensis": "Mensis' mareritt",
+      "nightmareFrontier": "Marerittets grense",
+      "oldYharnam": "Gamle Yharnam",
+      "other": "Annet",
+      "researchHall": "Forskningssalen",
+      "upperCathedral": "Øvre katedralkvartal",
+      "yahargul": "Yahar'gul, den usette landsbyen"
+    },
     "close": "Lukk det åpne vinduet",
+    "confirm": "Bekreft",
+    "credit": "Snarveitabell: Argagaes' bloodborne-save-editor-tool (GPL-3.0). Objektnavn er spillets interne navn.",
     "dragDrop": "Du kan også slippe en lagringsfil på vinduet for å åpne den.",
     "help": "Vis denne listen",
-    "open": "Åpne en lagring",
+    "includeInferred": "Ta med utledede oppføringer i massehandlinger",
+    "kinds": {
+      "door": "Dør",
+      "flag": "Flagg {{flag}}",
+      "lever": "Spak",
+      "object": "Objekt"
+    },
+    "lead": "Åpne eller lås dører, spaker og heiser etter område. {{tested}} av de {{count}} oppføringene er testet én og én i spillet; resten er utledet.",
+    "lockAll": "Lås alle",
+    "lockTested": "Lås de testede",
+    "locked": "Låst",
+    "noChange": "Kryss av eller fjern en snarvei, og bekreft.",
+    "notice": "En snarvei kan også henge sammen med fremdrift (boss, NPC, område). De utledede oppføringene kommer fra sammenligninger med alle snarveier åpne og er aldri prøvd alene: behold en sikkerhetskopi.",
+    "onlyTested": "Bare testede",
+    "open": "Åpen",
+    "openAll": "Åpne alle",
+    "openArea": "Åpne område",
+    "openTested": "Åpne de testede",
+    "pending": "{{count}} endring(er) å bekrefte",
     "redo": "Gjør om",
     "save": "Lagre endringer",
-    "title": "Hurtigtaster",
+    "title": "Snarveier",
     "undo": "Angre",
     "zoom": "Zoom inn / ut",
     "zoomReset": "Tilbakestill zoom"
@@ -940,17 +1105,29 @@
     "backupTitle": "Sikkerhetskopi-først arbeidsflyt",
     "bosses": "Sjefer",
     "bossesDescription": "Fremdriftsstatus",
+    "chalices": "Begre",
+    "chalicesDescription": "Altere og fangehull",
     "character": "Karakter",
     "characterData": "Karakterdata",
     "characterDescription": "Identitet og posisjon",
     "flags": "Flagg",
     "flagsDescription": "Avanserte innstillinger",
+    "groups": {
+      "character": "Karakter",
+      "items": "Gjenstander",
+      "tools": "Verktøy",
+      "world": "Verden"
+    },
+    "hex": "Hex-redigering",
+    "hexDescription": "Rå byte i lagringen",
     "inventory": "Inventar",
     "inventoryDescription": "Gjenstander og utstyr",
     "npcs": "NPC-er",
     "npcsDescription": "Forskning på gjenoppliving",
     "patches": "Patch",
     "patchesDescription": "Patcher for lagrede spill",
+    "shortcuts": "Snarveier",
+    "shortcutsDescription": "Dører, spaker, heiser",
     "stats": "Statistikk",
     "statsDescription": "Attributter og ekkoer",
     "storage": "Lager",

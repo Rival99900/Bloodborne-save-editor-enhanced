@@ -20,7 +20,7 @@ for (const language of ["en", "fr"]) {
 
 test("bulk actions: tabs, Gem slots and import selection", async ({ page }) => {
   const errors = await openEditor(page);
-  await page.locator(".inventory-btn").last().click();
+  await page.getByRole("button", { name: "Bulk actions" }).click();
   const tabs = page.locator(".bulk-dialog__tabs button");
   await expect(tabs).toHaveCount(5);
 
@@ -91,5 +91,72 @@ test("recent saves can be removed one by one", async ({ page }) => {
   await expect(page.locator(".file-menu__recent")).toHaveCount(before - 1);
   await expect(page.locator(".file-menu__panel")).toContainText("userdata0001");
   await expect(page.locator(".file-menu__panel")).not.toContainText("userdata0002");
+  expect(errors).toEqual([]);
+});
+
+test("chalice altars: catalogue, glyph check, crash guard and assignment", async ({ page }) => {
+  const errors = await openEditor(page, "en");
+  await page.locator(".sidebar__nav a", { hasText: "Chalices" }).click();
+  await expect(page.locator(".altar-card")).toHaveCount(6);
+  await expect(page.locator(".altar-card").nth(4)).toContainText("cummmfpk");
+
+  await page.locator(".chalices__glyph input").fill("not-a-glyph");
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await expect(page.locator(".chalices__detail")).toContainText("is not in the catalogue");
+  await page.locator(".chalices__glyph input").fill("8i29rqz3");
+  await page.getByRole("button", { name: "Check", exact: true }).click();
+  await expect(page.locator(".chalices__detail-glyph")).toHaveText("8i29rqz3");
+  await page.getByRole("button", { name: "Put on altar 1" }).click();
+  await expect(page.locator(".altar-card").first()).toContainText("8i29rqz3");
+
+  // Reported crashes stay hidden, and need an explicit confirmation.
+  await expect(page.getByRole("button", { name: "Reported crashes" })).toHaveCount(0);
+  await page
+    .locator(".chalices__check", { hasText: "Show reported crashes" })
+    .locator("input")
+    .check();
+  await page.getByRole("button", { name: "Reported crashes" }).click();
+  await page.locator(".chalices__row").first().click();
+  await expect(page.getByRole("button", { name: "Put on altar 1" })).toBeDisabled();
+  await page.locator(".chalices__crash input").check();
+  await expect(page.getByRole("button", { name: "Put on altar 1" })).toBeEnabled();
+  expect(errors).toEqual([]);
+});
+
+test("shortcuts: bulk actions touch tested entries only", async ({ page }) => {
+  const errors = await openEditor(page, "en");
+  await page.locator(".sidebar__nav a", { hasText: "Shortcuts" }).click();
+  await expect(page.locator(".shortcuts__area")).toHaveCount(14);
+  await page.getByRole("button", { name: "Lock the tested ones" }).click();
+  await page.getByRole("button", { name: "Confirm", exact: true }).click();
+  const calls = await page.evaluate(() => window.__MOCK_CALLS__);
+  const set = calls.filter(([name]) => name === "set_shortcuts").at(-1);
+  const tested = await page.evaluate(() =>
+    window.__MOCK_DATA__.world.shortcuts.filter((s) => s.verified).map((s) => s.eventFlag),
+  );
+  expect(set[1].changes.length).toBeGreaterThan(0);
+  for (const change of set[1].changes) {
+    expect(tested).toContain(change.eventFlag);
+    expect(change.open).toBe(false);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("hex editor: regions, search, write and jump from the inventory", async ({ page }) => {
+  const errors = await openEditor(page, "en");
+  await page.locator('[role="listbox"]').focus();
+  await page.keyboard.press("ArrowDown");
+  await page.getByRole("button", { name: "View bytes" }).click();
+  await expect(page.locator(".hex__detail")).toContainText("Inventory");
+
+  await page.locator(".hex__search input").fill("46 41 43 45");
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.locator(".hex__detail")).toContainText("Found at");
+  await page.locator(".hex__write input").fill("zz");
+  await page.getByRole("button", { name: "Write", exact: true }).click();
+  await expect(page.locator(".hex__detail")).toContainText("two hex digits");
+  await page.locator(".hex__write input").fill("47");
+  await page.getByRole("button", { name: "Write", exact: true }).click();
+  await expect(page.locator(".hex__detail")).toContainText("1 byte(s) written");
   expect(errors).toEqual([]);
 });

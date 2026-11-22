@@ -181,6 +181,54 @@
     "storage": "Armazenamento",
     "title": "Espaços livres"
   },
+  "chalices": {
+    "all": "Todos",
+    "altar": "Altar {{slot}}",
+    "altars": "Altares",
+    "assign": "Pôr no altar {{slot}}",
+    "assigned": "{{glyph}} está agora no altar {{slot}}.",
+    "catalogue": "Catálogo de masmorras",
+    "categories": {
+      "bloodgems": "Gemas de sangue",
+      "equipment": "Equipamento",
+      "farming": "Ecos e materiais",
+      "research": "Mapas de investigação",
+      "research_crash": "Falhas reportadas",
+      "testing": "Testes e conteúdo cortado"
+    },
+    "categoryFilter": "Categorias",
+    "count": "{{count}} masmorra(s)",
+    "countLimited": "{{shown}} de {{count}} mostradas: afina a pesquisa",
+    "crashAccept": "Entendido: este mapa faz o jogo falhar. Tenho uma cópia.",
+    "credit": "Catálogo e disposição dos altares: bloodborne-save-editor-tool de Argagaes e Chalice Editor de Noxde (GPL-3.0). As descrições são notas da comunidade em inglês.",
+    "empty": "Vazio",
+    "emptyHint": "Sem masmorra",
+    "favorite": "Favorito: {{glyph}}",
+    "findGlyph": "Verificar",
+    "glyph": "Glifo",
+    "glyphFound": "«{{glyph}}» encontrado no catálogo.",
+    "glyphPlaceholder": "Escreve um glifo (ex. cummmfpk)",
+    "glyphUnknown": "«{{glyph}}» não está no catálogo: o editor não consegue criar uma masmorra só com um glifo.",
+    "lead": "Põe uma masmorra conhecida num dos seis altares do Sonho do caçador. Só são escritos registos do catálogo: 458 masmorras, mais 145 mapas de investigação que fazem o jogo falhar.",
+    "onlyFavorites": "Só favoritos ({{count}})",
+    "pick": "Escolhe uma masmorra da lista ou verifica um glifo.",
+    "researchNotice": "Os mapas de investigação e teste são criados a partir de uma masmorra de teste com outros identificadores. O comportamento não está validado.",
+    "rewardFilter": "Recompensa",
+    "rewards": {
+      "echoes": "Ecos de sangue",
+      "gems": "Gemas",
+      "lost": "Armas perdidas",
+      "materials": "Materiais",
+      "uncanny": "Armas insólitas"
+    },
+    "search": "Procurar um glifo ou uma recompensa",
+    "selection": "Masmorra escolhida",
+    "showCrashes": "Mostrar falhas reportadas",
+    "target": "Altar {{slot}}",
+    "title": "Altares de cálices",
+    "unlisted": "Fora do catálogo",
+    "unsupported": "Este save não tem uma disposição de altares suportada."
+  },
   "character": {
     "playtimeHours": "Horas",
     "playtimeMinutes": "Minutos",
@@ -333,6 +381,20 @@
     "shape": "Forma",
     "slots": "Espaços de gemas",
     "unavailable": "Esta operação não tem campos expostos comparáveis. Pode afetar dados que não são apresentados aqui."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Deduzido",
+      "tested": "Testado no jogo",
+      "untested": "Não testado"
+    },
+    "levelHelp": {
+      "inferred": "Deduzido de comparações de saves, nunca experimentado sozinho.",
+      "tested": "Verificado no jogo com um save real.",
+      "untested": "Nunca experimentado no jogo."
+    },
+    "notice": "Esta escrita não está totalmente validada no jogo. Guarda uma cópia e testa antes de continuar.",
+    "title": "Experimental"
   },
   "fileMenu": {
     "backups": "Histórico de cópias…",
@@ -529,6 +591,66 @@
     "title": "Efeitos validados e conjuntos personalizados",
     "unableToApply": "Não foi possível aplicar esta alteração."
   },
+  "hex": {
+    "bit": "bit {{mask}}: {{state}}",
+    "bytes": "bytes",
+    "errors": {
+      "length": "Escreve entre 1 e 256 bytes de cada vez.",
+      "offset": "Este endereço está fora do save.",
+      "pattern": "Escreve dois dígitos hexadecimais por byte, ex. 40 F0 FF FF.",
+      "range": "Estes bytes passam do fim do save.",
+      "structure": "Recusado: com estes bytes o editor deixa de conseguir ler o save, ou apareceriam ou desapareceriam objetos. Nada foi escrito.",
+      "unchanged": "Estes bytes já estão no save."
+    },
+    "field": "Ir para um campo conhecido",
+    "fields": {
+      "lamp": "Lanterna",
+      "shortcut": "Atalho",
+      "username": "Nome do caçador"
+    },
+    "found": "Encontrado em {{offset}}.",
+    "goTo": "Ir para",
+    "lead": "Percorre todo o save, procura um padrão de bytes e escreve bytes em bruto. As zonas conhecidas estão coloridas.",
+    "legend": "Legenda",
+    "modes": {
+      "hex": "Bytes hexadecimais",
+      "text": "Texto"
+    },
+    "next": "Seguinte",
+    "notFound": "Padrão não encontrado.",
+    "notice": "Bytes em bruto podem corromper um save. Uma escrita é recusada se o editor deixar de conseguir ler o save ou se aparecerem ou desaparecerem objetos, e cada escrita pode ser anulada.",
+    "off": "desligado",
+    "offset": "Endereço",
+    "on": "ligado",
+    "pageDown": "Página seguinte",
+    "pageUp": "Página anterior",
+    "patternMode": "Modo de pesquisa",
+    "previous": "Anterior",
+    "region": "Ir para uma zona",
+    "regions": {
+      "altar": "Altar",
+      "altarFlags": "Progresso do altar",
+      "appearance": "Aparência",
+      "character": "Personagem e estatísticas",
+      "equipment": "Registos de equipamento",
+      "flags": "Flags de eventos",
+      "header": "Cabeçalho",
+      "inventory": "Inventário",
+      "keyItems": "Objetos-chave",
+      "storage": "Armazém",
+      "upgrades": "Gemas e runas"
+    },
+    "search": "Padrão a procurar",
+    "title": "Editor hexadecimal",
+    "unknownZone": "Não identificada",
+    "value": "Byte",
+    "word": "Valor de 32 bits (little-endian)",
+    "write": "Escrever",
+    "writeAt": "Bytes a escrever em {{offset}}",
+    "writeHelp": "Dois dígitos hexadecimais por byte (até 256 bytes). O tamanho do ficheiro nunca muda.",
+    "written": "{{count}} byte(s) escrito(s) em {{offset}}.",
+    "zone": "Zona"
+  },
   "home": {
     "eyebrow": "Gestão de personagem offline",
     "guide": "Leia o guia de descodificação",
@@ -629,6 +751,7 @@
       "key": "chave",
       "weapon": "arma"
     },
+    "viewBytes": "Ver bytes",
     "weaponLevel": "Nível da arma:"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "Enviado para a consola e verificado: {{path}}. A versão anterior da consola foi adicionada ao histórico de cópias."
   },
   "revision": {
+    "altarChanged": "Altar de cálice alterado",
     "bossUpdated": "Progresso dos chefes atualizado",
+    "bytesWritten": "Bytes escritos",
     "changes": "{{count}} alterações",
     "characterUpdated": "Dados do personagem atualizados",
     "close": "Fechar registo de alterações",
@@ -860,6 +985,7 @@
     "patchesApplied": "Patches de Bloodborne aplicados",
     "quantityChanged": "Quantidade do item atualizada",
     "redo": "Refazer",
+    "shortcutsChanged": "Atalhos alterados",
     "slotGemChanged": "Conteúdo do encaixe do equipamento atualizado",
     "slotShapeChanged": "Forma do encaixe do equipamento atualizada",
     "statsUpdated": "Estatísticas do personagem atualizadas",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Alterações não guardadas"
   },
   "shortcuts": {
+    "applied": "{{count}} atalho(s) alterado(s).",
+    "areaCount": "{{open}}/{{count}} abertos",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Edifício de Aulas",
+      "cainhurst": "Castelo Abandonado de Cainhurst",
+      "cathedralWard": "Bairro da Catedral",
+      "centralYharnam": "Centro de Yharnam",
+      "fishingHamlet": "Aldeia de Pescadores",
+      "forbiddenWoods": "Bosque Proibido",
+      "hemwick": "Viela dos Ossários de Hemwick",
+      "huntersNightmare": "Pesadelo do Caçador",
+      "mensis": "Pesadelo de Mensis",
+      "nightmareFrontier": "Fronteira do Pesadelo",
+      "oldYharnam": "Velha Yharnam",
+      "other": "Outro",
+      "researchHall": "Salão de Pesquisa",
+      "upperCathedral": "Bairro Superior da Catedral",
+      "yahargul": "Yahar'gul, Aldeia Invisível"
+    },
     "close": "Fechar a janela aberta",
+    "confirm": "Confirmar",
+    "credit": "Tabela de atalhos: bloodborne-save-editor-tool de Argagaes (GPL-3.0). Os nomes dos objetos são os nomes internos do jogo.",
     "dragDrop": "Também pode largar um ficheiro de gravação na janela para o abrir.",
     "help": "Mostrar esta lista",
-    "open": "Abrir uma gravação",
+    "includeInferred": "Incluir entradas deduzidas nas ações em grupo",
+    "kinds": {
+      "door": "Porta",
+      "flag": "Flag {{flag}}",
+      "lever": "Alavanca",
+      "object": "Objeto"
+    },
+    "lead": "Abre ou tranca portas, alavancas e elevadores por zona. {{tested}} das {{count}} entradas foram testadas uma a uma no jogo; as outras são deduzidas.",
+    "lockAll": "Trancar tudo",
+    "lockTested": "Trancar os testados",
+    "locked": "Trancado",
+    "noChange": "Marca ou desmarca um atalho e confirma.",
+    "notice": "Um atalho também pode estar ligado ao progresso (chefe, NPC, zona). As entradas deduzidas vêm de comparar saves com todos os atalhos abertos e nunca foram experimentadas sozinhas: guarda uma cópia.",
+    "onlyTested": "Só testados",
+    "open": "Aberto",
+    "openAll": "Abrir tudo",
+    "openArea": "Abrir a zona",
+    "openTested": "Abrir os testados",
+    "pending": "{{count}} alteração(ões) a confirmar",
     "redo": "Refazer",
     "save": "Guardar alterações",
-    "title": "Atalhos de teclado",
+    "title": "Atalhos",
     "undo": "Anular",
     "zoom": "Aumentar / reduzir zoom",
     "zoomReset": "Repor zoom"
@@ -940,17 +1105,29 @@
     "backupTitle": "Fluxo com cópia de segurança",
     "bosses": "Chefes",
     "bossesDescription": "Estado de progresso",
+    "chalices": "Cálices",
+    "chalicesDescription": "Altares e masmorras",
     "character": "Personagem",
     "characterData": "Dados da personagem",
     "characterDescription": "Identidade e posição",
     "flags": "Bandeiras",
     "flagsDescription": "Definições avançadas",
+    "groups": {
+      "character": "Personagem",
+      "items": "Objetos",
+      "tools": "Ferramentas",
+      "world": "Mundo"
+    },
+    "hex": "Editor hexadecimal",
+    "hexDescription": "Bytes em bruto do save",
     "inventory": "Inventário",
     "inventoryDescription": "Itens e equipamento",
     "npcs": "NPC",
     "npcsDescription": "Investigação de reanimação",
     "patches": "Patch",
     "patchesDescription": "Patches de gravações",
+    "shortcuts": "Atalhos",
+    "shortcutsDescription": "Portas, alavancas, elevadores",
     "stats": "Estatísticas",
     "statsDescription": "Atributos e ecos",
     "storage": "Armazenamento",

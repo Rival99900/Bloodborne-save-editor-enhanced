@@ -181,6 +181,54 @@
     "storage": "Stockage",
     "title": "Emplacements libres"
   },
+  "chalices": {
+    "all": "Tous",
+    "altar": "Autel {{slot}}",
+    "altars": "Autels",
+    "assign": "Placer sur l'autel {{slot}}",
+    "assigned": "{{glyph}} est maintenant sur l'autel {{slot}}.",
+    "catalogue": "Catalogue des donjons",
+    "categories": {
+      "bloodgems": "Gemmes de sang",
+      "equipment": "Équipement",
+      "farming": "Échos et matériaux",
+      "research": "Cartes de recherche",
+      "research_crash": "Crashs signalés",
+      "testing": "Tests et contenu coupé"
+    },
+    "categoryFilter": "Catégories",
+    "count": "{{count}} donjon(s)",
+    "countLimited": "{{shown}} donjons affichés sur {{count}} : affine la recherche",
+    "crashAccept": "J'ai compris : cette carte est signalée comme faisant planter le jeu. J'ai une sauvegarde.",
+    "credit": "Catalogue et disposition des autels : bloodborne-save-editor-tool d'Argagaes et Chalice Editor de Noxde (GPL-3.0). Les descriptions sont des notes de la communauté, en anglais.",
+    "empty": "Vide",
+    "emptyHint": "Aucun donjon",
+    "favorite": "Favori : {{glyph}}",
+    "findGlyph": "Vérifier",
+    "glyph": "Glyphe",
+    "glyphFound": "« {{glyph}} » trouvé dans le catalogue.",
+    "glyphPlaceholder": "Tape un glyphe (ex. cummmfpk)",
+    "glyphUnknown": "« {{glyph}} » n'est pas dans le catalogue : l'éditeur ne peut pas construire un donjon à partir d'un glyphe seul.",
+    "lead": "Place un donjon connu sur un des six autels du Rêve du chasseur. Seuls des enregistrements du catalogue sont écrits : 458 donjons, plus 145 cartes de recherche signalées comme faisant planter le jeu.",
+    "onlyFavorites": "Favoris seulement ({{count}})",
+    "pick": "Choisis un donjon dans la liste, ou vérifie un glyphe.",
+    "researchNotice": "Les cartes de recherche et de test sont construites à partir d'un donjon de test avec d'autres identifiants de carte. Leur comportement n'est pas validé.",
+    "rewardFilter": "Récompense",
+    "rewards": {
+      "echoes": "Échos de sang",
+      "gems": "Gemmes",
+      "lost": "Armes perdues",
+      "materials": "Matériaux",
+      "uncanny": "Armes insolites"
+    },
+    "search": "Chercher un glyphe ou une récompense",
+    "selection": "Donjon choisi",
+    "showCrashes": "Montrer les crashs signalés",
+    "target": "Autel {{slot}}",
+    "title": "Autels de calices",
+    "unlisted": "Hors catalogue",
+    "unsupported": "Cette sauvegarde n'a pas de disposition d'autels prise en charge."
+  },
   "character": {
     "playtimeHours": "Heures",
     "playtimeMinutes": "Minutes",
@@ -333,6 +381,20 @@
     "shape": "Forme",
     "slots": "Emplacements de gemmes",
     "unavailable": "Cette opération ne comporte aucun champ exposé comparable. Elle peut modifier des données non affichées ici."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Déduit",
+      "tested": "Testé en jeu",
+      "untested": "Non testé"
+    },
+    "levelHelp": {
+      "inferred": "Déduit de comparaisons de sauvegardes, jamais essayé seul.",
+      "tested": "Vérifié en jeu sur une vraie sauvegarde.",
+      "untested": "Jamais essayé en jeu."
+    },
+    "notice": "Cette écriture n'est pas entièrement validée en jeu. Garde une sauvegarde et teste avant de continuer.",
+    "title": "Expérimental"
   },
   "fileMenu": {
     "backups": "Historique des sauvegardes…",
@@ -529,6 +591,66 @@
     "title": "Effets validés et ensembles personnalisés",
     "unableToApply": "Impossible d’appliquer cette modification."
   },
+  "hex": {
+    "bit": "bit {{mask}} : {{state}}",
+    "bytes": "octets",
+    "errors": {
+      "length": "Écris entre 1 et 256 octets à la fois.",
+      "offset": "Cette adresse est en dehors de la sauvegarde.",
+      "pattern": "Entre deux chiffres hexa par octet, ex. 40 F0 FF FF.",
+      "range": "Ces octets dépassent la fin de la sauvegarde.",
+      "structure": "Refusé : avec ces octets, l'éditeur ne peut plus lire la sauvegarde, ou des objets apparaîtraient ou disparaîtraient. Rien n'a été écrit.",
+      "unchanged": "Ces octets sont déjà dans la sauvegarde."
+    },
+    "field": "Aller à un champ connu",
+    "fields": {
+      "lamp": "Lanterne",
+      "shortcut": "Raccourci",
+      "username": "Nom du chasseur"
+    },
+    "found": "Trouvé en {{offset}}.",
+    "goTo": "Aller à",
+    "lead": "Parcours toute la sauvegarde, cherche un motif d'octets et écris des octets bruts. Les zones connues sont colorées.",
+    "legend": "Légende",
+    "modes": {
+      "hex": "Octets hexa",
+      "text": "Texte"
+    },
+    "next": "Suivant",
+    "notFound": "Motif introuvable.",
+    "notice": "Des octets bruts peuvent corrompre une sauvegarde. Une écriture est refusée si l'éditeur ne peut plus lire la sauvegarde ou si des objets apparaissent ou disparaissent, et chaque écriture peut être annulée.",
+    "off": "désactivé",
+    "offset": "Adresse",
+    "on": "activé",
+    "pageDown": "Page suivante",
+    "pageUp": "Page précédente",
+    "patternMode": "Mode de recherche",
+    "previous": "Précédent",
+    "region": "Aller à une zone",
+    "regions": {
+      "altar": "Autel",
+      "altarFlags": "Progression de l'autel",
+      "appearance": "Apparence",
+      "character": "Personnage et stats",
+      "equipment": "Équipements",
+      "flags": "Flags d'événements",
+      "header": "En-tête",
+      "inventory": "Inventaire",
+      "keyItems": "Objets clés",
+      "storage": "Stockage",
+      "upgrades": "Gemmes et runes"
+    },
+    "search": "Motif à chercher",
+    "title": "Éditeur hexadécimal",
+    "unknownZone": "Non identifiée",
+    "value": "Octet",
+    "word": "Valeur 32 bits (little-endian)",
+    "write": "Écrire",
+    "writeAt": "Octets à écrire en {{offset}}",
+    "writeHelp": "Deux chiffres hexa par octet (256 octets maximum). La taille du fichier ne change jamais.",
+    "written": "{{count}} octet(s) écrit(s) en {{offset}}.",
+    "zone": "Zone"
+  },
   "home": {
     "eyebrow": "Gestion de personnage hors ligne",
     "guide": "Lire le guide de déchiffrement",
@@ -629,6 +751,7 @@
       "key": "objet",
       "weapon": "arme"
     },
+    "viewBytes": "Voir les octets",
     "weaponLevel": "Niveau d’arme :"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "Envoyé sur la console et vérifié : {{path}}. La version précédente de la console a été ajoutée à l’historique des sauvegardes."
   },
   "revision": {
+    "altarChanged": "Autel de calice modifié",
     "bossUpdated": "Progression des boss mise à jour",
+    "bytesWritten": "Octets écrits",
     "changes": "{{count}} modifications",
     "characterUpdated": "Données du personnage mises à jour",
     "close": "Fermer le journal des modifications",
@@ -860,6 +985,7 @@
     "patchesApplied": "Patchs Bloodborne appliqués",
     "quantityChanged": "Quantité de l'objet mise à jour",
     "redo": "Refaire",
+    "shortcutsChanged": "Raccourcis modifiés",
     "slotGemChanged": "Contenu de l'emplacement d'équipement mis à jour",
     "slotShapeChanged": "Forme d'emplacement d'équipement mise à jour",
     "statsUpdated": "Statistiques du personnage mises à jour",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Modifications non enregistrées"
   },
   "shortcuts": {
+    "applied": "{{count}} raccourci(s) modifié(s).",
+    "areaCount": "{{open}}/{{count}} ouverts",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Bâtiment de conférence",
+      "cainhurst": "Château oublié de Cainhurst",
+      "cathedralWard": "Faubourg de la Cathédrale",
+      "centralYharnam": "Centre de Yharnam",
+      "fishingHamlet": "Village de pêcheurs",
+      "forbiddenWoods": "Bois interdits",
+      "hemwick": "Sentier des sépultures de Hemwick",
+      "huntersNightmare": "Cauchemar du chasseur",
+      "mensis": "Cauchemar de Mensis",
+      "nightmareFrontier": "Frontière du cauchemar",
+      "oldYharnam": "Vieux Yharnam",
+      "other": "Autre",
+      "researchHall": "Laboratoire",
+      "upperCathedral": "Faubourg supérieur de la Cathédrale",
+      "yahargul": "Yahar'gul, le village invisible"
+    },
     "close": "Fermer la fenêtre ouverte",
+    "confirm": "Confirmer",
+    "credit": "Table des raccourcis : bloodborne-save-editor-tool d'Argagaes (GPL-3.0). Les noms d'objets sont les noms internes du jeu.",
     "dragDrop": "Vous pouvez aussi déposer un fichier de sauvegarde sur la fenêtre pour l’ouvrir.",
     "help": "Afficher cette liste",
-    "open": "Ouvrir une sauvegarde",
+    "includeInferred": "Inclure les entrées déduites dans les actions groupées",
+    "kinds": {
+      "door": "Porte",
+      "flag": "Flag {{flag}}",
+      "lever": "Levier",
+      "object": "Objet"
+    },
+    "lead": "Ouvre ou verrouille portes, leviers et ascenseurs par zone. {{tested}} des {{count}} entrées ont été testées en jeu une par une ; les autres sont déduites.",
+    "lockAll": "Tout verrouiller",
+    "lockTested": "Verrouiller les testés",
+    "locked": "Verrouillé",
+    "noChange": "Coche ou décoche un raccourci, puis confirme.",
+    "notice": "Un raccourci peut aussi être lié à la progression (boss, PNJ, zone). Les entrées déduites viennent de comparaisons de sauvegardes avec tous les raccourcis ouverts et n'ont jamais été essayées seules : garde une sauvegarde.",
+    "onlyTested": "Testés seulement",
+    "open": "Ouvert",
+    "openAll": "Tout ouvrir",
+    "openArea": "Ouvrir la zone",
+    "openTested": "Ouvrir les testés",
+    "pending": "{{count}} changement(s) à confirmer",
     "redo": "Rétablir",
     "save": "Enregistrer les modifications",
-    "title": "Raccourcis clavier",
+    "title": "Raccourcis",
     "undo": "Annuler",
     "zoom": "Zoom avant / arrière",
     "zoomReset": "Réinitialiser le zoom"
@@ -940,17 +1105,29 @@
     "backupTitle": "Sauvegarde prioritaire",
     "bosses": "Boss",
     "bossesDescription": "État de progression",
+    "chalices": "Calices",
+    "chalicesDescription": "Autels et donjons",
     "character": "Personnage",
     "characterData": "Données du personnage",
     "characterDescription": "Identité et position",
     "flags": "Drapeaux",
     "flagsDescription": "Paramètres avancés",
+    "groups": {
+      "character": "Personnage",
+      "items": "Objets",
+      "tools": "Outils",
+      "world": "Monde"
+    },
+    "hex": "Éditeur hexa",
+    "hexDescription": "Octets bruts de la sauvegarde",
     "inventory": "Inventaire",
     "inventoryDescription": "Objets et équipement",
     "npcs": "PNJ",
     "npcsDescription": "Recherche de réanimation",
     "patches": "Patch",
     "patchesDescription": "Patchs de sauvegarde",
+    "shortcuts": "Raccourcis",
+    "shortcutsDescription": "Portes, leviers, ascenseurs",
     "stats": "Statistiques",
     "statsDescription": "Attributs et échos",
     "storage": "Stockage",

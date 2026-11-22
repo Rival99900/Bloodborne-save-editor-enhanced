@@ -181,6 +181,54 @@
     "storage": "Storage",
     "title": "Free slots"
   },
+  "chalices": {
+    "all": "All",
+    "altar": "Altar {{slot}}",
+    "altars": "Altars",
+    "assign": "Put on altar {{slot}}",
+    "assigned": "{{glyph}} is now on altar {{slot}}.",
+    "catalogue": "Dungeon catalogue",
+    "categories": {
+      "bloodgems": "Blood Gems",
+      "equipment": "Equipment",
+      "farming": "Echoes and materials",
+      "research": "Research maps",
+      "research_crash": "Reported crashes",
+      "testing": "Tests and cut content"
+    },
+    "categoryFilter": "Categories",
+    "count": "{{count}} dungeon(s)",
+    "countLimited": "{{shown}} of {{count}} dungeons shown: refine the search",
+    "crashAccept": "I understand: this map is reported to crash the game. I have a backup.",
+    "credit": "Catalogue and altar layout: Argagaes' bloodborne-save-editor-tool and Noxde's Chalice Editor (GPL-3.0). Descriptions are community notes in English.",
+    "empty": "Empty",
+    "emptyHint": "No dungeon",
+    "favorite": "Favorite: {{glyph}}",
+    "findGlyph": "Check",
+    "glyph": "Glyph",
+    "glyphFound": "“{{glyph}}” found in the catalogue.",
+    "glyphPlaceholder": "Type a glyph (e.g. cummmfpk)",
+    "glyphUnknown": "“{{glyph}}” is not in the catalogue: the editor cannot build a dungeon from a glyph alone.",
+    "lead": "Put a known dungeon on one of the six altars of the Hunter's Dream. Only records of the catalogue are written: 458 dungeons, plus 145 research maps reported to crash.",
+    "onlyFavorites": "Favorites only ({{count}})",
+    "pick": "Pick a dungeon in the list, or check a glyph.",
+    "researchNotice": "Research and test maps are built from a test dungeon with other map identifiers. Their behaviour is not validated.",
+    "rewardFilter": "Reward",
+    "rewards": {
+      "echoes": "Blood Echoes",
+      "gems": "Gems",
+      "lost": "Lost weapons",
+      "materials": "Materials",
+      "uncanny": "Uncanny weapons"
+    },
+    "search": "Search a glyph or a reward",
+    "selection": "Selected dungeon",
+    "showCrashes": "Show reported crashes",
+    "target": "Altar {{slot}}",
+    "title": "Chalice altars",
+    "unlisted": "Not in the catalogue",
+    "unsupported": "This save does not have a supported altar layout."
+  },
   "character": {
     "playtimeHours": "Hours",
     "playtimeMinutes": "Minutes",
@@ -333,6 +381,20 @@
     "shape": "Shape",
     "slots": "Gem slots",
     "unavailable": "This operation has no comparable exposed fields. It may affect data not shown here."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Inferred",
+      "tested": "Tested in game",
+      "untested": "Not tested"
+    },
+    "levelHelp": {
+      "inferred": "Deduced from save comparisons, never tried on its own.",
+      "tested": "Checked in game on a real save.",
+      "untested": "Never tried in game."
+    },
+    "notice": "This write is not fully validated in game. Keep a backup and test before playing on.",
+    "title": "Experimental"
   },
   "fileMenu": {
     "backups": "Backup history…",
@@ -529,6 +591,66 @@
     "title": "Validated effects and custom sets",
     "unableToApply": "Unable to apply this change."
   },
+  "hex": {
+    "bit": "bit {{mask}}: {{state}}",
+    "bytes": "bytes",
+    "errors": {
+      "length": "Write between 1 and 256 bytes at once.",
+      "offset": "This offset is outside the save.",
+      "pattern": "Enter two hex digits per byte, e.g. 40 F0 FF FF.",
+      "range": "These bytes go past the end of the save.",
+      "structure": "Refused: with these bytes the editor can no longer read the save, or items would appear or disappear. Nothing was written.",
+      "unchanged": "These bytes are already in the save."
+    },
+    "field": "Go to a known field",
+    "fields": {
+      "lamp": "Lamp",
+      "shortcut": "Shortcut",
+      "username": "Hunter name"
+    },
+    "found": "Found at {{offset}}.",
+    "goTo": "Go to",
+    "lead": "Browse the whole save, find a byte pattern and write raw bytes. Known regions are coloured.",
+    "legend": "Legend",
+    "modes": {
+      "hex": "Hex bytes",
+      "text": "Text"
+    },
+    "next": "Next",
+    "notFound": "Pattern not found.",
+    "notice": "Raw bytes can corrupt a save. A write is refused when the editor can no longer read the save or when items appear or disappear, and every write can be undone.",
+    "off": "off",
+    "offset": "Offset",
+    "on": "on",
+    "pageDown": "Next page",
+    "pageUp": "Previous page",
+    "patternMode": "Search mode",
+    "previous": "Previous",
+    "region": "Go to a region",
+    "regions": {
+      "altar": "Altar",
+      "altarFlags": "Altar progress",
+      "appearance": "Appearance",
+      "character": "Character and stats",
+      "equipment": "Equipment records",
+      "flags": "Event flags",
+      "header": "Header",
+      "inventory": "Inventory",
+      "keyItems": "Key items",
+      "storage": "Storage",
+      "upgrades": "Gems and Runes"
+    },
+    "search": "Pattern to find",
+    "title": "Hex editor",
+    "unknownZone": "Not identified",
+    "value": "Byte",
+    "word": "32-bit value (little-endian)",
+    "write": "Write",
+    "writeAt": "Bytes to write at {{offset}}",
+    "writeHelp": "Two hex digits per byte (up to 256 bytes). The file size never changes.",
+    "written": "{{count}} byte(s) written at {{offset}}.",
+    "zone": "Region"
+  },
   "home": {
     "eyebrow": "Offline character management",
     "guide": "Read the decryption guide",
@@ -629,6 +751,7 @@
       "key": "item",
       "weapon": "weapon"
     },
+    "viewBytes": "View bytes",
     "weaponLevel": "Weapon level:"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "Sent to the console and checked: {{path}}. The console's previous version was added to the backup history."
   },
   "revision": {
+    "altarChanged": "Chalice altar changed",
     "bossUpdated": "Updated boss progress",
+    "bytesWritten": "Bytes written",
     "changes": "{{count}} changes",
     "characterUpdated": "Updated character data",
     "close": "Close change log",
@@ -860,6 +985,7 @@
     "patchesApplied": "Applied Bloodborne save patches",
     "quantityChanged": "Updated item quantity",
     "redo": "Redo",
+    "shortcutsChanged": "Shortcuts changed",
     "slotGemChanged": "Updated equipment slot content",
     "slotShapeChanged": "Updated an equipment slot shape",
     "statsUpdated": "Updated character statistics",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Unsaved changes"
   },
   "shortcuts": {
+    "applied": "{{count}} shortcut(s) changed.",
+    "areaCount": "{{open}}/{{count}} open",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Lecture Building",
+      "cainhurst": "Forsaken Castle Cainhurst",
+      "cathedralWard": "Cathedral Ward",
+      "centralYharnam": "Central Yharnam",
+      "fishingHamlet": "Fishing Hamlet",
+      "forbiddenWoods": "Forbidden Woods",
+      "hemwick": "Hemwick Charnel Lane",
+      "huntersNightmare": "Hunter's Nightmare",
+      "mensis": "Nightmare of Mensis",
+      "nightmareFrontier": "Nightmare Frontier",
+      "oldYharnam": "Old Yharnam",
+      "other": "Other",
+      "researchHall": "Research Hall",
+      "upperCathedral": "Upper Cathedral Ward",
+      "yahargul": "Yahar'gul, Unseen Village"
+    },
     "close": "Close the open window",
+    "confirm": "Confirm",
+    "credit": "Shortcut table: Argagaes' bloodborne-save-editor-tool (GPL-3.0). Object names are the game's internal names.",
     "dragDrop": "You can also drop a save file on the window to open it.",
     "help": "Show this list",
-    "open": "Open a save",
+    "includeInferred": "Include inferred entries in bulk actions",
+    "kinds": {
+      "door": "Door",
+      "flag": "Flag {{flag}}",
+      "lever": "Lever",
+      "object": "Object"
+    },
+    "lead": "Open or lock doors, levers and lifts by area. {{tested}} of the {{count}} entries were tested in game one by one; the others are inferred.",
+    "lockAll": "Lock all",
+    "lockTested": "Lock the tested ones",
+    "locked": "Locked",
+    "noChange": "Tick or untick a shortcut, then confirm.",
+    "notice": "A shortcut can also be tied to progression (boss, NPC, area). The inferred entries come from comparing saves with every shortcut open and were never tried alone: keep a backup.",
+    "onlyTested": "Tested only",
+    "open": "Open",
+    "openAll": "Open all",
+    "openArea": "Open area",
+    "openTested": "Open the tested ones",
+    "pending": "{{count}} change(s) to confirm",
     "redo": "Redo",
     "save": "Save changes",
-    "title": "Keyboard shortcuts",
+    "title": "Shortcuts",
     "undo": "Undo",
     "zoom": "Zoom in / out",
     "zoomReset": "Reset zoom"
@@ -940,17 +1105,29 @@
     "backupTitle": "Backup-first workflow",
     "bosses": "Bosses",
     "bossesDescription": "Progress state",
+    "chalices": "Chalices",
+    "chalicesDescription": "Altars and dungeons",
     "character": "Character",
     "characterData": "Character data",
     "characterDescription": "Identity and position",
     "flags": "Flags",
     "flagsDescription": "Advanced settings",
+    "groups": {
+      "character": "Character",
+      "items": "Items",
+      "tools": "Tools",
+      "world": "World"
+    },
+    "hex": "Hex editor",
+    "hexDescription": "Raw bytes of the save",
     "inventory": "Inventory",
     "inventoryDescription": "Items and equipment",
     "npcs": "NPCs",
     "npcsDescription": "Restoration research",
     "patches": "Patch",
     "patchesDescription": "Bloodborne save patches",
+    "shortcuts": "Shortcuts",
+    "shortcutsDescription": "Doors, levers, lifts",
     "stats": "Stats",
     "statsDescription": "Attributes and echoes",
     "storage": "Storage",

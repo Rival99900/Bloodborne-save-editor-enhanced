@@ -14,6 +14,9 @@ const Npcs = lazy(() => import("../npcs/Npcs"));
 const Patches = lazy(() => import("../patches/Patches"));
 const Flags = lazy(() => import("../flags/Flags"));
 const Tools = lazy(() => import("../tools/Tools"));
+const Chalices = lazy(() => import("../chalices/Chalices"));
+const Shortcuts = lazy(() => import("../shortcuts/Shortcuts"));
+const HexEditor = lazy(() => import("../hex/HexEditor"));
 
 const Main = ({ save, setSave, loading, currentPath = "" }) => {
   const { loading: loadingImages } = useContext(ImagesContext);
@@ -87,6 +90,9 @@ const Main = ({ save, setSave, loading, currentPath = "" }) => {
                 <Route path="/npcs" element={<Npcs />} />
                 <Route path="/patches" element={<Patches />} />
                 <Route path="/flags" element={<Flags />} />
+                <Route path="/chalices" element={<Chalices />} />
+                <Route path="/shortcuts" element={<Shortcuts />} />
+                <Route path="/hex" element={<HexEditor />} />
                 <Route
                   path="/tools"
                   element={

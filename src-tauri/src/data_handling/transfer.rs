@@ -546,5 +546,18 @@ mod ui_fixture {
         let name = std::env::var("BBSE_UI_SAVE").unwrap_or_else(|_| "testsave9".into());
         let save = SaveData::inspect(&format!("saves/{name}"), PathBuf::from("resources")).unwrap();
         std::fs::write(&path, serde_json::to_string(&save).unwrap()).unwrap();
+        // World pages and byte editor (v0.8.0): altars, shortcuts, byte map
+        // and the raw bytes, next to save.json.
+        use crate::data_handling::{bytes, chalices, shortcuts};
+        let world = serde_json::json!({
+            "dungeons": chalices::catalogue(),
+            "altars": chalices::altars(&save.file).unwrap(),
+            "shortcuts": shortcuts::catalogue(),
+            "shortcutStates": shortcuts::states(&save.file).unwrap(),
+            "byteMap": bytes::map(&save.file),
+            "bytes": save.file.bytes.iter().map(|b| format!("{b:02x}")).collect::<String>(),
+        });
+        let world_path = std::path::Path::new(&path).with_file_name("world.json");
+        std::fs::write(world_path, world.to_string()).unwrap();
     }
 }

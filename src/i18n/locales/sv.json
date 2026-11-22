@@ -181,6 +181,54 @@
     "storage": "Förvaring",
     "title": "Lediga platser"
   },
+  "chalices": {
+    "all": "Alla",
+    "altar": "Altare {{slot}}",
+    "altars": "Altare",
+    "assign": "Lägg på altare {{slot}}",
+    "assigned": "{{glyph}} ligger nu på altare {{slot}}.",
+    "catalogue": "Katalog över fängelsehålor",
+    "categories": {
+      "bloodgems": "Blodädelstenar",
+      "equipment": "Utrustning",
+      "farming": "Ekon och material",
+      "research": "Forskningskartor",
+      "research_crash": "Rapporterade krascher",
+      "testing": "Tester och borttaget innehåll"
+    },
+    "categoryFilter": "Kategorier",
+    "count": "{{count}} fängelsehåla/-or",
+    "countLimited": "{{shown}} av {{count}} visas: förfina sökningen",
+    "crashAccept": "Jag förstår: den här kartan har rapporterats krascha spelet. Jag har en säkerhetskopia.",
+    "credit": "Katalog och alterlayout: Argagaes bloodborne-save-editor-tool och Noxdes Chalice Editor (GPL-3.0). Beskrivningarna är gemenskapens anteckningar på engelska.",
+    "empty": "Tomt",
+    "emptyHint": "Ingen fängelsehåla",
+    "favorite": "Favorit: {{glyph}}",
+    "findGlyph": "Kontrollera",
+    "glyph": "Glyf",
+    "glyphFound": "”{{glyph}}” hittades i katalogen.",
+    "glyphPlaceholder": "Skriv en glyf (t.ex. cummmfpk)",
+    "glyphUnknown": "”{{glyph}}” finns inte i katalogen: redigeraren kan inte bygga en fängelsehåla bara från en glyf.",
+    "lead": "Lägg en känd fängelsehåla på ett av de sex altarna i Jägarens dröm. Bara poster ur katalogen skrivs: 458 fängelsehålor plus 145 forskningskartor som rapporterats krascha spelet.",
+    "onlyFavorites": "Bara favoriter ({{count}})",
+    "pick": "Välj en fängelsehåla i listan eller kontrollera en glyf.",
+    "researchNotice": "Forsknings- och testkartor är byggda av en testfängelsehåla med andra kart-id:n. Deras beteende är inte verifierat.",
+    "rewardFilter": "Belöning",
+    "rewards": {
+      "echoes": "Blodekon",
+      "gems": "Ädelstenar",
+      "lost": "Förlorade vapen",
+      "materials": "Material",
+      "uncanny": "Kusliga vapen"
+    },
+    "search": "Sök en glyf eller en belöning",
+    "selection": "Vald fängelsehåla",
+    "showCrashes": "Visa rapporterade krascher",
+    "target": "Altare {{slot}}",
+    "title": "Bägaraltare",
+    "unlisted": "Inte i katalogen",
+    "unsupported": "Den här sparfilen har ingen alterlayout som stöds."
+  },
   "character": {
     "playtimeHours": "Timmar",
     "playtimeMinutes": "Minuter",
@@ -333,6 +381,20 @@
     "shape": "Form",
     "slots": "Ädelstensplatser",
     "unavailable": "Denna åtgärd har inga tillgängliga fält som kan jämföras. Den kan påverka data som inte visas här."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Härlett",
+      "tested": "Testat i spelet",
+      "untested": "Inte testat"
+    },
+    "levelHelp": {
+      "inferred": "Härlett ur jämförelser av sparfiler, aldrig provat ensamt.",
+      "tested": "Kontrollerat i spelet med en riktig sparfil.",
+      "untested": "Aldrig provat i spelet."
+    },
+    "notice": "Den här skrivningen är inte helt verifierad i spelet. Behåll en säkerhetskopia och testa innan du spelar vidare.",
+    "title": "Experimentellt"
   },
   "fileMenu": {
     "backups": "Säkerhetskopieringshistorik…",
@@ -529,6 +591,66 @@
     "title": "Validerade effekter och anpassade set",
     "unableToApply": "Kunde inte tillämpa denna ändring."
   },
+  "hex": {
+    "bit": "bit {{mask}}: {{state}}",
+    "bytes": "byte",
+    "errors": {
+      "length": "Skriv mellan 1 och 256 byte åt gången.",
+      "offset": "Den här offseten ligger utanför sparfilen.",
+      "pattern": "Ange två hexsiffror per byte, t.ex. 40 F0 FF FF.",
+      "range": "De här bytena går förbi slutet av sparfilen.",
+      "structure": "Nekad: med de här bytena kan redigeraren inte längre läsa sparfilen, eller föremål skulle dyka upp eller försvinna. Inget skrevs.",
+      "unchanged": "De här bytena finns redan i sparfilen."
+    },
+    "field": "Gå till ett känt fält",
+    "fields": {
+      "lamp": "Lykta",
+      "shortcut": "Genväg",
+      "username": "Jägarnamn"
+    },
+    "found": "Hittat vid {{offset}}.",
+    "goTo": "Gå till",
+    "lead": "Bläddra i hela sparfilen, sök ett bytemönster och skriv råa byte. Kända områden är färgade.",
+    "legend": "Förklaring",
+    "modes": {
+      "hex": "Hexbyte",
+      "text": "Text"
+    },
+    "next": "Nästa",
+    "notFound": "Mönstret hittades inte.",
+    "notice": "Råa byte kan förstöra en sparfil. En skrivning nekas om redigeraren inte längre kan läsa sparfilen eller om föremål dyker upp eller försvinner, och varje skrivning kan ångras.",
+    "off": "av",
+    "offset": "Offset",
+    "on": "på",
+    "pageDown": "Nästa sida",
+    "pageUp": "Föregående sida",
+    "patternMode": "Sökläge",
+    "previous": "Föregående",
+    "region": "Gå till ett område",
+    "regions": {
+      "altar": "Altare",
+      "altarFlags": "Altarets framsteg",
+      "appearance": "Utseende",
+      "character": "Karaktär och statistik",
+      "equipment": "Utrustningsposter",
+      "flags": "Händelseflaggor",
+      "header": "Huvud",
+      "inventory": "Inventarie",
+      "keyItems": "Nyckelföremål",
+      "storage": "Förråd",
+      "upgrades": "Ädelstenar och runor"
+    },
+    "search": "Mönster att hitta",
+    "title": "Hexredigerare",
+    "unknownZone": "Inte identifierat",
+    "value": "Byte",
+    "word": "32-bitarsvärde (little-endian)",
+    "write": "Skriv",
+    "writeAt": "Byte att skriva vid {{offset}}",
+    "writeHelp": "Två hexsiffror per byte (högst 256 byte). Filstorleken ändras aldrig.",
+    "written": "{{count}} byte skrivna vid {{offset}}.",
+    "zone": "Område"
+  },
   "home": {
     "eyebrow": "Offline-teckenhantering",
     "guide": "Läs dekrypteringsguiden",
@@ -629,6 +751,7 @@
       "key": "föremål",
       "weapon": "vapen"
     },
+    "viewBytes": "Visa byte",
     "weaponLevel": "Vapennivå:"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "Skickat till konsolen och kontrollerat: {{path}}. Konsolens tidigare version lades till i säkerhetskopieringshistoriken."
   },
   "revision": {
+    "altarChanged": "Bägaraltare ändrat",
     "bossUpdated": "Uppdaterade bossframsteg",
+    "bytesWritten": "Byte skrivna",
     "changes": "{{count}} ändring(ar)",
     "characterUpdated": "Uppdaterade karaktärsdata",
     "close": "Stäng ändringslogg",
@@ -860,6 +985,7 @@
     "patchesApplied": "Bloodborne-patchar tillämpade",
     "quantityChanged": "Uppdaterade mängd",
     "redo": "Gör om",
+    "shortcutsChanged": "Genvägar ändrade",
     "slotGemChanged": "Uppdaterade utrustningsplatsens innehåll",
     "slotShapeChanged": "Uppdaterade utrustningsplatsens form",
     "statsUpdated": "Uppdaterade karaktärens statistik",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Olagrade ändringar"
   },
   "shortcuts": {
+    "applied": "{{count}} genväg(ar) ändrade.",
+    "areaCount": "{{open}}/{{count}} öppna",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Föreläsningsbyggnaden",
+      "cainhurst": "Övergivna slottet Cainhurst",
+      "cathedralWard": "Katedralkvarteret",
+      "centralYharnam": "Centrala Yharnam",
+      "fishingHamlet": "Fiskebyn",
+      "forbiddenWoods": "Förbjudna skogen",
+      "hemwick": "Hemwicks benhusgränd",
+      "huntersNightmare": "Jägarens mardröm",
+      "mensis": "Mensis mardröm",
+      "nightmareFrontier": "Mardrömsgränsen",
+      "oldYharnam": "Gamla Yharnam",
+      "other": "Övrigt",
+      "researchHall": "Forskningssalen",
+      "upperCathedral": "Övre katedralkvarteret",
+      "yahargul": "Yahar'gul, den osedda byn"
+    },
     "close": "Stäng det öppna fönstret",
+    "confirm": "Bekräfta",
+    "credit": "Genvägstabell: Argagaes bloodborne-save-editor-tool (GPL-3.0). Objektnamnen är spelets interna namn.",
     "dragDrop": "Du kan också släppa en sparfil på fönstret för att öppna den.",
     "help": "Visa den här listan",
-    "open": "Öppna en sparning",
+    "includeInferred": "Ta med härledda poster i massåtgärder",
+    "kinds": {
+      "door": "Dörr",
+      "flag": "Flagga {{flag}}",
+      "lever": "Spak",
+      "object": "Objekt"
+    },
+    "lead": "Öppna eller lås dörrar, spakar och hissar per område. {{tested}} av {{count}} poster har testats en och en i spelet; resten är härledda.",
+    "lockAll": "Lås alla",
+    "lockTested": "Lås de testade",
+    "locked": "Låst",
+    "noChange": "Kryssa i eller ur en genväg och bekräfta.",
+    "notice": "En genväg kan också höra ihop med framstegen (boss, NPC, område). De härledda posterna kommer från jämförelser med alla genvägar öppna och har aldrig provats ensamma: behåll en säkerhetskopia.",
+    "onlyTested": "Bara testade",
+    "open": "Öppen",
+    "openAll": "Öppna alla",
+    "openArea": "Öppna området",
+    "openTested": "Öppna de testade",
+    "pending": "{{count}} ändring(ar) att bekräfta",
     "redo": "Gör om",
     "save": "Spara ändringar",
-    "title": "Kortkommandon",
+    "title": "Genvägar",
     "undo": "Ångra",
     "zoom": "Zooma in / ut",
     "zoomReset": "Återställ zoom"
@@ -940,17 +1105,29 @@
     "backupTitle": "Säkerhetskopia först",
     "bosses": "Bossar",
     "bossesDescription": "Förloppsstatus",
+    "chalices": "Bägare",
+    "chalicesDescription": "Altare och fängelsehålor",
     "character": "Karaktär",
     "characterData": "Karaktärsdata",
     "characterDescription": "Identitet och position",
     "flags": "Flaggor",
     "flagsDescription": "Avancerade inställningar",
+    "groups": {
+      "character": "Karaktär",
+      "items": "Föremål",
+      "tools": "Verktyg",
+      "world": "Värld"
+    },
+    "hex": "Hexredigerare",
+    "hexDescription": "Råa byte i sparfilen",
     "inventory": "Inventarie",
     "inventoryDescription": "Föremål och utrustning",
     "npcs": "NPC:er",
     "npcsDescription": "Forskning om återupplivning",
     "patches": "Patch",
     "patchesDescription": "Patchar för sparfiler",
+    "shortcuts": "Genvägar",
+    "shortcutsDescription": "Dörrar, spakar, hissar",
     "stats": "Statistik",
     "statsDescription": "Attribut och ekon",
     "storage": "Förvaring",

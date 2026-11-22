@@ -181,6 +181,54 @@
     "storage": "Varasto",
     "title": "Vapaat paikat"
   },
+  "chalices": {
+    "all": "Kaikki",
+    "altar": "Alttari {{slot}}",
+    "altars": "Alttarit",
+    "assign": "Aseta alttarille {{slot}}",
+    "assigned": "{{glyph}} on nyt alttarilla {{slot}}.",
+    "catalogue": "Luolastoluettelo",
+    "categories": {
+      "bloodgems": "Verijalokivet",
+      "equipment": "Varusteet",
+      "farming": "Kaiut ja materiaalit",
+      "research": "Tutkimuskartat",
+      "research_crash": "Ilmoitetut kaatumiset",
+      "testing": "Testit ja poistettu sisältö"
+    },
+    "categoryFilter": "Luokat",
+    "count": "{{count}} luolastoa",
+    "countLimited": "{{shown}}/{{count}} näytetään: tarkenna hakua",
+    "crashAccept": "Ymmärrän: tämän kartan on ilmoitettu kaatavan pelin. Minulla on varmuuskopio.",
+    "credit": "Luettelo ja alttarien asettelu: Argagaesin bloodborne-save-editor-tool ja Noxden Chalice Editor (GPL-3.0). Kuvaukset ovat yhteisön englanninkielisiä muistiinpanoja.",
+    "empty": "Tyhjä",
+    "emptyHint": "Ei luolastoa",
+    "favorite": "Suosikki: {{glyph}}",
+    "findGlyph": "Tarkista",
+    "glyph": "Glyfi",
+    "glyphFound": "”{{glyph}}” löytyi luettelosta.",
+    "glyphPlaceholder": "Kirjoita glyfi (esim. cummmfpk)",
+    "glyphUnknown": "”{{glyph}}” ei ole luettelossa: editori ei voi rakentaa luolastoa pelkästä glyfistä.",
+    "lead": "Aseta tunnettu luolasto yhdelle metsästäjän unen kuudesta alttarista. Vain luettelon tietueita kirjoitetaan: 458 luolastoa sekä 145 tutkimuskarttaa, joiden on ilmoitettu kaatavan pelin.",
+    "onlyFavorites": "Vain suosikit ({{count}})",
+    "pick": "Valitse luolasto luettelosta tai tarkista glyfi.",
+    "researchNotice": "Tutkimus- ja testikartat on tehty testiluolastosta muilla karttatunnuksilla. Niiden toimintaa ei ole varmistettu.",
+    "rewardFilter": "Palkinto",
+    "rewards": {
+      "echoes": "Verikaiut",
+      "gems": "Jalokivet",
+      "lost": "Kadonneet aseet",
+      "materials": "Materiaalit",
+      "uncanny": "Kummalliset aseet"
+    },
+    "search": "Hae glyfiä tai palkintoa",
+    "selection": "Valittu luolasto",
+    "showCrashes": "Näytä ilmoitetut kaatumiset",
+    "target": "Alttari {{slot}}",
+    "title": "Maljojen alttarit",
+    "unlisted": "Ei luettelossa",
+    "unsupported": "Tässä tallennuksessa ei ole tuettua alttarien asettelua."
+  },
   "character": {
     "playtimeHours": "Tunnit",
     "playtimeMinutes": "Minuutit",
@@ -333,6 +381,20 @@
     "shape": "Muoto",
     "slots": "Jalokivipaikat",
     "unavailable": "Tällä toiminnolla ei ole vertailtavia näkyviä kenttiä. Se voi muuttaa tietoja, joita ei näytetä tässä."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Päätelty",
+      "tested": "Testattu pelissä",
+      "untested": "Ei testattu"
+    },
+    "levelHelp": {
+      "inferred": "Päätelty tallennusten vertailusta, ei koskaan kokeiltu yksinään.",
+      "tested": "Tarkistettu pelissä oikealla tallennuksella.",
+      "untested": "Ei koskaan kokeiltu pelissä."
+    },
+    "notice": "Tätä kirjoitusta ei ole täysin varmistettu pelissä. Pidä varmuuskopio ja testaa ennen kuin jatkat.",
+    "title": "Kokeellinen"
   },
   "fileMenu": {
     "backups": "Varmuuskopiohistoria…",
@@ -529,6 +591,66 @@
     "title": "Vahvistetut efektit ja mukautetut sarjat",
     "unableToApply": "Muutosta ei voitu soveltaa."
   },
+  "hex": {
+    "bit": "bitti {{mask}}: {{state}}",
+    "bytes": "tavua",
+    "errors": {
+      "length": "Kirjoita 1–256 tavua kerrallaan.",
+      "offset": "Siirtymä on tallennuksen ulkopuolella.",
+      "pattern": "Anna kaksi heksanumeroa tavua kohden, esim. 40 F0 FF FF.",
+      "range": "Nämä tavut menevät tallennuksen lopun yli.",
+      "structure": "Hylätty: näillä tavuilla editori ei enää pysty lukemaan tallennusta tai esineitä ilmestyisi tai katoaisi. Mitään ei kirjoitettu.",
+      "unchanged": "Nämä tavut ovat jo tallennuksessa."
+    },
+    "field": "Siirry tunnettuun kenttään",
+    "fields": {
+      "lamp": "Lyhty",
+      "shortcut": "Oikotie",
+      "username": "Metsästäjän nimi"
+    },
+    "found": "Löytyi kohdasta {{offset}}.",
+    "goTo": "Siirry",
+    "lead": "Selaa koko tallennusta, etsi tavukuvio ja kirjoita raakatavuja. Tunnetut alueet on väritetty.",
+    "legend": "Selite",
+    "modes": {
+      "hex": "Heksatavut",
+      "text": "Teksti"
+    },
+    "next": "Seuraava",
+    "notFound": "Kuviota ei löytynyt.",
+    "notice": "Raakatavut voivat rikkoa tallennuksen. Kirjoitus hylätään, jos editori ei enää pysty lukemaan tallennusta tai jos esineitä ilmestyy tai katoaa, ja jokaisen kirjoituksen voi kumota.",
+    "off": "pois",
+    "offset": "Siirtymä",
+    "on": "päällä",
+    "pageDown": "Seuraava sivu",
+    "pageUp": "Edellinen sivu",
+    "patternMode": "Hakutila",
+    "previous": "Edellinen",
+    "region": "Siirry alueelle",
+    "regions": {
+      "altar": "Alttari",
+      "altarFlags": "Alttarin eteneminen",
+      "appearance": "Ulkonäkö",
+      "character": "Hahmo ja tilastot",
+      "equipment": "Varustetietueet",
+      "flags": "Tapahtumaliput",
+      "header": "Otsake",
+      "inventory": "Inventaario",
+      "keyItems": "Avainesineet",
+      "storage": "Varasto",
+      "upgrades": "Jalokivet ja riimut"
+    },
+    "search": "Haettava kuvio",
+    "title": "Heksaeditori",
+    "unknownZone": "Tunnistamaton",
+    "value": "Tavu",
+    "word": "32-bittinen arvo (little-endian)",
+    "write": "Kirjoita",
+    "writeAt": "Kirjoitettavat tavut kohtaan {{offset}}",
+    "writeHelp": "Kaksi heksanumeroa tavua kohden (enintään 256 tavua). Tiedoston koko ei muutu.",
+    "written": "{{count}} tavua kirjoitettu kohtaan {{offset}}.",
+    "zone": "Alue"
+  },
   "home": {
     "eyebrow": "Offline-hahmon hallinta",
     "guide": "Lue purkuohjeet",
@@ -629,6 +751,7 @@
       "key": "esine",
       "weapon": "ase"
     },
+    "viewBytes": "Näytä tavut",
     "weaponLevel": "Aseen taso:"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "Lähetetty konsoliin ja tarkistettu: {{path}}. Konsolin edellinen versio lisättiin varmuuskopiohistoriaan."
   },
   "revision": {
+    "altarChanged": "Maljan alttari muutettu",
     "bossUpdated": "Pomon eteneminen päivitetty",
+    "bytesWritten": "Tavut kirjoitettu",
     "changes": "{{count}} muutosta",
     "characterUpdated": "Päivitetty hahmon tiedot",
     "close": "Sulje muutosloki",
@@ -860,6 +985,7 @@
     "patchesApplied": "Bloodborne-muokkaukset tehty",
     "quantityChanged": "Esineen määrä päivitetty",
     "redo": "Tee uudelleen",
+    "shortcutsChanged": "Oikotiet muutettu",
     "slotGemChanged": "Varustepaikan sisältö päivitetty",
     "slotShapeChanged": "Varustepaikan muoto päivitetty",
     "statsUpdated": "Päivitetty hahmon tilastot",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Tallentamattomat muutokset"
   },
   "shortcuts": {
+    "applied": "{{count}} oikotietä muutettu.",
+    "areaCount": "{{open}}/{{count}} auki",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Luentorakennus",
+      "cainhurst": "Hylätty Cainhurstin linna",
+      "cathedralWard": "Katedraalialue",
+      "centralYharnam": "Yharnamin keskusta",
+      "fishingHamlet": "Kalastajakylä",
+      "forbiddenWoods": "Kielletty metsä",
+      "hemwick": "Hemwickin luukuja",
+      "huntersNightmare": "Metsästäjän painajainen",
+      "mensis": "Mensisin painajainen",
+      "nightmareFrontier": "Painajaisen rajamaa",
+      "oldYharnam": "Vanha Yharnam",
+      "other": "Muu",
+      "researchHall": "Tutkimussali",
+      "upperCathedral": "Ylempi katedraalialue",
+      "yahargul": "Yahar'gul, näkymätön kylä"
+    },
     "close": "Sulje avoin ikkuna",
+    "confirm": "Vahvista",
+    "credit": "Oikotietaulukko: Argagaesin bloodborne-save-editor-tool (GPL-3.0). Objektien nimet ovat pelin sisäisiä nimiä.",
     "dragDrop": "Voit myös avata tallennetiedoston pudottamalla sen ikkunaan.",
     "help": "Näytä tämä luettelo",
-    "open": "Avaa tallenne",
+    "includeInferred": "Ota päätellyt kohteet mukaan joukkotoimintoihin",
+    "kinds": {
+      "door": "Ovi",
+      "flag": "Lippu {{flag}}",
+      "lever": "Vipu",
+      "object": "Objekti"
+    },
+    "lead": "Avaa tai lukitse ovia, vipuja ja hissejä alueittain. {{tested}}/{{count}} kohdetta on testattu pelissä yksi kerrallaan; muut on päätelty.",
+    "lockAll": "Lukitse kaikki",
+    "lockTested": "Lukitse testatut",
+    "locked": "Lukittu",
+    "noChange": "Valitse tai poista oikotie ja vahvista.",
+    "notice": "Oikotie voi liittyä myös etenemiseen (pomo, NPC, alue). Päätellyt kohteet tulevat vertailuista, joissa kaikki oikotiet olivat auki, eikä niitä ole kokeiltu yksin: pidä varmuuskopio.",
+    "onlyTested": "Vain testatut",
+    "open": "Auki",
+    "openAll": "Avaa kaikki",
+    "openArea": "Avaa alue",
+    "openTested": "Avaa testatut",
+    "pending": "{{count}} muutosta vahvistettavana",
     "redo": "Tee uudelleen",
     "save": "Tallenna muutokset",
-    "title": "Pikanäppäimet",
+    "title": "Oikotiet",
     "undo": "Kumoa",
     "zoom": "Lähennä / loitonna",
     "zoomReset": "Palauta zoomaus"
@@ -940,17 +1105,29 @@
     "backupTitle": "Varmuuskopio ensin",
     "bosses": "Pomot",
     "bossesDescription": "Edistymistila",
+    "chalices": "Maljat",
+    "chalicesDescription": "Alttarit ja luolastot",
     "character": "Hahmo",
     "characterData": "Hahmotiedot",
     "characterDescription": "Henkilöllisyys ja sijainti",
     "flags": "Liput",
     "flagsDescription": "Lisäasetukset",
+    "groups": {
+      "character": "Hahmo",
+      "items": "Esineet",
+      "tools": "Työkalut",
+      "world": "Maailma"
+    },
+    "hex": "Hex-editori",
+    "hexDescription": "Tallennuksen raakatavut",
     "inventory": "Inventaario",
     "inventoryDescription": "Esineet ja varusteet",
     "npcs": "NPC:t",
     "npcsDescription": "Elvytyksen tutkimus",
     "patches": "Korjaukset",
     "patchesDescription": "Tallennusten muokkaukset",
+    "shortcuts": "Oikotiet",
+    "shortcutsDescription": "Ovet, vivut, hissit",
     "stats": "Ominaisuudet",
     "statsDescription": "Ominaisuudet ja kaiut",
     "storage": "Säilytys",

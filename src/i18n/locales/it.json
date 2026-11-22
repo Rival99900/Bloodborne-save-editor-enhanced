@@ -181,6 +181,54 @@
     "storage": "Deposito",
     "title": "Slot liberi"
   },
+  "chalices": {
+    "all": "Tutti",
+    "altar": "Altare {{slot}}",
+    "altars": "Altari",
+    "assign": "Metti sull'altare {{slot}}",
+    "assigned": "{{glyph}} è ora sull'altare {{slot}}.",
+    "catalogue": "Catalogo dei dungeon",
+    "categories": {
+      "bloodgems": "Gemme di sangue",
+      "equipment": "Equipaggiamento",
+      "farming": "Echi e materiali",
+      "research": "Mappe di ricerca",
+      "research_crash": "Crash segnalati",
+      "testing": "Test e contenuti tagliati"
+    },
+    "categoryFilter": "Categorie",
+    "count": "{{count}} dungeon",
+    "countLimited": "{{shown}} dungeon mostrati su {{count}}: affina la ricerca",
+    "crashAccept": "Ho capito: questa mappa è segnalata come causa di crash. Ho un backup.",
+    "credit": "Catalogo e disposizione degli altari: bloodborne-save-editor-tool di Argagaes e Chalice Editor di Noxde (GPL-3.0). Le descrizioni sono note della comunità in inglese.",
+    "empty": "Vuoto",
+    "emptyHint": "Nessun dungeon",
+    "favorite": "Preferito: {{glyph}}",
+    "findGlyph": "Verifica",
+    "glyph": "Glifo",
+    "glyphFound": "“{{glyph}}” trovato nel catalogo.",
+    "glyphPlaceholder": "Digita un glifo (es. cummmfpk)",
+    "glyphUnknown": "“{{glyph}}” non è nel catalogo: l'editor non può creare un dungeon da un solo glifo.",
+    "lead": "Metti un dungeon noto su uno dei sei altari del Sogno del cacciatore. Vengono scritti solo record del catalogo: 458 dungeon, più 145 mappe di ricerca segnalate come causa di crash.",
+    "onlyFavorites": "Solo preferiti ({{count}})",
+    "pick": "Scegli un dungeon nell'elenco o verifica un glifo.",
+    "researchNotice": "Le mappe di ricerca e di test sono create da un dungeon di prova con altri identificativi. Il loro comportamento non è verificato.",
+    "rewardFilter": "Ricompensa",
+    "rewards": {
+      "echoes": "Echi del sangue",
+      "gems": "Gemme",
+      "lost": "Armi perdute",
+      "materials": "Materiali",
+      "uncanny": "Armi inquietanti"
+    },
+    "search": "Cerca un glifo o una ricompensa",
+    "selection": "Dungeon scelto",
+    "showCrashes": "Mostra i crash segnalati",
+    "target": "Altare {{slot}}",
+    "title": "Altari dei calici",
+    "unlisted": "Fuori catalogo",
+    "unsupported": "Questo salvataggio non ha una disposizione degli altari supportata."
+  },
   "character": {
     "playtimeHours": "Ore",
     "playtimeMinutes": "Minuti",
@@ -333,6 +381,20 @@
     "shape": "Forma",
     "slots": "Alloggiamenti gemme",
     "unavailable": "Questa operazione non ha campi esposti confrontabili. Potrebbe modificare dati non mostrati qui."
+  },
+  "experimental": {
+    "level": {
+      "inferred": "Dedotto",
+      "tested": "Provato in gioco",
+      "untested": "Non provato"
+    },
+    "levelHelp": {
+      "inferred": "Dedotto da confronti di salvataggi, mai provato da solo.",
+      "tested": "Verificato in gioco su un vero salvataggio.",
+      "untested": "Mai provato in gioco."
+    },
+    "notice": "Questa scrittura non è del tutto verificata in gioco. Tieni un backup e prova prima di continuare.",
+    "title": "Sperimentale"
   },
   "fileMenu": {
     "backups": "Cronologia dei backup…",
@@ -529,6 +591,66 @@
     "title": "Effetti convalidati e set personalizzati",
     "unableToApply": "Impossibile applicare questa modifica."
   },
+  "hex": {
+    "bit": "bit {{mask}}: {{state}}",
+    "bytes": "byte",
+    "errors": {
+      "length": "Scrivi da 1 a 256 byte alla volta.",
+      "offset": "Questo offset è fuori dal salvataggio.",
+      "pattern": "Inserisci due cifre esadecimali per byte, es. 40 F0 FF FF.",
+      "range": "Questi byte superano la fine del salvataggio.",
+      "structure": "Rifiutato: con questi byte l'editor non riesce più a leggere il salvataggio o comparirebbero o sparirebbero oggetti. Non è stato scritto nulla.",
+      "unchanged": "Questi byte sono già nel salvataggio."
+    },
+    "field": "Vai a un campo noto",
+    "fields": {
+      "lamp": "Lanterna",
+      "shortcut": "Scorciatoia",
+      "username": "Nome del cacciatore"
+    },
+    "found": "Trovato a {{offset}}.",
+    "goTo": "Vai a",
+    "lead": "Sfoglia tutto il salvataggio, cerca una sequenza di byte e scrivi byte grezzi. Le zone note sono colorate.",
+    "legend": "Legenda",
+    "modes": {
+      "hex": "Byte esadecimali",
+      "text": "Testo"
+    },
+    "next": "Successivo",
+    "notFound": "Sequenza non trovata.",
+    "notice": "I byte grezzi possono corrompere un salvataggio. Una scrittura viene rifiutata se l'editor non riesce più a leggere il salvataggio o se compaiono o spariscono oggetti, e ogni scrittura si può annullare.",
+    "off": "spento",
+    "offset": "Offset",
+    "on": "attivo",
+    "pageDown": "Pagina successiva",
+    "pageUp": "Pagina precedente",
+    "patternMode": "Modalità di ricerca",
+    "previous": "Precedente",
+    "region": "Vai a una zona",
+    "regions": {
+      "altar": "Altare",
+      "altarFlags": "Progressi dell'altare",
+      "appearance": "Aspetto",
+      "character": "Personaggio e statistiche",
+      "equipment": "Equipaggiamento",
+      "flags": "Flag degli eventi",
+      "header": "Intestazione",
+      "inventory": "Inventario",
+      "keyItems": "Oggetti chiave",
+      "storage": "Deposito",
+      "upgrades": "Gemme e rune"
+    },
+    "search": "Sequenza da cercare",
+    "title": "Editor esadecimale",
+    "unknownZone": "Non identificata",
+    "value": "Byte",
+    "word": "Valore a 32 bit (little-endian)",
+    "write": "Scrivi",
+    "writeAt": "Byte da scrivere a {{offset}}",
+    "writeHelp": "Due cifre esadecimali per byte (massimo 256 byte). La dimensione del file non cambia mai.",
+    "written": "{{count}} byte scritti a {{offset}}.",
+    "zone": "Zona"
+  },
   "home": {
     "eyebrow": "Gestione personaggi offline",
     "guide": "Leggi la guida alla decriptazione",
@@ -629,6 +751,7 @@
       "key": "oggetto",
       "weapon": "arma"
     },
+    "viewBytes": "Vedi i byte",
     "weaponLevel": "Livello dell'arma:"
   },
   "lamps": {
@@ -843,7 +966,9 @@
     "uploaded": "Inviato alla console e verificato: {{path}}. La versione precedente della console è stata aggiunta alla cronologia dei backup."
   },
   "revision": {
+    "altarChanged": "Altare del calice modificato",
     "bossUpdated": "Progresso boss aggiornato",
+    "bytesWritten": "Byte scritti",
     "changes": "{{count}} modifiche",
     "characterUpdated": "Dati del personaggio aggiornati",
     "close": "Chiudi registro modifiche",
@@ -860,6 +985,7 @@
     "patchesApplied": "Patch Bloodborne applicate",
     "quantityChanged": "Quantità oggetto aggiornata",
     "redo": "Ripristina",
+    "shortcutsChanged": "Scorciatoie modificate",
     "slotGemChanged": "Contenuto dello slot dell'equipaggiamento aggiornato",
     "slotShapeChanged": "Forma dello slot dell'equipaggiamento aggiornata",
     "statsUpdated": "Statistiche del personaggio aggiornate",
@@ -924,13 +1050,52 @@
     "unsavedStatus": "Modifiche non salvate"
   },
   "shortcuts": {
+    "applied": "{{count}} scorciatoia/e modificata/e.",
+    "areaCount": "{{open}}/{{count}} aperte",
+    "areas": {
+      "byrgenwerth": "Byrgenwerth / Aula magna",
+      "cainhurst": "Castello dimenticato di Cainhurst",
+      "cathedralWard": "Distretto della Cattedrale",
+      "centralYharnam": "Yharnam centrale",
+      "fishingHamlet": "Villaggio dei pescatori",
+      "forbiddenWoods": "Boschi proibiti",
+      "hemwick": "Vicolo degli ossari di Hemwick",
+      "huntersNightmare": "Incubo del cacciatore",
+      "mensis": "Incubo di Mensis",
+      "nightmareFrontier": "Frontiera dell'incubo",
+      "oldYharnam": "Vecchia Yharnam",
+      "other": "Altro",
+      "researchHall": "Sala di ricerca",
+      "upperCathedral": "Distretto superiore della Cattedrale",
+      "yahargul": "Yahar'gul, Villaggio invisibile"
+    },
     "close": "Chiudi la finestra aperta",
+    "confirm": "Conferma",
+    "credit": "Tabella delle scorciatoie: bloodborne-save-editor-tool di Argagaes (GPL-3.0). I nomi degli oggetti sono i nomi interni del gioco.",
     "dragDrop": "Puoi anche trascinare un file di salvataggio sulla finestra per aprirlo.",
     "help": "Mostra questo elenco",
-    "open": "Apri un salvataggio",
+    "includeInferred": "Includi le voci dedotte nelle azioni di gruppo",
+    "kinds": {
+      "door": "Porta",
+      "flag": "Flag {{flag}}",
+      "lever": "Leva",
+      "object": "Oggetto"
+    },
+    "lead": "Apri o blocca porte, leve e ascensori per zona. {{tested}} delle {{count}} voci sono state provate in gioco una per una; le altre sono dedotte.",
+    "lockAll": "Blocca tutto",
+    "lockTested": "Blocca quelle provate",
+    "locked": "Bloccata",
+    "noChange": "Seleziona o deseleziona una scorciatoia, poi conferma.",
+    "notice": "Una scorciatoia può essere legata alla progressione (boss, PNG, zona). Le voci dedotte vengono da confronti di salvataggi con tutte le scorciatoie aperte e non sono mai state provate da sole: tieni un backup.",
+    "onlyTested": "Solo provati",
+    "open": "Aperta",
+    "openAll": "Apri tutto",
+    "openArea": "Apri la zona",
+    "openTested": "Apri quelle provate",
+    "pending": "{{count}} modifica/e da confermare",
     "redo": "Ripeti",
     "save": "Salva modifiche",
-    "title": "Scorciatoie da tastiera",
+    "title": "Scorciatoie",
     "undo": "Annulla",
     "zoom": "Ingrandisci / riduci",
     "zoomReset": "Ripristina lo zoom"
@@ -940,17 +1105,29 @@
     "backupTitle": "Prima il backup",
     "bosses": "Boss",
     "bossesDescription": "Stato di avanzamento",
+    "chalices": "Calici",
+    "chalicesDescription": "Altari e dungeon",
     "character": "Personaggio",
     "characterData": "Dati del personaggio",
     "characterDescription": "Identità e posizione",
     "flags": "Flag",
     "flagsDescription": "Impostazioni avanzate",
+    "groups": {
+      "character": "Personaggio",
+      "items": "Oggetti",
+      "tools": "Strumenti",
+      "world": "Mondo"
+    },
+    "hex": "Editor esadecimale",
+    "hexDescription": "Byte grezzi del salvataggio",
     "inventory": "Inventario",
     "inventoryDescription": "Oggetti ed equipaggiamento",
     "npcs": "PNG",
     "npcsDescription": "Ricerca sulla rianimazione",
     "patches": "Patch",
     "patchesDescription": "Patch dei salvataggi",
+    "shortcuts": "Scorciatoie",
+    "shortcutsDescription": "Porte, leve, ascensori",
     "stats": "Statistiche",
     "statsDescription": "Attributi ed echi",
     "storage": "Deposito",
