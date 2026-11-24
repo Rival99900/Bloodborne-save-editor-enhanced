@@ -121,6 +121,25 @@
           return [...window.__SHORTCUTS__];
         }
         if (cmd === "get_byte_map") return world.byteMap;
+        window.__FLAGS__ ??= { ...world.eventFlags };
+        if (cmd === "return_npc_quests") return world.npcQuests;
+        if (cmd === "get_event_flags") return args.flags.map((id) => window.__FLAGS__[id] ?? null);
+        if (cmd === "set_event_flags") {
+          for (const change of args.changes) window.__FLAGS__[change.flag] = change.on;
+          return null;
+        }
+        if (cmd === "return_research_catalog") return world.research;
+        if (cmd === "read_save_slots")
+          return {
+            source: 0,
+            slots: Array.from({ length: 10 }, (_, slot) => ({
+              slot,
+              occupied: slot === 0 || slot === 1,
+              name: slot === 0 ? "Hunter" : slot === 1 ? "Second" : "",
+              fileExists: slot === 4,
+            })),
+          };
+        if (cmd === "copy_character_slot") return `/saves/userdata000${args.target}`;
         if (cmd === "read_save_bytes")
           return [...bytes.slice(args.offset, Math.min(bytes.length, args.offset + args.length))];
         if (cmd === "find_save_bytes") {

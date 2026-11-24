@@ -642,7 +642,7 @@ pub fn get_info_item(id: u32, _resources_path: &PathBuf) -> Result<(ItemInfo, Ar
             return Ok((info, ArticleType::from(category.as_str())));
         }
     }
-    Err(Error::CustomError(
+    super::research::item_info(id).ok_or(Error::CustomError(
         "ERROR: Failed to find info for the item.",
     ))
 }
@@ -664,7 +664,7 @@ pub fn get_info_armor(
         }));
         return Ok((info, ArticleType::Armor));
     }
-    Err(Error::CustomError(
+    super::research::armor_info(id).ok_or(Error::CustomError(
         "ERROR: Failed to find info for the armor.",
     ))
 }
@@ -715,6 +715,10 @@ pub fn get_info_weapon(
     let weapons: &Value = super::catalogs::weapons();
     let weapons = weapons.as_object().unwrap();
 
+    // Roaming research records use the 90000 variant, unknown to WeaponMods.
+    if let Some(found) = super::research::weapon_info(id) {
+        return Ok(found);
+    }
     let weapon_mods = WeaponMods::try_from(id)?;
     // Keep an exact catalogue variant whenever it exists. For an upgraded
     // Uncanny/Lost weapon, remove only the two upgrade digits while retaining
@@ -748,7 +752,7 @@ pub fn get_info_weapon(
             return Ok((info, ArticleType::from(category.as_str())));
         }
     }
-    Err(Error::CustomError(
+    super::research::weapon_info(id).ok_or(Error::CustomError(
         "ERROR: Failed to find info for the weapon.",
     ))
 }

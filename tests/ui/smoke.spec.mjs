@@ -160,3 +160,104 @@ test("hex editor: regions, search, write and jump from the inventory", async ({ 
   await expect(page.locator(".hex__detail")).toContainText("1 byte(s) written");
   expect(errors).toEqual([]);
 });
+
+test("Forge presets keep custom effects", async ({ page }) => {
+  const library = [{ id: "a", value: 165624, name: "Phys rank 24", kind: "Gem", status: "works" }];
+  const errors = await openEditor(page, "en", {
+    "bloodborne-save-editor.custom-effects.v1": JSON.stringify(library),
+    "bloodborne-save-editor.effect-list-source.v1": "both",
+  });
+  await page.getByRole("button", { name: "Blood Gems", exact: true }).click();
+  await page.locator('[role="listbox"]').focus();
+  await page.keyboard.press("ArrowDown");
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  const first = page.locator(".upgrade-editor .select-search input").nth(1);
+  await first.click();
+  await first.fill("Phys rank 24");
+  await page.locator(".select-search__menu").getByText("★ Phys rank 24").click();
+  await page.locator(".upgrade-editor__preset-save input").fill("Custom test");
+  await page.getByRole("button", { name: "Save as preset" }).click();
+  const stored = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("bloodborne-save-editor.personal-forge-presets.v2")),
+  );
+  expect(stored[0].effects[0][0]).toBe(165624);
+  // Reset the first effect, then reload the preset from the Forge.
+  await page.getByRole("button", { name: /Gem Forge/ }).click();
+  await page.getByRole("button", { name: /My presets/ }).click();
+  await page.getByRole("button", { name: "Load into draft" }).first().click();
+  await page.waitForTimeout(300);
+  const values = await page
+    .locator(".upgrade-editor .select-search input")
+    .evaluateAll((inputs) => inputs.map((input) => input.value));
+  expect(values[1]).toContain("Phys rank 24");
+  expect(errors).toEqual([]);
+});
+
+test("hex editor: the wheel over the bytes does not scroll the page", async ({ page }) => {
+  const errors = await openEditor(page, "en");
+  await page.locator(".sidebar__nav a", { hasText: "Hex editor" }).click();
+  await page.locator(".hex__grid").hover();
+  await page.waitForTimeout(200);
+  const shell = page.locator(".page-shell");
+  const before = await shell.evaluate((element) => element.scrollTop);
+  const firstRow = await page.locator(".hex__row .hex__offset").nth(1).textContent();
+  await page.mouse.wheel(0, 400);
+  await page.waitForTimeout(200);
+  expect(await shell.evaluate((element) => element.scrollTop)).toBe(before);
+  expect(await page.locator(".hex__row .hex__offset").nth(1).textContent()).not.toBe(firstRow);
+  expect(errors).toEqual([]);
+});
+
+test("shortcut map: markers toggle the draft", async ({ page }) => {
+  const errors = await openEditor(page, "en");
+  await page.locator(".sidebar__nav a", { hasText: "Shortcuts" }).click();
+  await page.locator(".shortcuts__area-title").first().click();
+  await expect(page.locator(".shortcut-map__marker").first()).toBeVisible();
+  await page.locator(".shortcut-map__marker").first().click();
+  await expect(page.locator(".shortcut-map__marker.is-changed")).toHaveCount(1);
+  await page.locator(".shortcut-map__close").click();
+  await expect(page.locator(".shortcuts__actions")).toContainText("1 change(s) to confirm");
+  expect(errors).toEqual([]);
+});
+
+test("NPC quests: flags are read, writing needs the unlock", async ({ page }) => {
+  const errors = await openEditor(page, "en");
+  await page.locator(".sidebar__nav a", { hasText: "NPCs" }).click();
+  await expect(page.locator(".npc-quests__npc")).toHaveCount(24);
+  await expect(page.locator(".npc-quests__flag input").first()).toBeDisabled();
+  await page.locator(".npc-quests__unlock input").check();
+  await page.locator(".npc-quests__flag input").first().click();
+  await page.getByRole("button", { name: "Confirm", exact: true }).click();
+  const calls = await page.evaluate(() => window.__MOCK_CALLS__);
+  const set = calls.filter(([name]) => name === "set_event_flags").at(-1);
+  expect(set[1].changes).toHaveLength(1);
+  expect(set[1].changes[0].flag).toBe(1360);
+  expect(errors).toEqual([]);
+});
+
+test("research catalogue and character copy stay behind confirmations", async ({ page }) => {
+  const errors = await openEditor(page, "en");
+  await page.getByRole("button", { name: "Add an item" }).click();
+  await page.locator(".inventory-dialog__controls .dark-select__trigger").first().click();
+  await page.locator('[role="option"]', { hasText: "Research" }).click();
+  await page.locator(".research-catalog__row").first().click();
+  await expect(page.locator("#confirmReplace")).toBeDisabled();
+  await page.locator(".chalices__crash input").check();
+  await page.locator("#confirmReplace").click();
+  let calls = await page.evaluate(() => window.__MOCK_CALLS__);
+  expect(calls.find(([name]) => name === "add_item")?.[1]).toMatchObject({ id: 800 });
+
+  await page.locator(".sidebar__nav a", { hasText: "Character copy" }).click();
+  await page.getByRole("button", { name: "Choose userdata0010…" }).click();
+  await expect(page.locator(".slots__slot")).toHaveCount(10);
+  await expect(page.locator(".slots__slot").nth(1)).toBeDisabled();
+  await expect(page.locator(".slots__slot").nth(4)).toBeDisabled();
+  await page.locator(".slots__slot").nth(2).click();
+  await expect(page.getByRole("button", { name: "Copy to slot 2" })).toBeDisabled();
+  await page.locator(".slots__confirm input").check();
+  await page.getByRole("button", { name: "Copy to slot 2" }).click();
+  await expect(page.locator(".slots-page")).toContainText("Copied to slot 2");
+  calls = await page.evaluate(() => window.__MOCK_CALLS__);
+  expect(calls.find(([name]) => name === "copy_character_slot")?.[1]).toMatchObject({ target: 2 });
+  expect(errors).toEqual([]);
+});

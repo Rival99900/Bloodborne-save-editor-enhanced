@@ -5,6 +5,7 @@ import ExperimentalBadge, { ExperimentalNotice } from "../../components/Experime
 import { SaveContext } from "../../context/context";
 import { useLocalization } from "../../i18n/localization";
 import { areaKey, shortcutLabel } from "./shortcutNames";
+import ShortcutMapDialog from "./ShortcutMapDialog";
 import "./shortcuts.css";
 
 function Shortcuts() {
@@ -17,6 +18,7 @@ function Shortcuts() {
   const [includeInferred, setIncludeInferred] = useState(false);
   const [notice, setNotice] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [mapArea, setMapArea] = useState(null);
 
   const loadStates = useCallback(
     () =>
@@ -133,7 +135,17 @@ function Shortcuts() {
         {areas.map(([area, entries]) => (
           <section key={area} className="shortcuts__area" aria-label={t(areaKey(area))}>
             <header>
-              <h2>{t(areaKey(area))}</h2>
+              <h2>
+                <button
+                  type="button"
+                  className="shortcuts__area-title"
+                  title={t("shortcuts.map.open")}
+                  onClick={() => setMapArea(area)}
+                >
+                  {t(areaKey(area))}
+                  <span aria-hidden="true">⌖</span>
+                </button>
+              </h2>
               <span>
                 {t("shortcuts.areaCount", {
                   open: entries.filter((entry) => draft[entry.index]).length,
@@ -211,6 +223,16 @@ function Shortcuts() {
         </button>
       </div>
       <p className="tools-note">{t("shortcuts.credit")}</p>
+      {mapArea ? (
+        <ShortcutMapDialog
+          title={t(areaKey(mapArea))}
+          entries={areas.find(([area]) => area === mapArea)?.[1] ?? []}
+          draft={draft}
+          saved={saved}
+          onToggle={(index, open) => setOpen([index], open)}
+          onClose={() => setMapArea(null)}
+        />
+      ) : null}
     </PageShell>
   );
 }

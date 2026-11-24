@@ -17,6 +17,7 @@ const Tools = lazy(() => import("../tools/Tools"));
 const Chalices = lazy(() => import("../chalices/Chalices"));
 const Shortcuts = lazy(() => import("../shortcuts/Shortcuts"));
 const HexEditor = lazy(() => import("../hex/HexEditor"));
+const CharacterCopy = lazy(() => import("../slots/CharacterCopy"));
 
 const Main = ({ save, setSave, loading, currentPath = "" }) => {
   const { loading: loadingImages } = useContext(ImagesContext);
@@ -34,7 +35,7 @@ const Main = ({ save, setSave, loading, currentPath = "" }) => {
       </div>
 
       <main className="editor-shell">
-        <SaveContext.Provider value={{ save, setSave }}>
+        <SaveContext.Provider value={{ save, setSave, currentPath }}>
           <SideBar />
 
           {loading ? (
@@ -93,6 +94,7 @@ const Main = ({ save, setSave, loading, currentPath = "" }) => {
                 <Route path="/chalices" element={<Chalices />} />
                 <Route path="/shortcuts" element={<Shortcuts />} />
                 <Route path="/hex" element={<HexEditor />} />
+                <Route path="/slots" element={<CharacterCopy />} />
                 <Route
                   path="/tools"
                   element={

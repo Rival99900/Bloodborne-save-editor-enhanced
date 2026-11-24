@@ -8,7 +8,7 @@ use super::{constants::USERNAME_TO_AOB, enums::Error, file::FileData};
 use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 
-#[derive(Deserialize, Serialize, Debug, Clone, PartialEq, Eq)]
+#[derive(Deserialize, Serialize, Debug, Clone, PartialEq)]
 pub struct Shortcut {
     pub name: String,
     pub area: String,
@@ -20,6 +20,9 @@ pub struct Shortcut {
     pub verified: bool,
     #[serde(rename = "internalName")]
     pub internal_name: String,
+    /// Candidate positions in map coordinates (x, y, z), for the area maps.
+    #[serde(default)]
+    pub positions: Vec<[f32; 3]>,
 }
 
 #[derive(Deserialize)]

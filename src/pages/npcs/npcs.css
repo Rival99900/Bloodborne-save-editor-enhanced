@@ -1,0 +1,189 @@
+/* NPC quests (v0.8.0, phase 4). */
+.npc-quests {
+  display: grid;
+  grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.npc-quests__list {
+  display: grid;
+  gap: 0.25rem;
+  position: sticky;
+  top: 0;
+  max-height: 70vh;
+  padding: 0.4rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+}
+
+.npc-quests__npc {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+
+  strong {
+    font-size: 0.86rem;
+  }
+
+  small {
+    overflow: hidden;
+    color: var(--color-muted);
+    font-size: 0.7rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba(239, 225, 193, 0.2);
+  }
+
+  &.is-selected {
+    border-color: var(--color-gold);
+    background: rgba(200, 164, 93, 0.16);
+  }
+}
+
+.npc-quests__detail {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  font-family: var(--font-ui);
+
+  h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.25rem;
+  }
+}
+
+.npc-quests__notes {
+  color: var(--color-text-soft);
+  font-size: 0.84rem;
+  line-height: 1.5;
+
+  summary {
+    color: var(--color-gold);
+    cursor: pointer;
+  }
+
+  p {
+    margin: 0.4rem 0 0;
+  }
+}
+
+.npc-quests__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+
+  input[type="search"] {
+    flex: 1;
+    min-width: 12rem;
+    min-height: 2.3rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid rgba(226, 195, 125, 0.35);
+    background: rgba(8, 8, 10, 0.9);
+    border-radius: 0.2rem;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.85rem;
+  }
+}
+
+.npc-quests__unlock {
+  color: var(--color-warn);
+}
+
+.npc-quests__section {
+  display: grid;
+  gap: 0.3rem;
+
+  h3 {
+    margin: 0.3rem 0 0;
+    color: var(--color-gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.025);
+
+    &.is-changed {
+      border-color: rgba(216, 174, 91, 0.55);
+    }
+  }
+}
+
+.npc-quests__flag {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+
+  input {
+    accent-color: var(--color-gold);
+  }
+
+  code {
+    color: var(--color-text);
+    font-size: 0.8rem;
+  }
+}
+
+.npc-quests__note {
+  color: var(--color-text-soft);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.npc-quests__state {
+  min-width: 3.2rem;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  text-align: right;
+
+  &.is-on {
+    color: var(--color-ok);
+  }
+
+  &.is-unknown {
+    color: var(--color-danger);
+  }
+}
+
+@media (max-width: 1100px) {
+  .npc-quests {
+    grid-template-columns: 1fr;
+  }
+
+  .npc-quests__list {
+    position: static;
+    max-height: 14rem;
+  }
+}

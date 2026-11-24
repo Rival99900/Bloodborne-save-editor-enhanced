@@ -215,10 +215,12 @@ function GemPresetPanel({
         const resolved =
           effectById.get(Number(storedId)) ?? effectByLabel.get(normalizeEffectLabel(storedLabel));
 
-        // A personal preset may come from a previous editor version. Its old ID is
-        // never written back unless it is still in the embedded gem catalogue.
-        return resolved
-          ? [Number(resolved.value), resolved.sourceLabel ?? resolved.label]
+        if (resolved) return [Number(resolved.value), resolved.sourceLabel ?? resolved.label];
+        // Numbers outside the game catalogue (custom library, cut effects) are
+        // kept with their stored label: they are written as experimental.
+        const id = Number(storedId);
+        return Number.isInteger(id) && id > 0 && id !== NO_EFFECT_ID
+          ? [id, String(storedLabel || "").trim() || `Effect ${id}`]
           : [NO_EFFECT_ID, "No Effect"];
       });
   }

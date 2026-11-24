@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { useSearchParams } from "react-router-dom";
 import DarkSelect from "../../components/DarkSelect";
@@ -28,6 +28,7 @@ function HexEditor() {
   const [notice, setNotice] = useState(null);
   const [busy, setBusy] = useState(false);
   const length = map?.length ?? 0;
+  const gridRef = useRef(null);
 
   const load = useCallback(async (from) => {
     const page = await invoke("read_save_bytes", { offset: from, length: PAGE });
@@ -94,6 +95,23 @@ function HexEditor() {
       return next - (next % ROW);
     });
   }
+
+  // The wheel scrolls the bytes while the cursor is over the grid, and the
+  // page everywhere else. React wheel listeners are passive and cannot stop
+  // the page from scrolling, hence the native listener.
+  const scrollRowsRef = useRef(scrollRows);
+  scrollRowsRef.current = scrollRows;
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return undefined;
+    const onWheel = (event) => {
+      event.preventDefault();
+      const rows = Math.max(1, Math.round(Math.abs(event.deltaY) / 40));
+      scrollRowsRef.current(event.deltaY > 0 ? rows : -rows);
+    };
+    grid.addEventListener("wheel", onWheel, { passive: false });
+    return () => grid.removeEventListener("wheel", onWheel);
+  }, []);
 
   function jump(event) {
     event.preventDefault();
@@ -251,7 +269,7 @@ function HexEditor() {
           tabIndex={0}
           role="grid"
           aria-label={t("hex.title")}
-          onWheel={(event) => scrollRows(event.deltaY > 0 ? 3 : -3)}
+          ref={gridRef}
           onKeyDown={(event) => {
             const moves = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: ROW, ArrowUp: -ROW };
             if (event.key === "PageDown") scrollRows(ROWS - 2);

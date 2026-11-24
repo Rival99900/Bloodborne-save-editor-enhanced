@@ -299,8 +299,10 @@ function EditUpgrade({
     const normalizedEffects = Array.from({ length: EFFECT_SLOT_COUNT }, (_, index) => {
       const requestedId = Number(presetEffects[index]?.[0]);
       const entry = gemEffectCatalogById.get(requestedId);
-      return entry
-        ? [Number(entry.value), entry.sourceLabel ?? entry.label]
+      if (entry) return [Number(entry.value), entry.sourceLabel ?? entry.label];
+      // Custom and cut effects keep their number and label.
+      return Number.isInteger(requestedId) && requestedId > 0 && requestedId !== NO_EFFECT_ID
+        ? [requestedId, String(presetEffects[index]?.[1] ?? "").trim() || `Effect ${requestedId}`]
         : [NO_EFFECT_ID, "No Effect"];
     });
     const primary = normalizedEffects[0];
@@ -390,7 +392,7 @@ function EditUpgrade({
       >
         {forgeOpen ? (
           <GemPresetPanel
-            gemEffects={gemEffectCatalog}
+            gemEffects={effectOptions}
             userGemPresets={userForgePresets}
             onApply={applyForgePreset}
             onDeletePreset={deleteUserForgePreset}

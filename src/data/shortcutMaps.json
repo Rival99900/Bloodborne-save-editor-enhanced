@@ -1,0 +1,117 @@
+{
+  "_source": "Map images rendered from the game's area files by Yharnam Together (https://github.com/Amanises-Yharnam-Together/BBSC-Yharnam-Together), as bundled in Argagaes' bloodborne-save-editor-tool. Converted to WebP and scaled to 1600 px; coordinates unchanged. Artwork remains the property of its owners.",
+  "maps": {
+    "m22_00_00_00": {
+      "width": 1312,
+      "height": 1600,
+      "x0": -391.2340087890625,
+      "z1": 781.8909912109375,
+      "ppm": 3.440860215053763,
+      "image": "assets/maps/m22_00_00_00.webp"
+    },
+    "m23_00_00_00": {
+      "width": 1600,
+      "height": 993,
+      "x0": -172.03466796875,
+      "z1": 87.28665924072266,
+      "ppm": 4.419889502762431,
+      "image": "assets/maps/m23_00_00_00.webp"
+    },
+    "m24_00_00_00": {
+      "width": 1384,
+      "height": 1600,
+      "x0": -157.03233337402344,
+      "z1": 379.4599914550781,
+      "ppm": 4.054054054054054,
+      "image": "assets/maps/m24_00_00_00.webp"
+    },
+    "m24_01_00_00": {
+      "width": 1289,
+      "height": 1600,
+      "x0": -301.2538757324219,
+      "z1": 248.02821350097656,
+      "ppm": 3.7735849056603774,
+      "image": "assets/maps/m24_01_00_00.webp"
+    },
+    "m24_02_00_00": {
+      "width": 961,
+      "height": 998,
+      "x0": -142.6233367919922,
+      "z1": 501.17999267578125,
+      "ppm": 3.0,
+      "image": "assets/maps/m24_02_00_00.webp"
+    },
+    "m25_00_00_00": {
+      "width": 443,
+      "height": 708,
+      "x0": -128.11138916015625,
+      "z1": -0.93280029296875,
+      "ppm": 1.447694182395935,
+      "image": "assets/maps/m25_00_00_00.webp"
+    },
+    "m26_00_00_00": {
+      "width": 1289,
+      "height": 881,
+      "x0": -210.81832885742188,
+      "z1": 176.0659942626953,
+      "ppm": 3.0,
+      "image": "assets/maps/m26_00_00_00.webp"
+    },
+    "m27_00_00_00": {
+      "width": 950,
+      "height": 1461,
+      "x0": -421.27899169921875,
+      "z1": 548.6506958007812,
+      "ppm": 3.0,
+      "image": "assets/maps/m27_00_00_00.webp"
+    },
+    "m28_00_00_00": {
+      "width": 905,
+      "height": 1443,
+      "x0": 152.97000122070312,
+      "z1": 191.68666076660156,
+      "ppm": 3.0,
+      "image": "assets/maps/m28_00_00_00.webp"
+    },
+    "m32_00_00_00": {
+      "width": 664,
+      "height": 989,
+      "x0": -569.7073364257812,
+      "z1": 615.5,
+      "ppm": 3.0,
+      "image": "assets/maps/m32_00_00_00.webp"
+    },
+    "m33_00_00_00": {
+      "width": 1042,
+      "height": 768,
+      "x0": -130.1466827392578,
+      "z1": 47.150001525878906,
+      "ppm": 3.0,
+      "image": "assets/maps/m33_00_00_00.webp"
+    },
+    "m34_00_00_00": {
+      "width": 803,
+      "height": 1600,
+      "x0": -595.4566650390625,
+      "z1": -226.87330627441406,
+      "ppm": 2.857993450431676,
+      "image": "assets/maps/m34_00_00_00.webp"
+    },
+    "m35_00_00_00": {
+      "width": 664,
+      "height": 459,
+      "x0": -520.2000122070312,
+      "z1": -739.13330078125,
+      "ppm": 3.0,
+      "image": "assets/maps/m35_00_00_00.webp"
+    },
+    "m36_00_00_00": {
+      "width": 816,
+      "height": 762,
+      "x0": -763.2000122070312,
+      "z1": -742.4666748046875,
+      "ppm": 3.0,
+      "image": "assets/maps/m36_00_00_00.webp"
+    }
+  }
+}

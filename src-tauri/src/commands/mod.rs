@@ -10,6 +10,7 @@ pub(crate) mod ftp;
 pub(crate) mod inventory;
 pub(crate) mod patches;
 pub(crate) mod revisions;
+pub(crate) mod slots;
 pub(crate) mod tools;
 pub(crate) mod upgrades;
 pub(crate) mod window;

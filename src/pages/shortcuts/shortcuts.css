@@ -142,3 +142,229 @@
     grid-template-columns: 1fr;
   }
 }
+
+.shortcuts__area-title {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed rgba(216, 174, 91, 0.45);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+
+  span {
+    color: var(--color-gold);
+    font-size: 0.9rem;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-bottom-color: var(--color-gold);
+    color: var(--color-gold-strong);
+    outline: none;
+  }
+}
+
+/* Area map (v0.8.0). Map images: Yharnam Together via Argagaes' tool. */
+.shortcut-map-backdrop {
+  z-index: calc(var(--z-dialog) + 10);
+}
+
+.bulk-dialog.shortcut-map {
+  position: relative;
+  grid-template-rows: auto;
+  width: min(78rem, 96vw);
+  max-height: 94vh;
+  overflow: auto;
+}
+
+.shortcut-map__close {
+  z-index: 3;
+}
+
+.shortcut-map__header {
+  padding-right: 3rem;
+
+  h2 {
+    margin: 0 0 0.3rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-text-soft);
+  }
+}
+
+.shortcut-map__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+  gap: 1rem;
+  align-items: start;
+}
+
+.shortcut-map__stage {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.shortcut-map__tools {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--color-text-soft);
+  font-size: 0.8rem;
+
+  > span:first-child {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    margin-right: auto;
+  }
+
+  .control-button {
+    min-width: 2.2rem;
+    min-height: 2rem;
+    padding: 0;
+  }
+}
+
+.shortcut-map__viewport {
+  height: min(62vh, 40rem);
+  overflow: auto;
+  border: 1px solid var(--color-line);
+  background: #050506;
+
+  svg {
+    display: block;
+    min-width: 100%;
+  }
+}
+
+.shortcut-map__dot {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #b4473b;
+
+  &.is-open {
+    background: #4e9a52;
+  }
+}
+
+.shortcut-map__marker {
+  cursor: pointer;
+  outline: none;
+
+  circle {
+    fill: #b4473b;
+    fill-opacity: 0.92;
+    stroke: #fff;
+    stroke-width: 3;
+  }
+
+  text {
+    fill: #fff;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    pointer-events: none;
+  }
+
+  &.is-open circle {
+    fill: #4e9a52;
+  }
+
+  &.is-changed circle {
+    stroke: var(--color-gold-strong);
+    stroke-dasharray: 6 4;
+  }
+
+  &.is-selected circle,
+  &:focus-visible circle {
+    stroke: var(--color-gold-strong);
+    stroke-width: 6;
+  }
+}
+
+.shortcut-map__list {
+  display: grid;
+  gap: 0.25rem;
+  max-height: min(66vh, 43rem);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.shortcut-map__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "number name state"
+    "number badge badge";
+  gap: 0.15rem 0.5rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+
+  .exp-badge {
+    grid-area: badge;
+    justify-self: start;
+  }
+
+  .shortcuts__state {
+    grid-area: state;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba(239, 225, 193, 0.2);
+  }
+
+  &.is-selected {
+    border-color: var(--color-gold);
+  }
+}
+
+.shortcut-map__number {
+  display: grid;
+  grid-area: number;
+  width: 1.7rem;
+  height: 1.7rem;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #b4473b;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+
+  &.is-open {
+    background: #4e9a52;
+  }
+}
+
+.shortcut-map__name {
+  grid-area: name;
+  overflow: hidden;
+  font-size: 0.84rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .shortcut-map__body {
+    grid-template-columns: 1fr;
+  }
+}

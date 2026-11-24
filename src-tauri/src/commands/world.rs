@@ -71,3 +71,37 @@ pub(crate) fn set_shortcuts(
         shortcuts::apply(&mut save.file, &changes).map_err(|error| error.to_string())
     })
 }
+
+/// NPC quest research: 24 characters and their candidate flags.
+#[tauri::command]
+pub(crate) fn return_npc_quests() -> Vec<crate::data_handling::event_flags::NpcQuest> {
+    crate::data_handling::event_flags::npc_quests().to_vec()
+}
+
+/// State of event flags by number (`null` when a flag cannot be located).
+#[tauri::command]
+pub(crate) fn get_event_flags(
+    flags: Vec<u32>,
+    state_save: tauri::State<MutexSave>,
+) -> Result<Vec<Option<bool>>, String> {
+    with_save(state_save.inner(), |save| {
+        Ok(crate::data_handling::event_flags::read(&save.file, &flags))
+    })
+}
+
+#[tauri::command]
+pub(crate) fn set_event_flags(
+    changes: Vec<crate::data_handling::event_flags::FlagChange>,
+    state_save: tauri::State<MutexSave>,
+) -> Result<(), String> {
+    with_save(state_save.inner(), |save| {
+        crate::data_handling::event_flags::write(&mut save.file, &changes)
+            .map_err(|error| error.to_string())
+    })
+}
+
+/// Research items, Roaming weapons and armor pieces (never tested in game).
+#[tauri::command]
+pub(crate) fn return_research_catalog() -> crate::data_handling::research::ResearchCatalogue {
+    crate::data_handling::research::catalogue().clone()
+}

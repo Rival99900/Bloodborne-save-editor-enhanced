@@ -86,7 +86,7 @@
 
 .chalices__toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
 }
 
@@ -106,8 +106,15 @@
 }
 
 .chalices__glyph {
-  display: flex;
-  gap: 0.4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+
+  .control-button {
+    min-width: 7rem;
+    min-height: 2.3rem;
+    padding: 0.3rem 1.1rem;
+  }
 }
 
 .chalices__chips {

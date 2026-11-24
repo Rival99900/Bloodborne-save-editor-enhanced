@@ -548,13 +548,25 @@ mod ui_fixture {
         std::fs::write(&path, serde_json::to_string(&save).unwrap()).unwrap();
         // World pages and byte editor (v0.8.0): altars, shortcuts, byte map
         // and the raw bytes, next to save.json.
-        use crate::data_handling::{bytes, chalices, shortcuts};
+        use crate::data_handling::{bytes, chalices, event_flags, research, shortcuts};
+        let quest_ids: Vec<u32> = event_flags::npc_quests()
+            .iter()
+            .flat_map(|npc| npc.flags.iter().map(|flag| flag.id))
+            .collect();
+        let quest_states: serde_json::Map<String, serde_json::Value> = quest_ids
+            .iter()
+            .zip(event_flags::read(&save.file, &quest_ids))
+            .map(|(id, state)| (id.to_string(), serde_json::json!(state)))
+            .collect();
         let world = serde_json::json!({
             "dungeons": chalices::catalogue(),
             "altars": chalices::altars(&save.file).unwrap(),
             "shortcuts": shortcuts::catalogue(),
             "shortcutStates": shortcuts::states(&save.file).unwrap(),
             "byteMap": bytes::map(&save.file),
+            "npcQuests": event_flags::npc_quests(),
+            "eventFlags": quest_states,
+            "research": research::catalogue(),
             "bytes": save.file.bytes.iter().map(|b| format!("{b:02x}")).collect::<String>(),
         });
         let world_path = std::path::Path::new(&path).with_file_name("world.json");

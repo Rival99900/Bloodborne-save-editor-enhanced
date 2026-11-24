@@ -4,6 +4,7 @@ import { SaveContext } from "../../context/context";
 import { ItemsContext } from "../../context/itemsContext";
 import SearchAllitems from "../../components/SearchAllitems";
 import SelectSearch from "../../components/SelectSearch";
+import ResearchCatalog from "./ResearchCatalog";
 import { buildEffectOptions, isOutsideCatalogue } from "../../utils/effectOptions";
 import DarkSelect from "../../components/DarkSelect";
 import { useLocalization } from "../../i18n/localization";
@@ -17,6 +18,7 @@ const CATALOGS = [
   { value: "armor", labelKey: "inventory.catalogArmors" },
   { value: "gem", labelKey: "inventory.catalogGems" },
   { value: "rune", labelKey: "inventory.catalogRunes" },
+  { value: "research", labelKey: "inventory.catalogResearch" },
 ];
 
 const GEM_SHAPES = ["Radial", "Triangle", "Waning", "Circle", "Droplet"];
@@ -46,6 +48,8 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
   const isStandardItem = ["item", "key", "chalice"].includes(catalog);
   const isEquipment = ["weapon", "armor"].includes(catalog);
   const isUpgrade = ["gem", "rune"].includes(catalog);
+  const isResearch = catalog === "research";
+  const [researchAccepted, setResearchAccepted] = useState(false);
   const isDirectUpgradeUnavailable = isUpgrade && hasDirectUpgradeCapacity === false;
   const upgradeShapeOptions = useMemo(
     () =>
@@ -117,6 +121,7 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
   function resetCatalog(nextCatalog) {
     setCatalog(nextCatalog);
     setSelected(null);
+    setResearchAccepted(false);
     setError("");
     setEffects(Array(6).fill(null));
     setShape(nextCatalog === "rune" ? "-" : "Radial");
@@ -136,6 +141,26 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
     setError("");
     try {
       setIsSubmitting(true);
+      if (isResearch) {
+        if (!selected || !researchAccepted) return;
+        const editedSave =
+          selected.family === "items"
+            ? await setSave(t("revision.itemAdded"), () =>
+                invoke("add_item", { id: selected.id, quantity: 1, isStorage }),
+              )
+            : await setSave(t("revision.equipmentAdded"), async () => {
+                const result = await invoke("add_direct_equipment", {
+                  id: selected.id,
+                  isArmor: selected.family === "armors",
+                  experimentalConfirmed: true,
+                  isStorage,
+                });
+                return result.save;
+              });
+        if (!editedSave) return;
+        dismiss();
+        return;
+      }
       if (isStandardItem) {
         if (!selected) return;
         const editedSave = await setSave(t("revision.itemAdded"), () =>
@@ -200,7 +225,11 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
     }
   }
 
-  const canConfirm = isUpgrade ? effects[0] != null : selected != null;
+  const canConfirm = isUpgrade
+    ? effects[0] != null
+    : isResearch
+      ? selected != null && researchAccepted
+      : selected != null;
 
   return (
     <div
@@ -319,6 +348,19 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
                   </label>
                 ))}
               </div>
+            </section>
+          ) : isResearch ? (
+            <section className="inventory-dialog__standard-content">
+              <p className="inventory-dialog__notice">{t("inventory.researchNotice")}</p>
+              <ResearchCatalog selected={selected} onSelect={setSelected} />
+              <label className="chalices__crash">
+                <input
+                  type="checkbox"
+                  checked={researchAccepted}
+                  onChange={(event) => setResearchAccepted(event.target.checked)}
+                />
+                {t("inventory.researchAccept")}
+              </label>
             </section>
           ) : (
             <section className="inventory-dialog__standard-content">
