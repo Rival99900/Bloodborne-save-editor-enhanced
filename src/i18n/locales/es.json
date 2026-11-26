@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Ecos de sangre",
       "gems": "Gemas",
-      "lost": "Armas perdidas",
+      "lost": "Armas (variante perdida)",
       "materials": "Materiales",
-      "uncanny": "Armas insólitas"
+      "uncanny": "Armas (variante extraña)"
     },
     "search": "Buscar un glifo o una recompensa",
     "selection": "Mazmorra elegida",
@@ -1177,7 +1177,6 @@
     "workspace": "Espacio del editor"
   },
   "slots": {
-    "accept": "Entiendo que esta copia nunca se probó en el juego. Tengo copia de la carpeta.",
     "chooseSystem": "Elegir userdata0010…",
     "copied": "Copiado al espacio {{slot}}: {{path}}",
     "copy": "Copiar al espacio {{slot}}",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "Ya existe un archivo",
     "free": "Libre",
+    "info": "La copia es el personaje tal como está guardado en el disco. El editor guarda una copia fechada de userdata0010, nunca sobrescribe un archivo de personaje y rechaza un archivo de sistema cuyo nombre de espacio no coincide.",
     "isSource": "Personaje abierto",
     "lead": "Copia el personaje abierto en un espacio vacío de la misma carpeta. El archivo de sistema userdata0010 lista los espacios: elige el que está junto a tu archivo de personaje.",
     "noSystem": "Sin elegir",
-    "notice": "Sin probar en el juego. La copia es el personaje tal como está guardado en el disco. El editor guarda una copia de userdata0010, nunca sobrescribe un archivo de personaje y rechaza un archivo de sistema cuyo nombre de espacio no coincide. Usa archivos descifrados y vuelve a cifrar toda la carpeta con Apollo.",
     "occupied": "Ocupado",
     "pickTarget": "Elige un espacio vacío",
+    "reencrypt": "Después, vuelve a cifrar toda la carpeta de partidas antes de ponerla en la consola: con Apollo Save Tool, con un bot de Discord de resign o en línea con",
     "slots": "Espacios",
     "source": "Archivo del personaje",
     "system": "Archivo de sistema",

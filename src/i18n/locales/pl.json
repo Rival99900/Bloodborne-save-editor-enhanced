@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Echa krwi",
       "gems": "Klejnoty",
-      "lost": "Zagubiona broń",
+      "lost": "Broń (wariant zaginiony)",
       "materials": "Materiały",
-      "uncanny": "Niesamowita broń"
+      "uncanny": "Broń (wariant niesamowity)"
     },
     "search": "Szukaj glifu lub nagrody",
     "selection": "Wybrany loch",
@@ -1177,7 +1177,6 @@
     "workspace": "Obszar roboczy edytora"
   },
   "slots": {
-    "accept": "Rozumiem, że kopia nie była testowana w grze. Mam kopię folderu.",
     "chooseSystem": "Wybierz userdata0010…",
     "copied": "Skopiowano do miejsca {{slot}}: {{path}}",
     "copy": "Kopiuj do miejsca {{slot}}",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "Plik już istnieje",
     "free": "Wolne",
+    "info": "Kopiowana jest postać zapisana na dysku. Edytor zachowuje datowaną kopię userdata0010, nigdy nie nadpisuje pliku postaci i odrzuca plik systemowy z niezgodną nazwą miejsca.",
     "isSource": "Otwarta postać",
     "lead": "Skopiuj otwartą postać do pustego miejsca w tym samym folderze. Plik systemowy userdata0010 zawiera listę miejsc: wybierz ten obok pliku postaci.",
     "noSystem": "Nie wybrano",
-    "notice": "Nie testowano w grze. Kopiowana jest postać zapisana na dysku. Edytor zachowuje kopię userdata0010, nigdy nie nadpisuje pliku postaci i odrzuca plik systemowy z niezgodną nazwą miejsca. Używaj odszyfrowanych plików i zaszyfruj cały folder w Apollo.",
     "occupied": "Zajęte",
     "pickTarget": "Wybierz puste miejsce",
+    "reencrypt": "Następnie zaszyfruj ponownie cały folder zapisów, zanim wrzucisz go na konsolę: w Apollo Save Tool, botem Discord do resign lub online w",
     "slots": "Miejsca",
     "source": "Plik postaci",
     "system": "Plik systemowy",

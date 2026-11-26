@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Ecos de sangue",
       "gems": "Gemas",
-      "lost": "Armas perdidas",
+      "lost": "Armas (variante perdida)",
       "materials": "Materiais",
-      "uncanny": "Armas insólitas"
+      "uncanny": "Armas (variante invulgar)"
     },
     "search": "Procurar um glifo ou uma recompensa",
     "selection": "Masmorra escolhida",
@@ -1177,7 +1177,6 @@
     "workspace": "Área do editor"
   },
   "slots": {
-    "accept": "Entendo que esta cópia nunca foi testada no jogo. A minha pasta tem cópia.",
     "chooseSystem": "Escolher userdata0010…",
     "copied": "Copiado para o espaço {{slot}}: {{path}}",
     "copy": "Copiar para o espaço {{slot}}",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "Já existe um ficheiro",
     "free": "Livre",
+    "info": "A cópia é a personagem tal como gravada no disco. O editor guarda uma cópia datada do userdata0010, nunca substitui um ficheiro de personagem e recusa um ficheiro de sistema cujo nome de espaço não corresponda.",
     "isSource": "Personagem aberta",
     "lead": "Copia a personagem aberta para um espaço vazio da mesma pasta. O ficheiro de sistema userdata0010 lista os espaços: escolhe o que está junto ao ficheiro da personagem.",
     "noSystem": "Não escolhido",
-    "notice": "Não testado no jogo. A cópia é a personagem tal como gravada no disco. O editor guarda uma cópia do userdata0010, nunca substitui um ficheiro de personagem e recusa um ficheiro de sistema cujo nome de espaço não corresponda. Usa ficheiros desencriptados e volta a encriptar toda a pasta com o Apollo.",
     "occupied": "Ocupado",
     "pickTarget": "Escolhe um espaço vazio",
+    "reencrypt": "Depois, volta a encriptar toda a pasta de saves antes de a colocar na consola: com o Apollo Save Tool, com um bot de resign no Discord ou online com",
     "slots": "Espaços",
     "source": "Ficheiro da personagem",
     "system": "Ficheiro de sistema",

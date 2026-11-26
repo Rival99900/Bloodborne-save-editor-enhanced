@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Blutechos",
       "gems": "Edelsteine",
-      "lost": "Verlorene Waffen",
+      "lost": "Waffen (verlorene Variante)",
       "materials": "Materialien",
-      "uncanny": "Unheimliche Waffen"
+      "uncanny": "Waffen (unheimliche Variante)"
     },
     "search": "Glyphe oder Belohnung suchen",
     "selection": "Gewähltes Verlies",
@@ -1177,7 +1177,6 @@
     "workspace": "Editor-Arbeitsbereich"
   },
   "slots": {
-    "accept": "Mir ist klar, dass diese Kopie nie im Spiel getestet wurde. Mein Speicherordner ist gesichert.",
     "chooseSystem": "userdata0010 wählen…",
     "copied": "In Platz {{slot}} kopiert: {{path}}",
     "copy": "In Platz {{slot}} kopieren",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "Datei vorhanden",
     "free": "Frei",
+    "info": "Kopiert wird die Figur, wie sie zuletzt auf der Festplatte gespeichert wurde. Der Editor behält eine datierte Kopie von userdata0010, überschreibt nie eine Charakterdatei und lehnt eine Systemdatei mit abweichendem Platznamen ab.",
     "isSource": "Geöffnete Figur",
     "lead": "Kopiere die geöffnete Figur in einen freien Platz desselben Speicherordners. Die Systemdatei userdata0010 listet die Plätze: Wähle die neben deiner Charakterdatei.",
     "noSystem": "Nicht gewählt",
-    "notice": "Nicht im Spiel getestet. Kopiert wird die Figur, wie sie zuletzt auf der Festplatte gespeichert wurde. Der Editor sichert userdata0010, überschreibt nie eine Charakterdatei und lehnt eine Systemdatei mit abweichendem Platznamen ab. Verwende entschlüsselte Dateien und verschlüssele den ganzen Ordner mit Apollo.",
     "occupied": "Belegt",
     "pickTarget": "Freien Platz wählen",
+    "reencrypt": "Verschlüssele danach den ganzen Speicherordner neu, bevor du ihn auf die Konsole zurückspielst: mit Apollo Save Tool, mit einem Resign-Bot auf Discord oder online mit",
     "slots": "Plätze",
     "source": "Charakterdatei",
     "system": "Systemdatei",

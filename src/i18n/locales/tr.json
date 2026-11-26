@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Kan yankıları",
       "gems": "Mücevherler",
-      "lost": "Kayıp silahlar",
+      "lost": "Silahlar (kayıp çeşit)",
       "materials": "Malzemeler",
-      "uncanny": "Tekinsiz silahlar"
+      "uncanny": "Silahlar (sıra dışı çeşit)"
     },
     "search": "Glif veya ödül ara",
     "selection": "Seçilen zindan",
@@ -1177,7 +1177,6 @@
     "workspace": "Düzenleyici çalışma alanı"
   },
   "slots": {
-    "accept": "Bu kopyanın oyunda hiç denenmediğini anlıyorum. Klasörümün yedeği var.",
     "chooseSystem": "userdata0010 seç…",
     "copied": "{{slot}}. yuvaya kopyalandı: {{path}}",
     "copy": "{{slot}}. yuvaya kopyala",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "Dosya zaten var",
     "free": "Boş",
+    "info": "Kopya, karakterin diske en son kaydedilmiş halidir. Düzenleyici userdata0010'un tarihli bir kopyasını tutar, karakter dosyasının üzerine asla yazmaz ve yuva adı eşleşmeyen sistem dosyasını reddeder.",
     "isSource": "Açık karakter",
     "lead": "Açık karakteri aynı kayıt klasöründeki boş bir yuvaya kopyala. userdata0010 sistem dosyası yuvaları listeler: karakter dosyanın yanındakini seç.",
     "noSystem": "Seçilmedi",
-    "notice": "Oyunda denenmedi. Kopya, karakterin diske en son kaydedilmiş halidir. Düzenleyici userdata0010'un bir kopyasını tutar, karakter dosyasının üzerine asla yazmaz ve yuva adı eşleşmeyen sistem dosyasını reddeder. Şifresi çözülmüş dosyalar kullan ve tüm klasörü Apollo ile yeniden şifrele.",
     "occupied": "Dolu",
     "pickTarget": "Boş bir yuva seç",
+    "reencrypt": "Ardından kayıt klasörünün tamamını konsola geri koymadan önce yeniden şifrele: Apollo Save Tool ile, Discord'daki bir resign botuyla ya da çevrimiçi olarak",
     "slots": "Yuvalar",
     "source": "Karakter dosyası",
     "system": "Sistem dosyası",

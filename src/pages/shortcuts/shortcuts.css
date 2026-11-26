@@ -1,31 +1,4 @@
 /* Shortcuts (v0.8.0). */
-.shortcuts__toolbar,
-.shortcuts__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  align-items: center;
-}
-
-.shortcuts__spacer {
-  flex: 1;
-}
-
-.shortcuts__actions {
-  position: sticky;
-  z-index: 2;
-  bottom: -1.75rem;
-  justify-content: flex-end;
-  margin: 0 -2rem;
-  padding: 0.75rem 2rem 1rem;
-  border-top: 1px solid var(--color-line);
-  background: #0c0c0e;
-  box-shadow: 0 -0.8rem 1.2rem rgba(0, 0, 0, 0.55);
-
-  > p {
-    margin-right: auto;
-  }
-}
 
 .shortcuts__areas {
   display: grid;
@@ -123,18 +96,6 @@
 
 .shortcuts__area .exp-badge {
   grid-area: badge;
-}
-
-.shortcuts__state {
-  grid-area: state;
-  min-width: 4.5rem;
-  color: var(--color-muted);
-  font-size: 0.72rem;
-  text-align: right;
-
-  &.is-open {
-    color: var(--color-ok);
-  }
 }
 
 @media (max-width: 1100px) {

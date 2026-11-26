@@ -2,7 +2,6 @@ import { useContext, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import * as dialog from "@tauri-apps/plugin-dialog";
 import PageShell from "../../components/PageShell";
-import ExperimentalBadge, { ExperimentalNotice } from "../../components/ExperimentalBadge";
 import { SaveContext } from "../../context/context";
 import { useLocalization } from "../../i18n/localization";
 import "./slots.css";
@@ -21,7 +20,6 @@ function CharacterCopy() {
   const [slots, setSlots] = useState(null);
   const [source, setSource] = useState(null);
   const [target, setTarget] = useState(null);
-  const [accepted, setAccepted] = useState(false);
   const [notice, setNotice] = useState(null);
   const [busy, setBusy] = useState(false);
   const fileName = currentPath.split(/[\\/]/).pop() ?? "";
@@ -51,7 +49,7 @@ function CharacterCopy() {
   }
 
   async function copy() {
-    if (target == null || !accepted || busy) return;
+    if (target == null || busy) return;
     setBusy(true);
     try {
       const written = await invoke("copy_character_slot", {
@@ -59,7 +57,6 @@ function CharacterCopy() {
         systemPath,
         target,
       });
-      setAccepted(false);
       await load(systemPath);
       // After the reload, which clears the previous message.
       setNotice({ tone: "success", text: t("slots.copied", { slot: target, path: written }) });
@@ -77,7 +74,15 @@ function CharacterCopy() {
       title={t("slots.title")}
       lead={t("slots.lead")}
     >
-      <ExperimentalNotice>{t("slots.notice")}</ExperimentalNotice>
+      <div className="slots__info" role="note">
+        <p>{t("slots.info")}</p>
+        <p>
+          {t("slots.reencrypt")}{" "}
+          <a href="https://garlicsaves.com/" target="_blank" rel="noreferrer">
+            garlicsaves.com
+          </a>
+        </p>
+      </div>
 
       <section className="slots__panel">
         <dl className="slots__facts">
@@ -144,19 +149,10 @@ function CharacterCopy() {
 
       {slots ? (
         <div className="slots__confirm">
-          <label className="chalices__crash">
-            <input
-              type="checkbox"
-              checked={accepted}
-              onChange={(event) => setAccepted(event.target.checked)}
-            />
-            {t("slots.accept")}
-          </label>
-          <ExperimentalBadge level="untested" />
           <button
             type="button"
             className="control-button control-button--primary"
-            disabled={target == null || !accepted || busy}
+            disabled={target == null || busy}
             onClick={copy}
           >
             {target == null ? t("slots.pickTarget") : t("slots.copy", { slot: target })}

@@ -1177,7 +1177,6 @@
     "workspace": "Editor workspace"
   },
   "slots": {
-    "accept": "I understand this copy was never tested in game. My save folder is backed up.",
     "chooseSystem": "Choose userdata0010…",
     "copied": "Copied to slot {{slot}}: {{path}}",
     "copy": "Copy to slot {{slot}}",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "A file already exists",
     "free": "Free",
+    "info": "The copy is the character as last saved to disk. The editor keeps a dated copy of userdata0010, never overwrites a character file, and refuses a system file whose slot name does not match.",
     "isSource": "Open character",
     "lead": "Copy the open character into an empty slot of the same save folder. The system file userdata0010 lists the slots: choose it next to your character file.",
     "noSystem": "Not chosen",
-    "notice": "Not tested in game. The copy is the character as last saved to disk. The editor keeps a copy of userdata0010, never overwrites a character file, and refuses a system file whose slot name does not match. Use decrypted files and re-encrypt the whole folder with Apollo.",
     "occupied": "Occupied",
     "pickTarget": "Pick an empty slot",
+    "reencrypt": "Afterwards, re-encrypt the whole save folder before putting it back on the console: with Apollo Save Tool, with a resigning Discord bot, or online with",
     "slots": "Slots",
     "source": "Character file",
     "system": "System file",

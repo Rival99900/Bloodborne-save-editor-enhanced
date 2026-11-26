@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Echi del sangue",
       "gems": "Gemme",
-      "lost": "Armi perdute",
+      "lost": "Armi (variante perduta)",
       "materials": "Materiali",
-      "uncanny": "Armi inquietanti"
+      "uncanny": "Armi (variante insolita)"
     },
     "search": "Cerca un glifo o una ricompensa",
     "selection": "Dungeon scelto",
@@ -1177,7 +1177,6 @@
     "workspace": "Area di lavoro dell’editor"
   },
   "slots": {
-    "accept": "Ho capito che questa copia non è mai stata provata in gioco. Ho un backup della cartella.",
     "chooseSystem": "Scegli userdata0010…",
     "copied": "Copiato nello slot {{slot}}: {{path}}",
     "copy": "Copia nello slot {{slot}}",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "Esiste già un file",
     "free": "Libero",
+    "info": "La copia è il personaggio come salvato su disco. L'editor conserva una copia datata di userdata0010, non sovrascrive mai un file personaggio e rifiuta un file di sistema con nome dello slot diverso.",
     "isSource": "Personaggio aperto",
     "lead": "Copia il personaggio aperto in uno slot vuoto della stessa cartella. Il file di sistema userdata0010 elenca gli slot: scegli quello accanto al file del personaggio.",
     "noSystem": "Non scelto",
-    "notice": "Non provato in gioco. La copia è il personaggio come salvato su disco. L'editor conserva una copia di userdata0010, non sovrascrive mai un file personaggio e rifiuta un file di sistema con nome dello slot diverso. Usa file decrittati e ricrittografa tutta la cartella con Apollo.",
     "occupied": "Occupato",
     "pickTarget": "Scegli uno slot vuoto",
+    "reencrypt": "Dopo, ricrittografa tutta la cartella dei salvataggi prima di rimetterla sulla console: con Apollo Save Tool, con un bot Discord di resign o online con",
     "slots": "Slot",
     "source": "File del personaggio",
     "system": "File di sistema",

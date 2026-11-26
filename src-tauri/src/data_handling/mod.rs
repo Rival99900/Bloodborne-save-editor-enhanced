@@ -30,3 +30,6 @@ pub mod ga;
 pub mod patch_session;
 pub mod patches;
 pub mod ps4_ftp;
+
+#[cfg(test)]
+mod real_saves_tests;

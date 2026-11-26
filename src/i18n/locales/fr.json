@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Échos de sang",
       "gems": "Gemmes",
-      "lost": "Armes perdues",
+      "lost": "Armes (variante perdue)",
       "materials": "Matériaux",
-      "uncanny": "Armes insolites"
+      "uncanny": "Armes (variante étrange)"
     },
     "search": "Chercher un glyphe ou une récompense",
     "selection": "Donjon choisi",
@@ -1177,7 +1177,6 @@
     "workspace": "Espace de travail"
   },
   "slots": {
-    "accept": "J'ai compris que cette copie n'a jamais été testée en jeu. Mon dossier de sauvegarde est sauvegardé.",
     "chooseSystem": "Choisir userdata0010…",
     "copied": "Copié vers l'emplacement {{slot}} : {{path}}",
     "copy": "Copier vers l'emplacement {{slot}}",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "Un fichier existe déjà",
     "free": "Libre",
+    "info": "La copie reprend le personnage tel qu'il est enregistré sur le disque. L'éditeur garde une copie datée de userdata0010, n'écrase jamais un fichier de personnage et refuse un fichier système dont le nom d'emplacement ne correspond pas.",
     "isSource": "Personnage ouvert",
     "lead": "Copie le personnage ouvert dans un emplacement vide du même dossier de sauvegarde. Le fichier système userdata0010 liste les emplacements : choisis celui qui est à côté de ton fichier de personnage.",
     "noSystem": "Pas choisi",
-    "notice": "Non testé en jeu. La copie reprend le personnage tel qu'il est enregistré sur le disque. L'éditeur garde une copie de userdata0010, n'écrase jamais un fichier de personnage et refuse un fichier système dont le nom d'emplacement ne correspond pas. Utilise des fichiers déchiffrés et rechiffre tout le dossier avec Apollo.",
     "occupied": "Occupé",
     "pickTarget": "Choisis un emplacement vide",
+    "reencrypt": "Ensuite, rechiffre tout le dossier de sauvegarde avant de le remettre sur la console : avec Apollo Save Tool, avec un bot Discord de resign, ou en ligne avec",
     "slots": "Emplacements",
     "source": "Fichier du personnage",
     "system": "Fichier système",

@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Blodekkoer",
       "gems": "Ædelsten",
-      "lost": "Tabte våben",
+      "lost": "Våben (tabt variant)",
       "materials": "Materialer",
-      "uncanny": "Uhyggelige våben"
+      "uncanny": "Våben (usædvanlig variant)"
     },
     "search": "Søg efter et glyf eller en belønning",
     "selection": "Valgt fangekælder",
@@ -1177,7 +1177,6 @@
     "workspace": "Redigeringsområde"
   },
   "slots": {
-    "accept": "Jeg forstår, at kopien aldrig er testet i spillet. Min mappe er sikkerhedskopieret.",
     "chooseSystem": "Vælg userdata0010…",
     "copied": "Kopieret til plads {{slot}}: {{path}}",
     "copy": "Kopiér til plads {{slot}}",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "Der findes allerede en fil",
     "free": "Ledig",
+    "info": "Kopien er figuren, som den sidst blev gemt på disken. Editoren gemmer en dateret kopi af userdata0010, overskriver aldrig en karakterfil og afviser en systemfil, hvis pladsnavn ikke passer.",
     "isSource": "Åben figur",
     "lead": "Kopiér den åbne figur til en tom plads i samme mappe. Systemfilen userdata0010 viser pladserne: vælg den ved siden af din karakterfil.",
     "noSystem": "Ikke valgt",
-    "notice": "Ikke testet i spillet. Kopien er figuren, som den sidst blev gemt på disken. Editoren gemmer en kopi af userdata0010, overskriver aldrig en karakterfil og afviser en systemfil, hvis pladsnavn ikke passer. Brug dekrypterede filer og krypter hele mappen igen med Apollo.",
     "occupied": "Optaget",
     "pickTarget": "Vælg en tom plads",
+    "reencrypt": "Krypter derefter hele gemmemappen igen, før du lægger den tilbage på konsollen: med Apollo Save Tool, med en resign-bot på Discord eller online med",
     "slots": "Pladser",
     "source": "Karakterfil",
     "system": "Systemfil",

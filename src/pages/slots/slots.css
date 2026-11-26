@@ -62,3 +62,24 @@
     min-width: 18rem;
   }
 }
+
+.slots__info {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-gold);
+  background: var(--color-panel);
+  font-family: var(--font-ui);
+
+  p {
+    margin: 0;
+    color: var(--color-text-soft);
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  a {
+    color: var(--color-gold-strong);
+  }
+}

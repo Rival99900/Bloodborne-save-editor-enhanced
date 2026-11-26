@@ -177,7 +177,7 @@
 
 .chalices__check {
   display: inline-flex;
-  gap: 0.4rem;
+  gap: 0.5rem;
   align-items: center;
   color: var(--color-text-soft);
   font-family: var(--font-ui);
@@ -249,5 +249,157 @@
   &.is-selected {
     border-color: var(--color-gold);
     background: rgba(200, 164, 93, 0.16);
+  }
+}
+
+/* Shared by the v0.8.0 pages and dialogs (cards, chips, confirmations,
+   sticky action bar). Kept here so they load with every page. */
+.altar-card {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba(230, 191, 112, 0.6);
+  }
+
+  &.is-selected {
+    border-color: var(--color-gold);
+    background: linear-gradient(90deg, rgba(200, 164, 93, 0.2), rgba(12, 12, 14, 0.82));
+  }
+}
+
+.altar-card__number {
+  display: grid;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--color-gold-dim);
+  border-radius: 50%;
+  color: var(--color-gold-strong);
+  font-weight: 800;
+}
+
+.altar-card__text {
+  display: grid;
+  min-width: 0;
+
+  strong {
+    overflow: hidden;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.95rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    overflow: hidden;
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.chalices__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.chalices__chips-label {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.chalices__chip {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--color-text-soft);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba(230, 191, 112, 0.6);
+  }
+
+  &.is-active {
+    border-color: var(--color-gold);
+    background: rgba(200, 164, 93, 0.2);
+    color: var(--color-text);
+  }
+}
+
+.chalices__crash {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(224, 123, 108, 0.6);
+  color: var(--color-danger);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    margin: 0.1rem 0 0;
+    accent-color: var(--color-danger);
+  }
+}
+
+.shortcuts__toolbar,
+.shortcuts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.shortcuts__spacer {
+  flex: 1;
+}
+
+.shortcuts__actions {
+  position: sticky;
+  z-index: 2;
+  bottom: -1.75rem;
+  justify-content: flex-end;
+  margin: 0 -2rem;
+  padding: 0.75rem 2rem 1rem;
+  border-top: 1px solid var(--color-line);
+  background: #0c0c0e;
+  box-shadow: 0 -0.8rem 1.2rem rgba(0, 0, 0, 0.55);
+
+  > p {
+    margin-right: auto;
+  }
+}
+
+.shortcuts__state {
+  grid-area: state;
+  min-width: 4.5rem;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  text-align: right;
+
+  &.is-open {
+    color: var(--color-ok);
   }
 }

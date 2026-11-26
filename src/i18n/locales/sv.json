@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Blodekon",
       "gems": "Ädelstenar",
-      "lost": "Förlorade vapen",
+      "lost": "Vapen (förlorad variant)",
       "materials": "Material",
-      "uncanny": "Kusliga vapen"
+      "uncanny": "Vapen (ovanlig variant)"
     },
     "search": "Sök en glyf eller en belöning",
     "selection": "Vald fängelsehåla",
@@ -1177,7 +1177,6 @@
     "workspace": "Redigerarens arbetsyta"
   },
   "slots": {
-    "accept": "Jag förstår att kopian aldrig testats i spelet. Min mapp är säkerhetskopierad.",
     "chooseSystem": "Välj userdata0010…",
     "copied": "Kopierad till plats {{slot}}: {{path}}",
     "copy": "Kopiera till plats {{slot}}",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "En fil finns redan",
     "free": "Ledig",
+    "info": "Kopian är figuren som den senast sparades på disken. Redigeraren sparar en daterad kopia av userdata0010, skriver aldrig över en karaktärsfil och nekar en systemfil vars platsnamn inte stämmer.",
     "isSource": "Öppen figur",
     "lead": "Kopiera den öppna figuren till en tom plats i samma mapp. Systemfilen userdata0010 listar platserna: välj den bredvid karaktärsfilen.",
     "noSystem": "Inte vald",
-    "notice": "Inte testat i spelet. Kopian är figuren som den senast sparades på disken. Redigeraren sparar en kopia av userdata0010, skriver aldrig över en karaktärsfil och nekar en systemfil vars platsnamn inte stämmer. Använd dekrypterade filer och kryptera om hela mappen med Apollo.",
     "occupied": "Upptagen",
     "pickTarget": "Välj en tom plats",
+    "reencrypt": "Kryptera sedan om hela sparmappen innan du lägger tillbaka den på konsolen: med Apollo Save Tool, med en resign-bot på Discord eller online med",
     "slots": "Platser",
     "source": "Karaktärsfil",
     "system": "Systemfil",

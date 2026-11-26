@@ -242,19 +242,31 @@ test("research catalogue and character copy stay behind confirmations", async ({
   await page.locator('[role="option"]', { hasText: "Research" }).click();
   await page.locator(".research-catalog__row").first().click();
   await expect(page.locator("#confirmReplace")).toBeDisabled();
+  // Styles shared with the Chalices page must load without opening it first.
+  const chip = await page
+    .locator(".chalices__chip")
+    .first()
+    .evaluate((element) => getComputedStyle(element).borderTopStyle);
+  expect(chip).toBe("solid");
+  const crash = await page
+    .locator(".chalices__crash")
+    .evaluate((element) => getComputedStyle(element).display);
+  expect(crash).toBe("flex");
   await page.locator(".chalices__crash input").check();
   await page.locator("#confirmReplace").click();
   let calls = await page.evaluate(() => window.__MOCK_CALLS__);
   expect(calls.find(([name]) => name === "add_item")?.[1]).toMatchObject({ id: 800 });
 
-  await page.locator(".sidebar__nav a", { hasText: "Character copy" }).click();
+  const sidebar = page.locator(".sidebar__nav");
+  await expect(sidebar.locator("a", { hasText: "Shortcuts" })).toContainText("β");
+  await expect(sidebar.locator("a", { hasText: "Character copy" })).not.toContainText("β");
+  await sidebar.locator("a", { hasText: "Character copy" }).click();
+  await expect(page.locator(".slots__info a")).toHaveAttribute("href", "https://garlicsaves.com/");
   await page.getByRole("button", { name: "Choose userdata0010…" }).click();
   await expect(page.locator(".slots__slot")).toHaveCount(10);
   await expect(page.locator(".slots__slot").nth(1)).toBeDisabled();
   await expect(page.locator(".slots__slot").nth(4)).toBeDisabled();
   await page.locator(".slots__slot").nth(2).click();
-  await expect(page.getByRole("button", { name: "Copy to slot 2" })).toBeDisabled();
-  await page.locator(".slots__confirm input").check();
   await page.getByRole("button", { name: "Copy to slot 2" }).click();
   await expect(page.locator(".slots-page")).toContainText("Copied to slot 2");
   calls = await page.evaluate(() => window.__MOCK_CALLS__);

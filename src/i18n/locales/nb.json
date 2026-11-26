@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Blodekko",
       "gems": "Edelstener",
-      "lost": "Tapte våpen",
+      "lost": "Våpen (tapt variant)",
       "materials": "Materialer",
-      "uncanny": "Uhyggelige våpen"
+      "uncanny": "Våpen (uvanlig variant)"
     },
     "search": "Søk etter et glyf eller en belønning",
     "selection": "Valgt fangehull",
@@ -1177,7 +1177,6 @@
     "workspace": "Redigeringsarbeidsområde"
   },
   "slots": {
-    "accept": "Jeg forstår at kopien aldri er testet i spillet. Mappen min er sikkerhetskopiert.",
     "chooseSystem": "Velg userdata0010…",
     "copied": "Kopiert til plass {{slot}}: {{path}}",
     "copy": "Kopier til plass {{slot}}",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "Det finnes allerede en fil",
     "free": "Ledig",
+    "info": "Kopien er figuren slik den sist ble lagret på disken. Redigeringen tar vare på en datert kopi av userdata0010, overskriver aldri en karakterfil og avviser en systemfil der plassnavnet ikke stemmer.",
     "isSource": "Åpen figur",
     "lead": "Kopier den åpne figuren til en tom plass i samme mappe. Systemfilen userdata0010 viser plassene: velg den ved siden av karakterfilen.",
     "noSystem": "Ikke valgt",
-    "notice": "Ikke testet i spillet. Kopien er figuren slik den sist ble lagret på disken. Redigeringen tar vare på en kopi av userdata0010, overskriver aldri en karakterfil og avviser en systemfil der plassnavnet ikke stemmer. Bruk dekrypterte filer og krypter hele mappen på nytt med Apollo.",
     "occupied": "Opptatt",
     "pickTarget": "Velg en tom plass",
+    "reencrypt": "Krypter deretter hele lagringsmappen på nytt før du legger den tilbake på konsollen: med Apollo Save Tool, med en resign-bot på Discord eller på nett med",
     "slots": "Plasser",
     "source": "Karakterfil",
     "system": "Systemfil",

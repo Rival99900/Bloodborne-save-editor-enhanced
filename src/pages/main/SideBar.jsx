@@ -26,7 +26,7 @@ const GROUPS = [
       { to: "/bosses", key: "bosses" },
       { to: "/npcs", key: "npcs", experimental: true },
       { to: "/chalices", key: "chalices" },
-      { to: "/shortcuts", key: "shortcuts" },
+      { to: "/shortcuts", key: "shortcuts", experimental: true },
       { to: "/flags", key: "flags" },
     ],
   },
@@ -36,7 +36,7 @@ const GROUPS = [
       { to: "/patches", key: "patches" },
       { to: "/tools", key: "tools" },
       { to: "/hex", key: "hex", experimental: true },
-      { to: "/slots", key: "slots", experimental: true },
+      { to: "/slots", key: "slots" },
     ],
   },
 ];

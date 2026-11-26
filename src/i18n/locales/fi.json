@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Verikaiut",
       "gems": "Jalokivet",
-      "lost": "Kadonneet aseet",
+      "lost": "Aseet (kadonnut muunnelma)",
       "materials": "Materiaalit",
-      "uncanny": "Kummalliset aseet"
+      "uncanny": "Aseet (outo muunnelma)"
     },
     "search": "Hae glyfiä tai palkintoa",
     "selection": "Valittu luolasto",
@@ -1177,7 +1177,6 @@
     "workspace": "Editorin työtila"
   },
   "slots": {
-    "accept": "Ymmärrän, ettei kopiointia ole testattu pelissä. Kansioni on varmuuskopioitu.",
     "chooseSystem": "Valitse userdata0010…",
     "copied": "Kopioitu paikkaan {{slot}}: {{path}}",
     "copy": "Kopioi paikkaan {{slot}}",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "Tiedosto on jo olemassa",
     "free": "Vapaa",
+    "info": "Kopio on hahmo levylle viimeksi tallennetussa muodossa. Editori säilyttää päivätyn kopion userdata0010:stä, ei koskaan korvaa hahmotiedostoa ja hylkää järjestelmätiedoston, jonka paikan nimi ei täsmää.",
     "isSource": "Avoin hahmo",
     "lead": "Kopioi avoin hahmo saman kansion tyhjään paikkaan. Järjestelmätiedosto userdata0010 luettelee paikat: valitse hahmotiedoston vieressä oleva.",
     "noSystem": "Ei valittu",
-    "notice": "Ei testattu pelissä. Kopio on hahmo levylle viimeksi tallennetussa muodossa. Editori säilyttää kopion userdata0010:stä, ei koskaan korvaa hahmotiedostoa ja hylkää järjestelmätiedoston, jonka paikan nimi ei täsmää. Käytä purettuja tiedostoja ja salaa koko kansio uudelleen Apollolla.",
     "occupied": "Varattu",
     "pickTarget": "Valitse tyhjä paikka",
+    "reencrypt": "Salaa sen jälkeen koko tallennuskansio uudelleen ennen kuin palautat sen konsolille: Apollo Save Toolilla, Discordin resign-botilla tai verkossa palvelussa",
     "slots": "Paikat",
     "source": "Hahmotiedosto",
     "system": "Järjestelmätiedosto",

@@ -64,10 +64,12 @@ export async function openEditor(page, language = "en", storage = {}) {
 export async function rawKeys(page) {
   return page.evaluate(() =>
     [...document.querySelectorAll("body *")]
-      // Raw bytes shown as ASCII are data, not text of the interface.
+      // Raw bytes shown as ASCII are data and links show their address, not text of the interface.
       .filter(
         (element) =>
-          element.children.length === 0 && element.offsetParent && !element.closest(".hex__ascii"),
+          element.children.length === 0 &&
+          element.offsetParent &&
+          !element.closest(".hex__ascii, a[href^='http']"),
       )
       .map((element) => element.textContent.trim())
       .filter(

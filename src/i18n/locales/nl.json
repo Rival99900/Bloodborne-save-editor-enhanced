@@ -217,9 +217,9 @@
     "rewards": {
       "echoes": "Bloedecho's",
       "gems": "Juwelen",
-      "lost": "Verloren wapens",
+      "lost": "Wapens (verloren variant)",
       "materials": "Materialen",
-      "uncanny": "Griezelige wapens"
+      "uncanny": "Wapens (ongewone variant)"
     },
     "search": "Zoek een glief of beloning",
     "selection": "Gekozen kerker",
@@ -1177,7 +1177,6 @@
     "workspace": "Werkruimte van de editor"
   },
   "slots": {
-    "accept": "Ik begrijp dat deze kopie nooit in het spel is getest. Mijn savemap heeft een back-up.",
     "chooseSystem": "userdata0010 kiezen…",
     "copied": "Gekopieerd naar plek {{slot}}: {{path}}",
     "copy": "Kopiëren naar plek {{slot}}",
@@ -1195,12 +1194,13 @@
     },
     "fileExists": "Er bestaat al een bestand",
     "free": "Vrij",
+    "info": "De kopie is het personage zoals laatst op schijf opgeslagen. De editor bewaart een gedateerde kopie van userdata0010, overschrijft nooit een personagebestand en weigert een systeembestand waarvan de plaatsnaam niet klopt.",
     "isSource": "Geopend personage",
     "lead": "Kopieer het geopende personage naar een lege plek in dezelfde savemap. Het systeembestand userdata0010 bevat de plekken: kies het bestand naast je personagebestand.",
     "noSystem": "Niet gekozen",
-    "notice": "Niet getest in het spel. De kopie is het personage zoals laatst op schijf opgeslagen. De editor bewaart een kopie van userdata0010, overschrijft nooit een personagebestand en weigert een systeembestand waarvan de plaatsnaam niet klopt. Gebruik ontsleutelde bestanden en versleutel de hele map opnieuw met Apollo.",
     "occupied": "Bezet",
     "pickTarget": "Kies een lege plek",
+    "reencrypt": "Versleutel daarna de hele savemap opnieuw voordat je hem terugzet op de console: met Apollo Save Tool, met een resign-bot op Discord of online met",
     "slots": "Plekken",
     "source": "Personagebestand",
     "system": "Systeembestand",
