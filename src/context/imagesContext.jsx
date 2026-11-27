@@ -1,12 +1,12 @@
-import React, { createContext, useState, useEffect } from "react";
+import { createContext, useState, useEffect } from "react";
 import allImages from "./allImages.json";
 
 export const ImagesContext = createContext();
+const { itemImages, backgroundImages } = allImages;
 
 export const ImagesProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [images, setImages] = useState({});
-  const { itemImages, backgroundImages } = allImages;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -39,7 +39,7 @@ export const ImagesProvider = ({ children }) => {
     return new Promise((resolve, reject) => {
       let imageObj = new Image();
       imageObj.onload = () => resolve(imageObj);
-      imageObj.onerror = (e) => {
+      imageObj.onerror = () => {
         // If the image fails to load, use the default image
         reject("Failed to load image");
       };

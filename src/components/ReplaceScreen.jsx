@@ -5,6 +5,7 @@ import { SaveContext } from "../context/context";
 import SearchAllitems from "./SearchAllitems";
 import { getType } from "../utils/upgrades";
 import { useLocalization } from "../i18n/localization";
+import useLatest from "../utils/useLatest";
 
 function ReplaceScreen({ setSelected, selected, setReplaceScreen, isStorage }) {
   const [replacement, setReplacement] = useState(null);
@@ -20,14 +21,15 @@ function ReplaceScreen({ setSelected, selected, setReplaceScreen, isStorage }) {
     setReplaceScreen(false);
   }
 
+  const latestDismiss = useLatest(dismiss);
   useEffect(() => {
     function handleKeyDown(event) {
-      if (event.key === "Escape") dismiss();
+      if (event.key === "Escape") latestDismiss.current();
     }
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [latestDismiss]);
 
   async function handleConfirm() {
     if (!replacement) return;

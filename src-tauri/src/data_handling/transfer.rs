@@ -533,16 +533,21 @@ mod tests {
 }
 
 /// Writes the JSON of a test save for the interface tests (tests/ui):
-/// `BBSE_UI_FIXTURE=<path> cargo test --lib ui_fixture -- --ignored`.
+/// `BBSE_UI_FIXTURE=<path> cargo test --lib ui_fixture`. Without the variable
+/// it writes to a temporary folder, which still checks that every view the
+/// interface reads serializes.
 #[cfg(test)]
 mod ui_fixture {
     use crate::data_handling::save::SaveData;
     use std::path::PathBuf;
 
     #[test]
-    #[ignore]
     fn export() {
-        let path = std::env::var("BBSE_UI_FIXTURE").expect("BBSE_UI_FIXTURE is not set");
+        let path = std::env::var("BBSE_UI_FIXTURE").unwrap_or_else(|_| {
+            let dir = std::env::temp_dir().join(format!("bbse-ui-fixture-{}", std::process::id()));
+            std::fs::create_dir_all(&dir).unwrap();
+            dir.join("save.json").to_string_lossy().into_owned()
+        });
         let name = std::env::var("BBSE_UI_SAVE").unwrap_or_else(|_| "testsave9".into());
         let save = SaveData::inspect(&format!("saves/{name}"), PathBuf::from("resources")).unwrap();
         std::fs::write(&path, serde_json::to_string(&save).unwrap()).unwrap();
@@ -567,6 +572,7 @@ mod ui_fixture {
             "npcQuests": event_flags::npc_quests(),
             "eventFlags": quest_states,
             "research": research::catalogue(),
+            "slotWorld": crate::commands::slots::world_summary(&save.file),
             "bytes": save.file.bytes.iter().map(|b| format!("{b:02x}")).collect::<String>(),
         });
         let world_path = std::path::Path::new(&path).with_file_name("world.json");

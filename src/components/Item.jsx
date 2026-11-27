@@ -1,18 +1,21 @@
 import { useEffect, useRef } from "react";
 import useDraw from "../utils/useDraw";
+import useLatest from "../utils/useLatest";
 import { useLocalization } from "../i18n/localization";
 
 function Item({ index, item, isSmall, className, ...props }) {
   const canvasRef = useRef(null);
   const { drawCanvas } = useDraw();
   const { language } = useLocalization();
+  const draw = useLatest(drawCanvas);
 
+  // Redrawn when the item, its size or the language changes.
   useEffect(() => {
     const canvas = canvasRef?.current;
     if (!canvas) return;
     const ctx = canvasRef.current.getContext("2d");
-    void drawCanvas(ctx, item, isSmall);
-  }, [item, isSmall, language]);
+    void draw.current(ctx, item, isSmall);
+  }, [item, isSmall, language, draw]);
 
   return isSmall ? (
     <canvas

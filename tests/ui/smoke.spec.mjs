@@ -235,7 +235,7 @@ test("NPC quests: flags are read, writing needs the unlock", async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
-test("research catalogue and character copy stay behind confirmations", async ({ page }) => {
+test("research catalogue stays behind its confirmation", async ({ page }) => {
   const errors = await openEditor(page, "en");
   await page.getByRole("button", { name: "Add an item" }).click();
   await page.locator(".inventory-dialog__controls .dark-select__trigger").first().click();
@@ -254,22 +254,72 @@ test("research catalogue and character copy stay behind confirmations", async ({
   expect(crash).toBe("flex");
   await page.locator(".chalices__crash input").check();
   await page.locator("#confirmReplace").click();
-  let calls = await page.evaluate(() => window.__MOCK_CALLS__);
+  const calls = await page.evaluate(() => window.__MOCK_CALLS__);
   expect(calls.find(([name]) => name === "add_item")?.[1]).toMatchObject({ id: 800 });
+  expect(errors).toEqual([]);
+});
 
+test("character slots: actions follow the selected slot", async ({ page }) => {
+  const errors = await openEditor(page, "en");
   const sidebar = page.locator(".sidebar__nav");
   await expect(sidebar.locator("a", { hasText: "Shortcuts" })).toContainText("β");
   await expect(sidebar.locator("a", { hasText: "Character copy" })).not.toContainText("β");
   await sidebar.locator("a", { hasText: "Character copy" }).click();
   await expect(page.locator(".slots__info a")).toHaveAttribute("href", "https://garlicsaves.com/");
   await page.getByRole("button", { name: "Choose userdata0010…" }).click();
+  const slot = (n) => page.locator(".slots__slot").nth(n);
+  const actions = page.locator(".slots__actions");
   await expect(page.locator(".slots__slot")).toHaveCount(10);
-  await expect(page.locator(".slots__slot").nth(1)).toBeDisabled();
-  await expect(page.locator(".slots__slot").nth(4)).toBeDisabled();
-  await page.locator(".slots__slot").nth(2).click();
-  await page.getByRole("button", { name: "Copy to slot 2" }).click();
-  await expect(page.locator(".slots-page")).toContainText("Copied to slot 2");
+  await expect(slot(1)).toContainText("Level 120");
+  await expect(slot(4)).toBeDisabled();
+
+  // Empty slot: only the copy.
+  await slot(5).click();
+  await expect(actions.getByRole("button")).toHaveCount(1);
+  await actions.getByRole("button", { name: "Copy to slot 5" }).click();
+  await expect(page.locator(".slots-page")).toContainText("Copied to slot 5");
+  let calls = await page.evaluate(() => window.__MOCK_CALLS__);
+  expect(calls.find(([name]) => name === "copy_character_slot")?.[1]).toMatchObject({ target: 5 });
+
+  // Occupied slots: information, move and delete, never the copy.
+  await slot(0).click();
+  await expect(actions.getByRole("button", { name: /Copy/ })).toHaveCount(0);
+  await expect(actions.getByRole("button", { name: "Move" })).toBeDisabled();
+  await expect(actions.getByRole("button", { name: "Delete" })).toBeDisabled();
+  await expect(actions).toContainText("This is the open character");
+  await slot(2).click();
+  await expect(actions.getByRole("button", { name: "Information" })).toBeDisabled();
+  await expect(actions.getByRole("button", { name: "Move" })).toBeDisabled();
+  await expect(actions.getByRole("button", { name: "Delete" })).toBeEnabled();
+
+  await slot(1).click();
+  await actions.getByRole("button", { name: "Information" }).click();
+  const info = page.locator(".slot-info");
+  await expect(info.locator(".slot-info__tiles")).toContainText("30");
+  await expect(info.locator(".slot-info__group").first()).toBeVisible();
+  await expect(info).toContainText("Bosses defeated");
+  await info.getByRole("button", { name: "Close" }).click();
+  await expect(info).toHaveCount(0);
+
+  await actions.getByRole("button", { name: "Move" }).click();
+  await expect(slot(3)).toBeDisabled();
+  await slot(6).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Move" }).click();
+  await expect(page.locator(".slots-page")).toContainText("Moved to slot 6");
+  await expect(slot(1)).toContainText("Empty");
+  await expect(slot(6)).toContainText("Second");
+
+  await slot(3).click();
+  await actions.getByRole("button", { name: "Delete" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Delete" }).click();
+  await expect(page.locator(".slots-page")).toContainText("Slot 3 emptied. Character file kept");
   calls = await page.evaluate(() => window.__MOCK_CALLS__);
-  expect(calls.find(([name]) => name === "copy_character_slot")?.[1]).toMatchObject({ target: 2 });
+  expect(calls.find(([name]) => name === "move_character_slot")?.[1]).toMatchObject({
+    from: 1,
+    to: 6,
+  });
+  expect(calls.find(([name]) => name === "delete_character_slot")?.[1]).toMatchObject({
+    slot: 3,
+  });
   expect(errors).toEqual([]);
 });

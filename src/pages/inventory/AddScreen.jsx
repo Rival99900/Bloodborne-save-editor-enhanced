@@ -8,6 +8,7 @@ import ResearchCatalog from "./ResearchCatalog";
 import { buildEffectOptions, isOutsideCatalogue } from "../../utils/effectOptions";
 import DarkSelect from "../../components/DarkSelect";
 import { useLocalization } from "../../i18n/localization";
+import useLatest from "../../utils/useLatest";
 
 const NO_EFFECT_ID = 4294967295;
 const CATALOGS = [
@@ -109,14 +110,15 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
     };
   }, [isUpgrade]);
 
+  const latestDismiss = useLatest(dismiss);
   useEffect(() => {
     function handleKeyDown(event) {
-      if (event.key === "Escape") dismiss();
+      if (event.key === "Escape") latestDismiss.current();
     }
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [latestDismiss]);
 
   function resetCatalog(nextCatalog) {
     setCatalog(nextCatalog);

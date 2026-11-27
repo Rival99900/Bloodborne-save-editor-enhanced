@@ -1,4 +1,4 @@
-/* Character copy (v0.8.0, phase 4). Slot cards reuse the altar cards. */
+/* Character slots (v0.8.0, phase 4). Slot cards reuse the altar cards. */
 .slots__panel {
   display: flex;
   flex-wrap: wrap;
@@ -45,21 +45,218 @@
     opacity: 0.55;
   }
 
+  &.is-source,
+  &.is-selected {
+    opacity: 1;
+  }
+
   &.is-source {
     border-color: rgba(143, 196, 138, 0.6);
-    opacity: 1;
+  }
+
+  &.is-target {
+    border-style: dashed;
+    border-color: var(--color-gold);
+  }
+
+  /* Status and level on two lines rather than cut. */
+  .altar-card__text small {
+    white-space: normal;
   }
 }
 
-.slots__confirm {
+.slots__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
+  gap: 0.6rem;
   align-items: center;
+  min-height: 2.6rem;
+  font-family: var(--font-ui);
+}
 
-  .chalices__crash {
-    flex: 1;
-    min-width: 18rem;
+.slots__actions .control-button--danger {
+  border-color: rgba(214, 112, 96, 0.7);
+  color: #f0b4a6;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    border-color: #d67060;
+    background: rgba(87, 37, 42, 0.6);
+  }
+}
+
+.slots__hint {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 0.86rem;
+
+  &:first-child {
+    flex-basis: auto;
+  }
+}
+
+/* Read-only information on a slot. */
+.slot-info {
+  width: min(60rem, 94vw);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.slot-info__body {
+  display: grid;
+  gap: 1rem;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+  overscroll-behavior: contain;
+}
+
+.slot-info__muted {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.slot-info__tiles,
+.slot-info__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+
+  div {
+    min-width: 0;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-panel);
+  }
+
+  dt {
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  dd {
+    margin: 0.2rem 0 0;
+    color: var(--color-text);
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.slot-info__tiles {
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+
+  dd {
+    color: var(--color-gold-strong);
+    font-size: 1.15rem;
+  }
+}
+
+.slot-info__section {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  min-width: 0;
+
+  h3 {
+    margin: 0;
+    color: var(--color-gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+.slot-info__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+}
+
+.slot-info__group {
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+
+  summary {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &[open] summary {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  ul {
+    display: grid;
+    max-height: 14rem;
+    margin: 0;
+    padding: 0.3rem 0.6rem;
+    overflow-y: auto;
+    list-style: none;
+    overscroll-behavior: contain;
+  }
+
+  li {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+    padding: 0.18rem 0;
+    color: var(--color-text-soft);
+    font-size: 0.85rem;
+
+    small {
+      flex: none;
+      color: var(--color-muted);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.slot-info__icon {
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  background-position: center;
+  background-size: cover;
+}
+
+.slot-info__count {
+  margin-left: auto;
+  color: var(--color-gold-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-info__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    color: var(--color-text-soft);
+    font-size: 0.8rem;
+
+    small {
+      color: var(--color-muted);
+    }
   }
 }
 

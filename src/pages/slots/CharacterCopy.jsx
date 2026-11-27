@@ -1,9 +1,12 @@
 import { useContext, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import * as dialog from "@tauri-apps/plugin-dialog";
+import ConfirmDialog from "../../components/ConfirmDialog";
+import ExperimentalBadge from "../../components/ExperimentalBadge";
 import PageShell from "../../components/PageShell";
 import { SaveContext } from "../../context/context";
 import { useLocalization } from "../../i18n/localization";
+import SlotInfoDialog from "./SlotInfoDialog";
 import "./slots.css";
 
 const errorText = (reason, t) => {
@@ -11,23 +14,31 @@ const errorText = (reason, t) => {
   return key ? t(key) : String(reason);
 };
 
-// Character copy to an empty slot (v0.8.0, phase 4): updates the system file
-// userdata0010 and writes userdata000N next to the open character file.
+// Character slots (v0.8.0, phase 4). An empty slot offers the copy of the open
+// character (tested in game); an occupied slot offers its information, a move
+// to an empty slot and its deletion (not tested in game). Everything goes
+// through userdata0010 next to the open character file.
 function CharacterCopy() {
   const { currentPath } = useContext(SaveContext);
   const { t } = useLocalization();
   const [systemPath, setSystemPath] = useState("");
   const [slots, setSlots] = useState(null);
   const [source, setSource] = useState(null);
-  const [target, setTarget] = useState(null);
+  const [selected, setSelected] = useState(null);
+  // null, "move" (picking the destination), {move: to} or "delete" (confirming).
+  const [action, setAction] = useState(null);
+  const [infoSlot, setInfoSlot] = useState(null);
   const [notice, setNotice] = useState(null);
   const [busy, setBusy] = useState(false);
+  const current = selected == null ? null : slots?.[selected];
+  const free = (slot) => !slot.occupied && !slot.fileExists;
   const fileName = currentPath.split(/[\\/]/).pop() ?? "";
   const sourceValid = /^userdata000\d$/i.test(fileName);
 
   async function load(path) {
     setNotice(null);
-    setTarget(null);
+    setSelected(null);
+    setAction(null);
     try {
       const result = await invoke("read_save_slots", { systemPath: path, sourcePath: currentPath });
       setSystemPath(path);
@@ -48,23 +59,49 @@ function CharacterCopy() {
     if (path) await load(path);
   }
 
-  async function copy() {
-    if (target == null || busy) return;
+  // Runs a slot command, reloads the table, then shows the result (the reload
+  // clears the previous message).
+  async function runSlotCommand(command, args, success) {
+    if (busy) return;
     setBusy(true);
+    setAction(null);
     try {
-      const written = await invoke("copy_character_slot", {
-        sourcePath: currentPath,
-        systemPath,
-        target,
-      });
+      const result = await invoke(command, { systemPath, sourcePath: currentPath, ...args });
       await load(systemPath);
-      // After the reload, which clears the previous message.
-      setNotice({ tone: "success", text: t("slots.copied", { slot: target, path: written }) });
+      setNotice({ tone: "success", text: success(result) });
     } catch (reason) {
       setNotice({ tone: "error", text: errorText(reason, t) });
     } finally {
       setBusy(false);
     }
+  }
+
+  const copy = () =>
+    runSlotCommand("copy_character_slot", { target: selected }, (path) =>
+      t("slots.copied", { slot: selected, path }),
+    );
+  const move = (to) =>
+    runSlotCommand("move_character_slot", { from: selected, to }, (path) =>
+      t("slots.moved", { slot: to, path }),
+    );
+  const remove = () =>
+    runSlotCommand("delete_character_slot", { slot: selected }, (kept) =>
+      kept
+        ? t("slots.deleted", { slot: selected, path: kept })
+        : t("slots.deletedNoFile", { slot: selected }),
+    );
+
+  function pick(slot) {
+    if (action === "move") {
+      if (free(slot)) setAction({ move: slot.slot });
+      return;
+    }
+    setSelected(slot.slot);
+    setAction(null);
+  }
+
+  function slotName(slot) {
+    return slot.occupied ? slot.name || t("slots.unnamed") : t("chalices.empty");
   }
 
   return (
@@ -112,33 +149,42 @@ function CharacterCopy() {
       {slots ? (
         <section className="slots__grid" aria-label={t("slots.slots")}>
           {slots.map((slot) => {
-            const free = !slot.occupied && !slot.fileExists;
             const isSource = slot.slot === source;
+            const choosing = action === "move";
+            // A file without its slot entry is left alone; while moving, only
+            // empty slots can be the destination.
+            const disabled =
+              (!slot.occupied && slot.fileExists) || (choosing && !free(slot)) || busy;
             return (
               <button
                 key={slot.slot}
                 type="button"
-                disabled={!free}
-                aria-pressed={target === slot.slot}
-                className={`altar-card slots__slot ${target === slot.slot ? "is-selected" : ""} ${isSource ? "is-source" : ""}`}
-                onClick={() => setTarget(slot.slot)}
+                disabled={disabled}
+                aria-pressed={selected === slot.slot}
+                className={`altar-card slots__slot ${selected === slot.slot ? "is-selected" : ""} ${isSource ? "is-source" : ""} ${choosing && free(slot) ? "is-target" : ""}`}
+                onClick={() => pick(slot)}
               >
                 <span className="altar-card__number" aria-hidden="true">
                   {slot.slot}
                 </span>
                 <span className="altar-card__text">
                   <small>{`userdata000${slot.slot}`}</small>
-                  <strong>
-                    {slot.occupied ? slot.name || t("slots.unnamed") : t("chalices.empty")}
-                  </strong>
+                  <strong>{slotName(slot)}</strong>
                   <small>
-                    {isSource
-                      ? t("slots.isSource")
-                      : slot.occupied
-                        ? t("slots.occupied")
-                        : slot.fileExists
-                          ? t("slots.fileExists")
-                          : t("slots.free")}
+                    {[
+                      slot.level != null ? t("slots.level", { level: slot.level }) : null,
+                      isSource
+                        ? t("slots.isSource")
+                        : slot.occupied
+                          ? slot.fileExists
+                            ? t("slots.occupied")
+                            : t("slots.noFile")
+                          : slot.fileExists
+                            ? t("slots.fileExists")
+                            : t("slots.free"),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </small>
                 </span>
               </button>
@@ -148,16 +194,97 @@ function CharacterCopy() {
       ) : null}
 
       {slots ? (
-        <div className="slots__confirm">
-          <button
-            type="button"
-            className="control-button control-button--primary"
-            disabled={target == null || busy}
-            onClick={copy}
-          >
-            {target == null ? t("slots.pickTarget") : t("slots.copy", { slot: target })}
-          </button>
+        <div className="slots__actions" aria-live="polite">
+          {current == null ? <p className="slots__hint">{t("slots.pickSlot")}</p> : null}
+
+          {current && free(current) ? (
+            <button
+              type="button"
+              className="control-button control-button--primary"
+              disabled={busy || !sourceValid || source == null}
+              onClick={copy}
+            >
+              {t("slots.copy", { slot: current.slot })}
+            </button>
+          ) : null}
+
+          {current?.occupied && action === "move" ? (
+            <>
+              <p className="slots__hint">
+                {t("slots.moveHint", { slot: current.slot, name: slotName(current) })}
+              </p>
+              <button
+                type="button"
+                className="control-button control-button--quiet"
+                onClick={() => setAction(null)}
+              >
+                {t("forge.cancel")}
+              </button>
+            </>
+          ) : null}
+
+          {current?.occupied && action !== "move" ? (
+            <>
+              <button
+                type="button"
+                className="control-button control-button--quiet"
+                disabled={!current.fileExists || busy}
+                onClick={() => setInfoSlot(current.slot)}
+              >
+                {t("slots.infoAction")}
+              </button>
+              <button
+                type="button"
+                className="control-button control-button--quiet"
+                disabled={current.slot === source || !current.fileExists || busy}
+                onClick={() => setAction("move")}
+              >
+                {t("slots.moveAction")}
+              </button>
+              <button
+                type="button"
+                className="control-button control-button--danger"
+                disabled={current.slot === source || busy}
+                onClick={() => setAction("delete")}
+              >
+                {t("slots.deleteAction")}
+              </button>
+              <ExperimentalBadge level="untested" />
+              {current.slot === source ? (
+                <p className="slots__hint">{t("slots.openLocked")}</p>
+              ) : !current.fileExists ? (
+                <p className="slots__hint">{t("slots.noFileNote", { slot: current.slot })}</p>
+              ) : null}
+            </>
+          ) : null}
         </div>
+      ) : null}
+
+      {action?.move != null ? (
+        <ConfirmDialog
+          title={t("slots.moveTitle", { from: selected, to: action.move })}
+          description={t("slots.moveDescription", { from: selected, to: action.move })}
+          confirmLabel={t("slots.moveAction")}
+          onConfirm={() => move(action.move)}
+          onCancel={() => setAction(null)}
+        />
+      ) : null}
+      {action === "delete" && current ? (
+        <ConfirmDialog
+          tone="danger"
+          title={t("slots.deleteTitle", { slot: current.slot, name: slotName(current) })}
+          description={
+            current.fileExists
+              ? t("slots.deleteDescription", { slot: current.slot })
+              : t("slots.deleteDescriptionNoFile")
+          }
+          confirmLabel={t("slots.deleteAction")}
+          onConfirm={remove}
+          onCancel={() => setAction(null)}
+        />
+      ) : null}
+      {infoSlot != null ? (
+        <SlotInfoDialog systemPath={systemPath} slot={infoSlot} onClose={() => setInfoSlot(null)} />
       ) : null}
 
       {notice ? (

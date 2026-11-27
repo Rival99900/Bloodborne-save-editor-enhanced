@@ -57,7 +57,7 @@ function DarkSelect({
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [refs.floating]);
 
   function closePicker(restoreFocus = false) {
     setIsOpen(false);

@@ -129,17 +129,39 @@
           return null;
         }
         if (cmd === "return_research_catalog") return world.research;
-        if (cmd === "read_save_slots")
-          return {
-            source: 0,
-            slots: Array.from({ length: 10 }, (_, slot) => ({
-              slot,
-              occupied: slot === 0 || slot === 1,
-              name: slot === 0 ? "Hunter" : slot === 1 ? "Second" : "",
-              fileExists: slot === 4,
-            })),
-          };
-        if (cmd === "copy_character_slot") return `/saves/userdata000${args.target}`;
+        // Slots: 0 open character, 1 and 3 with their files, 2 without its
+        // file, 4 a file without a slot entry.
+        window.__SLOTS__ ??= Array.from({ length: 10 }, (_, slot) => ({
+          slot,
+          occupied: [0, 1, 2, 3].includes(slot),
+          name: ["Hunter", "Second", "Away", "Third"][slot] ?? "",
+          fileExists: [0, 1, 3, 4].includes(slot),
+          level: [30, 120, 70, 9][slot] ?? null,
+        }));
+        const slotList = window.__SLOTS__;
+        if (cmd === "read_save_slots") return { source: 0, slots: structuredClone(slotList) };
+        if (cmd === "copy_character_slot") {
+          Object.assign(slotList[args.target], { ...slotList[0], slot: args.target });
+          return `/saves/userdata000${args.target}`;
+        }
+        if (cmd === "move_character_slot") {
+          Object.assign(slotList[args.to], { ...slotList[args.from], slot: args.to });
+          Object.assign(slotList[args.from], { occupied: false, name: "", level: null });
+          slotList[args.from].fileExists = false;
+          return `/saves/userdata000${args.to}`;
+        }
+        if (cmd === "delete_character_slot") {
+          const kept = slotList[args.slot].fileExists;
+          Object.assign(slotList[args.slot], {
+            occupied: false,
+            name: "",
+            level: null,
+            fileExists: false,
+          });
+          return kept ? `/saves/userdata000${args.slot}.deleted-1.bak` : null;
+        }
+        if (cmd === "inspect_character_slot")
+          return { save: structuredClone(data.make_save), world: structuredClone(world.slotWorld) };
         if (cmd === "read_save_bytes")
           return [...bytes.slice(args.offset, Math.min(bytes.length, args.offset + args.length))];
         if (cmd === "find_save_bytes") {

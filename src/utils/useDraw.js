@@ -456,7 +456,7 @@ function useDraw() {
     return new Promise((resolve, reject) => {
       let imageObj = new Image();
       imageObj.onload = () => resolve(imageObj);
-      imageObj.onerror = (e) => {
+      imageObj.onerror = () => {
         // If the image fails to load, use the default image
         reject("Failed to load image");
       };

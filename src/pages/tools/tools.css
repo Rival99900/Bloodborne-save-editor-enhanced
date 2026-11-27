@@ -100,7 +100,10 @@
   li {
     display: flex;
     gap: 0.45rem;
+    min-width: 0;
     font-size: 0.84rem;
+    /* Long compound item names (German, Dutch) wrap inside their column. */
+    overflow-wrap: anywhere;
 
     &.is-owned {
       color: var(--color-text);

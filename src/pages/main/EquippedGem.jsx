@@ -1,15 +1,17 @@
 import { useContext, useEffect, useRef } from "react";
 import useDraw from "../../utils/useDraw";
+import useLatest from "../../utils/useLatest";
 import ShapeSelector from "../../components/ShapeSelector";
 import { ItemsContext } from "../../context/itemsContext";
 
 function EquippedGem({ gem, shape, setSelected, setRef, isStorage, article, setArticle, index }) {
   const canvasRef = useRef();
   const renderTokenRef = useRef(0);
-  const { getGemPath, getUnique, loadImage } = useDraw();
+  const helpers = useLatest(useDraw());
   const { gemEffectCatalog = [], nativeGemEffectIds = new Set() } = useContext(ItemsContext);
 
   useEffect(() => {
+    const { getGemPath, getUnique, loadImage } = helpers.current;
     const renderToken = renderTokenRef.current + 1;
     renderTokenRef.current = renderToken;
     const isCurrentRender = () => renderToken === renderTokenRef.current;
@@ -63,7 +65,7 @@ function EquippedGem({ gem, shape, setSelected, setRef, isStorage, article, setA
     return () => {
       if (renderTokenRef.current === renderToken) renderTokenRef.current += 1;
     };
-  }, [gem, gemEffectCatalog, nativeGemEffectIds]);
+  }, [gem, gemEffectCatalog, nativeGemEffectIds, helpers]);
 
   return (
     <>

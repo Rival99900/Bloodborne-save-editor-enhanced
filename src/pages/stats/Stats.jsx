@@ -8,6 +8,7 @@ import StatusDialog from "../../components/StatusDialog";
 import { invoke } from "@tauri-apps/api/core";
 import { ImagesContext } from "../../context/imagesContext";
 import { useLocalization } from "../../i18n/localization";
+import useLatest from "../../utils/useLatest";
 
 const cloneStats = (stats) => JSON.parse(JSON.stringify(stats));
 const EDITABLE_STAT_NAMES = new Set(["Echoes", "Insight", "Voice", "Gender", "Ng", "Origin"]);
@@ -39,9 +40,10 @@ function Stats() {
   // A save can change after Undo/Redo or after another page confirms a
   // mutation. Keep the local draft aligned with that active snapshot without
   // recording an additional change.
+  const restoreDraft = useLatest(restoreStatsDraft);
   useEffect(() => {
-    restoreStatsDraft(save);
-  }, [save]);
+    restoreDraft.current(save);
+  }, [save, restoreDraft]);
 
   async function confirmStats() {
     if (busyRef.current) return;

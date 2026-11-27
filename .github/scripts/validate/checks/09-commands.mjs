@@ -17,6 +17,8 @@ export default async function commands({ sourceFiles }) {
     /invoke\(\s*["'`]([a-z0-9_]+)["'`]/g,
     // runBulk(label, "name", …) in BulkActions
     /runBulk\([^,]+,\s*["'`]([a-z0-9_]+)["'`]/g,
+    // runSlotCommand("name", …) in Character copy
+    /runSlotCommand\(\s*["'`]([a-z0-9_]+)["'`]/g,
   ];
   for (const file of sourceFiles("src").filter((name) => !/\.test\.js$/.test(name))) {
     const source = fs.readFileSync(file, "utf8");

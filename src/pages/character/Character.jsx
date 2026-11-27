@@ -14,6 +14,7 @@ import Coordinates from "./Coordinates";
 import Teleport from "./Teleport";
 import LampControl, { LAMPS } from "./LampControl";
 import { useLocalization } from "../../i18n/localization";
+import useLatest from "../../utils/useLatest";
 
 const cloneStats = (stats) => JSON.parse(JSON.stringify(stats));
 
@@ -58,9 +59,10 @@ function Character() {
   // Undo/Redo and edits confirmed on another page replace the active save
   // snapshot. Update every local Character draft from that snapshot without
   // creating a new mutation or revision entry.
+  const restoreDraft = useLatest(restoreCharacterDraft);
   useEffect(() => {
-    restoreCharacterDraft(save);
-  }, [save]);
+    restoreDraft.current(save);
+  }, [save, restoreDraft]);
 
   // The lamp bits live in the backend save: read them again after every
   // change of the active save (open, Undo/Redo, Confirm).

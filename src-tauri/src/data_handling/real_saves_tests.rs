@@ -1,45 +1,90 @@
-//! Checks every v0.8.0 reader and writer on real saves (ignored by default):
-//! `BBSE_REAL_SAVES=/path/to/folder cargo test real_saves -- --ignored --nocapture`.
+//! Checks every v0.8.0 reader and writer on whole saves. By default it runs on
+//! test saves of src-tauri/saves laid out as a save folder; to check a real
+//! folder (copied first, never changed):
+//! `BBSE_REAL_SAVES=/path/to/folder cargo test real_saves -- --nocapture`.
 
 use super::{bytes, chalices, event_flags, research, save::SaveData, save_slots, shortcuts};
+use crate::commands::slots::read_name;
 use std::path::{Path, PathBuf};
 
+/// Test saves copied as userdata0000 to userdata0003, with a system file
+/// listing them (levels read from the saves).
+fn bundled_folder(dir: &Path) {
+    let mut entries = Vec::new();
+    for (slot, name) in ["testsave5", "testsave9", "testsave0", "testsave3"]
+        .iter()
+        .enumerate()
+    {
+        let target = save_slots::character_file(dir, slot);
+        std::fs::copy(format!("saves/{name}"), &target).unwrap();
+        let save = SaveData::inspect(target.to_str().unwrap(), PathBuf::from("resources")).unwrap();
+        let level = save
+            .stats
+            .iter()
+            .find(|stat| stat.name == "Level")
+            .unwrap()
+            .value;
+        entries.push((slot, save.username.string.clone(), level));
+    }
+    let entries: Vec<(usize, &str, u32)> = entries
+        .iter()
+        .map(|(slot, name, level)| (*slot, name.as_str(), *level))
+        .collect();
+    std::fs::write(dir.join("userdata0010"), save_slots::test_system(&entries)).unwrap();
+}
+
+/// Working copy of the folder: character files and the system file only.
+fn working_copy(folder: &Path) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!("bbse-real-saves-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    match std::env::var("BBSE_REAL_SAVES") {
+        Ok(_) => {
+            for slot in 0..=10 {
+                let name = format!("userdata00{slot:02}");
+                if folder.join(&name).exists() {
+                    std::fs::copy(folder.join(&name), dir.join(&name)).unwrap();
+                }
+            }
+        }
+        Err(_) => bundled_folder(&dir),
+    }
+    dir
+}
+
 #[test]
-#[ignore]
 fn real_saves() {
-    let Ok(folder) = std::env::var("BBSE_REAL_SAVES") else {
-        return;
-    };
-    let folder = PathBuf::from(folder);
+    let source = std::env::var("BBSE_REAL_SAVES")
+        .map(PathBuf::from)
+        .unwrap_or_default();
+    let folder = working_copy(&source);
     let quest_ids: Vec<u32> = event_flags::npc_quests()
         .iter()
         .flat_map(|npc| npc.flags.iter().map(|flag| flag.id))
         .collect();
+    let mut levels = std::collections::HashMap::new();
     for slot in 0..10 {
         let path = save_slots::character_file(&folder, slot);
         if !path.exists() {
             continue;
         }
-        let mut save = SaveData::build(path.to_str().unwrap(), PathBuf::from("resources"))
+        let mut save = SaveData::inspect(path.to_str().unwrap(), PathBuf::from("resources"))
             .unwrap_or_else(|error| panic!("{}: {error}", path.display()));
+        let level = save
+            .stats
+            .iter()
+            .find(|stat| stat.name == "Level")
+            .unwrap()
+            .value;
+        levels.insert(slot, (save.username.string.clone(), level));
         let altars = chalices::altars(&save.file).unwrap();
         let states = shortcuts::states(&save.file).unwrap();
         let quests = event_flags::read(&save.file, &quest_ids);
         let map = bytes::map(&save.file);
         println!(
-            "{}: altars {:?} | shortcuts open {}/{} | quest flags on {}/{} located {} | regions {}",
-            path.file_name().unwrap().to_string_lossy(),
-            altars
-                .iter()
-                .map(|altar| if altar.empty {
-                    "empty".to_string()
-                } else {
-                    altar
-                        .dungeon
-                        .map(|index| chalices::catalogue()[index].glyph.clone())
-                        .unwrap_or_else(|| format!("unlisted {}", altar.prefix))
-                })
-                .collect::<Vec<_>>(),
+            "userdata000{slot}: {} level {level} | altars used {} | shortcuts open {}/{} | quest flags on {}/{} located {} | regions {}",
+            save.username.string,
+            altars.iter().filter(|altar| !altar.empty).count(),
             states.iter().filter(|state| **state).count(),
             states.len(),
             quests.iter().filter(|state| **state == Some(true)).count(),
@@ -47,6 +92,8 @@ fn real_saves() {
             quests.iter().filter(|state| state.is_some()).count(),
             map.regions.len(),
         );
+        let world = crate::commands::slots::world_summary(&save.file);
+        assert_eq!(world["shortcutsTotal"], shortcuts::catalogue().len());
         // Hex write on a playtime byte, read back through the parser.
         let next = bytes::write(&save, 8, &[save.file.bytes[8] ^ 1]).unwrap();
         assert_eq!(next.file.bytes.len(), save.file.bytes.len());
@@ -74,36 +121,80 @@ fn real_saves() {
         )
         .unwrap();
         assert_eq!(save.file.bytes.len(), length);
-        // Research item added and read back.
+        // Research item added and read back (when the inventory has room
+        // for a new equipment block).
         let item = &research::catalogue().items[0];
-        save.inventory
-            .add_item(&mut save.file, item.id, 1, false)
-            .unwrap();
-        let temp = std::env::temp_dir().join(format!("bbse-real-{slot}"));
-        std::fs::write(&temp, &save.file.bytes).unwrap();
-        let reread = SaveData::build(temp.to_str().unwrap(), PathBuf::from("resources")).unwrap();
-        let _ = std::fs::remove_file(&temp);
-        assert!(reread
+        if save
             .inventory
-            .articles
-            .values()
-            .flatten()
-            .any(|article| article.info.item_name == item.name));
-        assert_eq!(
-            chalices::altars(&reread.file).unwrap()[5].dungeon,
-            Some(farming.index)
-        );
-    }
-    let system = folder.join("userdata0010");
-    if system.exists() {
-        let slots =
-            save_slots::read_slots(&std::fs::read(&system).unwrap(), Some(Path::new(&folder)))
-                .unwrap();
-        for slot in &slots {
-            println!(
-                "slot {}: occupied {} name {:?} file {}",
-                slot.slot, slot.occupied, slot.name, slot.file_exists
+            .add_item(&mut save.file, item.id, 1, false)
+            .is_ok()
+        {
+            let temp = folder.join(format!("research-{slot}"));
+            std::fs::write(&temp, &save.file.bytes).unwrap();
+            let reread =
+                SaveData::inspect(temp.to_str().unwrap(), PathBuf::from("resources")).unwrap();
+            std::fs::remove_file(&temp).unwrap();
+            assert!(reread
+                .inventory
+                .articles
+                .values()
+                .flatten()
+                .any(|article| article.info.item_name == item.name));
+            assert_eq!(
+                chalices::altars(&reread.file).unwrap()[5].dungeon,
+                Some(farming.index)
             );
         }
     }
+
+    let system_path = folder.join("userdata0010");
+    let slots =
+        save_slots::read_slots(&std::fs::read(&system_path).unwrap(), Some(&folder)).unwrap();
+    for slot in &slots {
+        println!(
+            "slot {}: occupied {} name {:?} level {:?} file {}",
+            slot.slot, slot.occupied, slot.name, slot.level, slot.file_exists
+        );
+        // The load-menu level of the table is the level of the character.
+        if let Some((name, level)) = levels.get(&slot.slot) {
+            if slot.occupied && &slot.name == name {
+                assert_eq!(slot.level, Some(*level), "slot {}", slot.slot);
+            }
+        }
+    }
+
+    // Move, then delete, a character other than slot 0 (taken as the open one).
+    let reader = |path: &Path| read_name(path, Path::new("resources"));
+    let from = slots
+        .iter()
+        .find(|slot| {
+            slot.slot > 0
+                && slot.occupied
+                && slot.file_exists
+                && levels
+                    .get(&slot.slot)
+                    .is_some_and(|(name, _)| name == &slot.name)
+        })
+        .map(|slot| slot.slot)
+        .expect("a character to move");
+    let to = slots
+        .iter()
+        .find(|slot| !slot.occupied && !slot.file_exists)
+        .map(|slot| slot.slot)
+        .expect("a free slot");
+    let moved = save_slots::move_character(&system_path, from, to, Some(0), reader).unwrap();
+    assert_eq!(reader(&moved).unwrap(), levels[&from].0);
+    let after =
+        save_slots::read_slots(&std::fs::read(&system_path).unwrap(), Some(&folder)).unwrap();
+    assert!(after[to].occupied && !after[from].occupied && !after[from].file_exists);
+    assert_eq!(after[to].level, Some(levels[&from].1));
+    let kept = save_slots::delete_character(&system_path, to, Some(0), reader)
+        .unwrap()
+        .unwrap();
+    assert!(kept.exists());
+    let after =
+        save_slots::read_slots(&std::fs::read(&system_path).unwrap(), Some(&folder)).unwrap();
+    assert!(!after[to].occupied && !after[to].file_exists);
+    assert!(save_slots::delete_character(&system_path, 0, Some(0), reader).is_err());
+    std::fs::remove_dir_all(&folder).unwrap();
 }

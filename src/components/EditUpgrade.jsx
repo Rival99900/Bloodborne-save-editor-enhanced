@@ -238,10 +238,8 @@ function EditUpgrade({
           (currentEffect, index) =>
             Number(currentEffect[0]) !== Number(selected.effects[index]?.[0]),
         );
-      let updatedSave = null;
-
       if (hasChanges) {
-        updatedSave = await setSave(t("revision.upgradeEdited"), async () => {
+        await setSave(t("revision.upgradeEdited"), async () => {
           let nextSave = null;
           if (shape !== selected.shape) {
             nextSave = await invoke("edit_shape", {

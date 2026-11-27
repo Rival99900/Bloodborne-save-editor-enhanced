@@ -41,10 +41,13 @@ export default function Patches() {
   const generation = useRef(0);
   const alive = useRef(true);
   useEffect(() => {
-    alive.current = true;
+    // Counters, not DOM nodes: the cleanup must see the same objects.
+    const aliveFlag = alive;
+    const counter = generation;
+    aliveFlag.current = true;
     return () => {
-      alive.current = false;
-      generation.current++;
+      aliveFlag.current = false;
+      counter.current++;
     };
   }, []);
   const invalidate = () => {

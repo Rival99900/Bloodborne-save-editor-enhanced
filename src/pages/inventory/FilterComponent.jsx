@@ -1,9 +1,8 @@
-import { useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocalization } from "../../i18n/localization";
 import { loadVignetteTranslations } from "../../i18n/vignetteTranslations";
 import { loadEffectTranslations } from "../../i18n/effectTranslations";
 import { normalizeSearch, searchableItemText } from "../../utils/inventorySearch";
-import { SaveContext } from "../../context/context";
 import Item from "../../components/Item";
 import { Virtuoso } from "react-virtuoso";
 
@@ -36,7 +35,6 @@ function FilterComponent({
   favoriteKeys = [],
   favoritesOnly = false,
 }) {
-  const { save } = useContext(SaveContext);
   const { language, t } = useLocalization();
   const [translations, setTranslations] = useState({});
   useEffect(() => {
@@ -59,7 +57,7 @@ function FilterComponent({
         searchableItemText(item, translations.vignettes, translations.effects),
       ]),
     );
-  }, [inventory, save, translations]);
+  }, [inventory, translations]);
   const items = useMemo(() => {
     const { articles = {}, upgrades = {} } = inventory ?? {};
     const all = { ...articles, ...upgrades };
@@ -73,16 +71,7 @@ function FilterComponent({
       if (favoritesOnly && !favoriteSet.has(getItemKey(item))) return false;
       return !normalizedQuery || searchIndex.get(item)?.includes(normalizedQuery);
     });
-  }, [
-    favoriteKeys,
-    favoriteSet,
-    favoritesOnly,
-    inventory,
-    save,
-    searchQuery,
-    selectedFilter,
-    searchIndex,
-  ]);
+  }, [favoriteSet, favoritesOnly, inventory, searchQuery, selectedFilter, searchIndex]);
 
   const listRef = useRef(null);
   const wrapperRef = useRef(null);
