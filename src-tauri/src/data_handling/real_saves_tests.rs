@@ -93,7 +93,11 @@ fn real_saves() {
             map.regions.len(),
         );
         let world = crate::commands::slots::world_summary(&save.file);
-        assert_eq!(world["shortcutsTotal"], shortcuts::catalogue().len());
+        assert_eq!(
+            world["shortcuts"].as_array().map(Vec::len),
+            Some(shortcuts::catalogue().len())
+        );
+        assert_eq!(world["altars"].as_array().map(Vec::len), Some(altars.len()));
         // Hex write on a playtime byte, read back through the parser.
         let next = bytes::write(&save, 8, &[save.file.bytes[8] ^ 1]).unwrap();
         assert_eq!(next.file.bytes.len(), save.file.bytes.len());

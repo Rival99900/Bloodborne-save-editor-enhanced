@@ -120,12 +120,36 @@ pub(crate) fn delete_character_slot(
     .map_err(|error| error.to_string())
 }
 
-/// World progress of a character file: used altars, open shortcuts, quest flags.
+/// World progress of a character file, with the detail of each part: altars
+/// (dungeon glyph and category), shortcuts (area, name, open) and NPC quests
+/// (flags set out of the quest's flags).
 pub(crate) fn world_summary(file: &FileData) -> serde_json::Value {
-    let altars = chalices::altars(file)
-        .map(|altars| altars.iter().filter(|altar| !altar.empty).count())
-        .ok();
-    let shortcut_states = shortcuts::states(file).ok();
+    let dungeons = chalices::catalogue();
+    let altars: Option<Vec<serde_json::Value>> = chalices::altars(file).ok().map(|altars| {
+        altars
+            .iter()
+            .map(|altar| {
+                let dungeon = altar.dungeon.and_then(|index| dungeons.get(index));
+                serde_json::json!({
+                    "slot": altar.slot,
+                    "empty": altar.empty,
+                    "glyph": dungeon.map(|dungeon| dungeon.glyph.clone()),
+                    "category": dungeon.map(|dungeon| dungeon.category.clone()),
+                    "prefix": altar.prefix,
+                })
+            })
+            .collect()
+    });
+    let shortcut_list: Option<Vec<serde_json::Value>> =
+        shortcuts::states(file).ok().map(|states| {
+            shortcuts::catalogue()
+                .iter()
+                .zip(states)
+                .map(|(shortcut, open)| {
+                    serde_json::json!({ "name": shortcut.name, "area": shortcut.area, "open": open })
+                })
+                .collect()
+        });
     let quests: Vec<serde_json::Value> = event_flags::npc_quests()
         .iter()
         .map(|quest| {
@@ -139,9 +163,7 @@ pub(crate) fn world_summary(file: &FileData) -> serde_json::Value {
         .collect();
     serde_json::json!({
         "altars": altars,
-        "altarsTotal": chalices::ALTAR_COUNT,
-        "shortcutsOpen": shortcut_states.as_ref().map(|states| states.iter().filter(|open| **open).count()),
-        "shortcutsTotal": shortcuts::catalogue().len(),
+        "shortcuts": shortcut_list,
         "quests": quests,
     })
 }

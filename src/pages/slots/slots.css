@@ -65,13 +65,25 @@
   }
 }
 
+/* Actions of the selected slot, then a line on what they need. */
 .slots__actions {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  font-family: var(--font-ui);
+}
+
+.slots__buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
   align-items: center;
-  min-height: 2.6rem;
-  font-family: var(--font-ui);
+
+  &:empty {
+    display: none;
+  }
 }
 
 .slots__actions .control-button--danger {
@@ -86,14 +98,10 @@
 }
 
 .slots__hint {
-  flex-basis: 100%;
   margin: 0;
   color: var(--color-text-soft);
   font-size: 0.86rem;
-
-  &:first-child {
-    flex-basis: auto;
-  }
+  line-height: 1.45;
 }
 
 /* Read-only information on a slot. */
@@ -239,44 +247,173 @@
   font-variant-numeric: tabular-nums;
 }
 
-.slot-info__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* Item rows: picture (or "?" for cut content), name, amount. */
+.slot-info__items li {
+  align-items: center;
 
-  li {
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--color-line);
-    border-radius: 1rem;
-    color: var(--color-text-soft);
-    font-size: 0.8rem;
-
-    small {
-      color: var(--color-muted);
-    }
+  > span:not(.slot-info__thumb) {
+    flex: 1;
+    min-width: 0;
   }
 }
 
-.slots__info {
-  display: grid;
-  gap: 0.35rem;
-  padding: 0.75rem 0.95rem;
-  border: 1px solid var(--color-line);
-  border-left: 3px solid var(--color-gold);
-  background: var(--color-panel);
-  font-family: var(--font-ui);
+.slot-info__thumb {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  object-fit: contain;
+}
 
-  p {
-    margin: 0;
-    color: var(--color-text-soft);
-    font-size: 0.86rem;
-    line-height: 1.45;
+.slot-info__thumb--missing {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--color-line);
+  color: var(--color-muted);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+/* Progression counters open their detail list. */
+.slot-info__counters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.5rem;
+}
+
+.slot-info__counter {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  strong {
+    color: var(--color-text);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
   }
 
-  a {
-    color: var(--color-gold-strong);
+  &:hover:not(:disabled),
+  &:focus-visible {
+    border-color: var(--color-gold);
+  }
+
+  &[aria-expanded="true"] {
+    border-color: var(--color-gold);
+    background: rgba(201, 164, 92, 0.12);
+
+    strong {
+      color: var(--color-gold-strong);
+    }
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+.slot-info__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.25rem 1rem;
+  max-height: 18rem;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  background: var(--color-panel);
+  list-style: none;
+  overscroll-behavior: contain;
+
+  li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-width: 0;
+    padding: 0.15rem 0;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+
+    span {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      flex: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &.is-done {
+      color: var(--color-text-soft);
+
+      small {
+        color: var(--color-gold-strong);
+      }
+    }
+  }
+
+  .slot-info__bar {
+    flex: none;
+    width: 4rem;
+    height: 0.35rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    background: rgba(0, 0, 0, 0.35);
+
+    span {
+      display: block;
+      height: 100%;
+      background: var(--color-gold);
+    }
+  }
+
+  .slot-info__bar + small {
+    min-width: 3.6rem;
+    text-align: right;
+  }
+}
+
+.slot-info__areas {
+  display: grid;
+  gap: 0.6rem;
+  max-height: 22rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  section {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  h4 {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0;
+    color: var(--color-gold);
+    font-size: 0.85rem;
+
+    small {
+      color: var(--color-muted);
+      font-weight: 400;
+    }
+  }
+
+  .slot-info__list {
+    max-height: none;
+    overflow: visible;
   }
 }

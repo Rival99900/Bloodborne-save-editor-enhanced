@@ -297,7 +297,22 @@ test("character slots: actions follow the selected slot", async ({ page }) => {
   const info = page.locator(".slot-info");
   await expect(info.locator(".slot-info__tiles")).toContainText("30");
   await expect(info.locator(".slot-info__group").first()).toBeVisible();
-  await expect(info).toContainText("Bosses defeated");
+  // Items show their picture, or "?" for cut content without one.
+  await info.locator(".slot-info__group summary").first().click();
+  await expect(
+    info.locator(".slot-info__items li").first().locator(".slot-info__thumb"),
+  ).toBeVisible();
+  // Each progression counter opens its list.
+  const counter = (name) => info.locator(".slot-info__counter", { hasText: name });
+  await counter("Bosses defeated").click();
+  await expect(counter("Bosses defeated")).toHaveAttribute("aria-expanded", "true");
+  await expect(info.locator(".slot-info__list li").first()).toContainText(/Dead|Alive/);
+  await counter("Shortcuts open").click();
+  await expect(info.locator(".slot-info__areas h4").first()).toBeVisible();
+  await counter("Chalice altars used").click();
+  await expect(info.locator(".slot-info__list li")).toHaveCount(6);
+  await counter("NPC quest flags set").click();
+  await expect(info.locator(".slot-info__list [role=progressbar]").first()).toBeVisible();
   await info.getByRole("button", { name: "Close" }).click();
   await expect(info).toHaveCount(0);
 

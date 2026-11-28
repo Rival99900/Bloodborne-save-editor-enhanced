@@ -12,6 +12,20 @@ import {
   isCursed as isSafeCursed,
 } from "./upgrades";
 
+// "?" in the picture frame of an item the game files have no picture for
+// (cut content), drawn like the thumbnails (x, y, x + size, y + size).
+function drawMissingPicture(ctx, x, y, size) {
+  ctx.save();
+  ctx.font = "44px Reim";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#6f6553";
+  ctx.shadowColor = "black";
+  ctx.shadowBlur = 3;
+  ctx.fillText("?", x + (x + size) / 2, y + (y + size) / 2);
+  ctx.restore();
+}
+
 const SHAPE_ICONS = new Set(["radial", "triangle", "waning", "circle", "droplet"]);
 
 // Icon of a Gem shape from public/assets, or undefined for unknown shapes.
@@ -121,6 +135,8 @@ function useDraw() {
     if (image && isCurrentRender()) {
       const thumbnail = imgContext.items[image || "empty.webp"];
       ctx.drawImage(thumbnail, x, y, x + size, y + size);
+    } else if (!article?.upgrade_type) {
+      drawMissingPicture(ctx, x, y, size);
     }
 
     // Set up text
@@ -402,12 +418,13 @@ function useDraw() {
     // const thumbnail = await loadImage(
     //   "/assets/itemImages/" + image || "empty.webp"
     // );
-    const thumbnail = context.items[image || "empty.webp"];
+    const thumbnail = image ? context.items[image] : undefined;
 
     if (!isCurrentRender()) return;
     ctx.font = "18px Reim";
     ctx.drawImage(img, 0, 0);
-    ctx.drawImage(thumbnail, x, y, x + size, y + size);
+    if (thumbnail) ctx.drawImage(thumbnail, x, y, x + size, y + size);
+    else drawMissingPicture(ctx, x, y, size);
 
     // Set up text
     ctx.shadowBlur = 3;

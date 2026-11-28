@@ -100,9 +100,21 @@ function CharacterCopy() {
     setAction(null);
   }
 
+  function actionHint() {
+    if (current == null) return t("slots.pickSlot");
+    if (!current.occupied) return null;
+    if (action === "move")
+      return t("slots.moveHint", { slot: current.slot, name: slotName(current) });
+    if (current.slot === source) return t("slots.openLocked");
+    if (!current.fileExists) return t("slots.noFileNote", { slot: current.slot });
+    return null;
+  }
+
   function slotName(slot) {
     return slot.occupied ? slot.name || t("slots.unnamed") : t("chalices.empty");
   }
+
+  const hint = actionHint();
 
   return (
     <PageShell
@@ -195,24 +207,19 @@ function CharacterCopy() {
 
       {slots ? (
         <div className="slots__actions" aria-live="polite">
-          {current == null ? <p className="slots__hint">{t("slots.pickSlot")}</p> : null}
+          <div className="slots__buttons">
+            {current && free(current) ? (
+              <button
+                type="button"
+                className="control-button control-button--primary"
+                disabled={busy || !sourceValid || source == null}
+                onClick={copy}
+              >
+                {t("slots.copy", { slot: current.slot })}
+              </button>
+            ) : null}
 
-          {current && free(current) ? (
-            <button
-              type="button"
-              className="control-button control-button--primary"
-              disabled={busy || !sourceValid || source == null}
-              onClick={copy}
-            >
-              {t("slots.copy", { slot: current.slot })}
-            </button>
-          ) : null}
-
-          {current?.occupied && action === "move" ? (
-            <>
-              <p className="slots__hint">
-                {t("slots.moveHint", { slot: current.slot, name: slotName(current) })}
-              </p>
+            {current?.occupied && action === "move" ? (
               <button
                 type="button"
                 className="control-button control-button--quiet"
@@ -220,43 +227,39 @@ function CharacterCopy() {
               >
                 {t("forge.cancel")}
               </button>
-            </>
-          ) : null}
+            ) : null}
 
-          {current?.occupied && action !== "move" ? (
-            <>
-              <button
-                type="button"
-                className="control-button control-button--quiet"
-                disabled={!current.fileExists || busy}
-                onClick={() => setInfoSlot(current.slot)}
-              >
-                {t("slots.infoAction")}
-              </button>
-              <button
-                type="button"
-                className="control-button control-button--quiet"
-                disabled={current.slot === source || !current.fileExists || busy}
-                onClick={() => setAction("move")}
-              >
-                {t("slots.moveAction")}
-              </button>
-              <button
-                type="button"
-                className="control-button control-button--danger"
-                disabled={current.slot === source || busy}
-                onClick={() => setAction("delete")}
-              >
-                {t("slots.deleteAction")}
-              </button>
-              <ExperimentalBadge level="untested" />
-              {current.slot === source ? (
-                <p className="slots__hint">{t("slots.openLocked")}</p>
-              ) : !current.fileExists ? (
-                <p className="slots__hint">{t("slots.noFileNote", { slot: current.slot })}</p>
-              ) : null}
-            </>
-          ) : null}
+            {current?.occupied && action !== "move" ? (
+              <>
+                <button
+                  type="button"
+                  className="control-button control-button--quiet"
+                  disabled={!current.fileExists || busy}
+                  onClick={() => setInfoSlot(current.slot)}
+                >
+                  {t("slots.infoAction")}
+                </button>
+                <button
+                  type="button"
+                  className="control-button control-button--quiet"
+                  disabled={current.slot === source || !current.fileExists || busy}
+                  onClick={() => setAction("move")}
+                >
+                  {t("slots.moveAction")}
+                </button>
+                <button
+                  type="button"
+                  className="control-button control-button--danger"
+                  disabled={current.slot === source || busy}
+                  onClick={() => setAction("delete")}
+                >
+                  {t("slots.deleteAction")}
+                </button>
+                <ExperimentalBadge level="untested" />
+              </>
+            ) : null}
+          </div>
+          {hint ? <p className="slots__hint">{hint}</p> : null}
         </div>
       ) : null}
 
