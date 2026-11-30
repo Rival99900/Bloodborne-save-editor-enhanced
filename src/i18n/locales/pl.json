@@ -1187,6 +1187,8 @@
     "deleteTitle": "Usunąć miejsce {{slot}} ({{name}})?",
     "deleted": "Miejsce {{slot}} opróżnione. Plik postaci zachowany: {{path}}",
     "deletedNoFile": "Miejsce {{slot}} opróżnione.",
+    "editAction": "Edytuj",
+    "editOpened": "{{file}} otwarto w nowym oknie edytora, w ekwipunku. Zamknij to okno, gdy skończysz.",
     "errors": {
       "fileMismatch": "Nazwa w tym pliku postaci nie zgadza się z wpisem miejsca: nic nie zmieniono.",
       "fileMissing": "Pliku postaci z tego miejsca nie ma w folderze.",
@@ -1235,7 +1237,7 @@
     "noFileNote": "userdata000{{slot}} nie ma w tym folderze: informacje i przenoszenie są niedostępne, można usunąć tylko wpis miejsca.",
     "noSystem": "Nie wybrano",
     "occupied": "Zajęte",
-    "openLocked": "To otwarta postać: otwórz inny zapis, aby ją przenieść lub usunąć.",
+    "openLocked": "To otwarta postać: jest już w tym edytorze. Otwórz inny zapis, aby ją przenieść lub usunąć.",
     "pickSlot": "Wybierz miejsce: puste, aby skopiować otwartą postać, zajęte, aby je przejrzeć, przenieść lub usunąć.",
     "reencrypt": "Następnie zaszyfruj ponownie cały folder zapisów, zanim wrzucisz go na konsolę: w Apollo Save Tool, botem Discord do resign lub online w",
     "slots": "Miejsca",

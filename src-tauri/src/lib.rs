@@ -117,6 +117,9 @@ pub fn run() -> Result<(), Box<dyn Error>> {
         .manage(Mutex::new(
             data_handling::patch_session::PatchSession::default(),
         ))
+        .manage(commands::window::StartupSave(Mutex::new(
+            commands::window::startup_save(std::env::args().skip(1)),
+        )))
         // The window starts hidden and is shown once the interface has
         // rendered (commands::window::show_main_window). Minimizing it while
         // WebView2 was still starting closed the editor on Windows.
@@ -126,6 +129,8 @@ pub fn run() -> Result<(), Box<dyn Error>> {
         })
         .invoke_handler(tauri::generate_handler![
             commands::window::show_main_window,
+            commands::window::take_startup_save,
+            commands::window::open_editor_window,
             commands::diagnostics::append_log,
             commands::diagnostics::log_location,
             commands::patches::bloodborne_patch_catalog,
@@ -208,6 +213,7 @@ pub fn run() -> Result<(), Box<dyn Error>> {
             commands::slots::move_character_slot,
             commands::slots::delete_character_slot,
             commands::slots::inspect_character_slot,
+            commands::slots::open_character_slot,
             commands::bytes::get_byte_map,
             commands::bytes::read_save_bytes,
             commands::bytes::find_save_bytes,

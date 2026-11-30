@@ -27,7 +27,7 @@ export default defineConfig({
     },
   },
   // Playwright specs live in tests/ui and run with `npm run test:ui`.
-  test: { exclude: ["**/node_modules/**", "tests/ui/**"] },
+  test: { exclude: ["**/node_modules/**", "tests/ui/**", "tests/readme/**"] },
   server: {
     watch: {
       ignored: ["**/src-tauri/**"],

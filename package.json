@@ -32,7 +32,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:ui:fixture": "node tests/ui/prepare.mjs",
-    "test:ui": "node tests/ui/prepare.mjs && playwright test"
+    "test:ui": "node tests/ui/prepare.mjs && playwright test",
+    "readme:record": "node tests/ui/prepare.mjs && playwright test -c tests/readme/readme.config.mjs"
   },
   "browserslist": {
     "production": [

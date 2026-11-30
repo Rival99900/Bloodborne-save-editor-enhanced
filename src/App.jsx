@@ -351,6 +351,17 @@ function App() {
     [resetRevisions, setDirtyState],
   );
 
+  // Save handed over by another editor window (Character copy → Edit): this
+  // window is a separate instance started with `--open <path>`.
+  useEffect(() => {
+    if (!window.__TAURI_INTERNALS__) return;
+    invoke("take_startup_save")
+      .then((path) => {
+        if (path) void loadSaveFromPath(path);
+      })
+      .catch((error) => console.error("Unable to read the save to open.", error));
+  }, [loadSaveFromPath]);
+
   const chooseSaveFile = useCallback(async () => {
     await revisionQueueRef.current;
     const selectedPath = await dialog.open({

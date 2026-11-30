@@ -1187,6 +1187,8 @@
     "deleteTitle": "Delete slot {{slot}} ({{name}})?",
     "deleted": "Slot {{slot}} emptied. Character file kept as {{path}}",
     "deletedNoFile": "Slot {{slot}} emptied.",
+    "editAction": "Edit",
+    "editOpened": "{{file}} opened in a new editor window, on its Inventory. Close that window when you are done.",
     "errors": {
       "fileMismatch": "The name in this character file does not match its slot entry: nothing was changed.",
       "fileMissing": "This slot's character file is not in the folder.",
@@ -1235,7 +1237,7 @@
     "noFileNote": "userdata000{{slot}} is not in this folder: its information and the move are unavailable, only the slot entry can be deleted.",
     "noSystem": "Not chosen",
     "occupied": "Occupied",
-    "openLocked": "This is the open character: open another save to move or delete it.",
+    "openLocked": "This is the open character: it is already in this editor. Open another save to move or delete it.",
     "pickSlot": "Pick a slot: an empty one to copy the open character, an occupied one to inspect, move or delete it.",
     "reencrypt": "Afterwards, re-encrypt the whole save folder before putting it back on the console: with Apollo Save Tool, with a resigning Discord bot, or online with",
     "slots": "Slots",

@@ -1187,6 +1187,8 @@
     "deleteTitle": "Slette plass {{slot}} ({{name}})?",
     "deleted": "Plass {{slot}} tømt. Karakterfil beholdt: {{path}}",
     "deletedNoFile": "Plass {{slot}} tømt.",
+    "editAction": "Rediger",
+    "editOpened": "{{file}} er åpnet i et nytt editorvindu, i inventaret. Lukk vinduet når du er ferdig.",
     "errors": {
       "fileMismatch": "Navnet i denne karakterfilen stemmer ikke med plassens oppføring: ingenting ble endret.",
       "fileMissing": "Plassens karakterfil ligger ikke i mappen.",
@@ -1235,7 +1237,7 @@
     "noFileNote": "userdata000{{slot}} ligger ikke i denne mappen: info og flytting er ikke tilgjengelig, bare plassens oppføring kan slettes.",
     "noSystem": "Ikke valgt",
     "occupied": "Opptatt",
-    "openLocked": "Dette er den åpne karakteren: åpne en annen lagring for å flytte eller slette den.",
+    "openLocked": "Dette er den åpne karakteren: den er allerede i denne editoren. Åpne en annen lagring for å flytte eller slette den.",
     "pickSlot": "Velg en plass: en tom for å kopiere den åpne karakteren, en opptatt for å se, flytte eller slette den.",
     "reencrypt": "Krypter deretter hele lagringsmappen på nytt før du legger den tilbake på konsollen: med Apollo Save Tool, med en resign-bot på Discord eller på nett med",
     "slots": "Plasser",

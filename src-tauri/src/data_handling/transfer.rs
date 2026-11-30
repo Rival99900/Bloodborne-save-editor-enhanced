@@ -541,6 +541,27 @@ mod ui_fixture {
     use crate::data_handling::save::SaveData;
     use std::path::PathBuf;
 
+    /// Preview of the first three CUSA00900 patches that apply to the save,
+    /// for the Patch page of the README animations.
+    fn patch_preview(save: &super::super::save::SaveData) -> serde_json::Value {
+        let catalog = super::super::patches::catalog("CUSA00900").unwrap();
+        let ids: Vec<String> = catalog
+            .patches
+            .iter()
+            .filter(|patch| {
+                super::super::patch_session::PatchSession::default()
+                    .preview(save, "CUSA00900", "", std::slice::from_ref(&patch.id))
+                    .is_ok()
+            })
+            .take(3)
+            .map(|patch| patch.id.clone())
+            .collect();
+        let review = super::super::patch_session::PatchSession::default()
+            .preview(save, "CUSA00900", "", &ids)
+            .unwrap();
+        serde_json::json!({ "ids": ids, "review": review })
+    }
+
     #[test]
     fn export() {
         let path = std::env::var("BBSE_UI_FIXTURE").unwrap_or_else(|_| {
@@ -573,6 +594,7 @@ mod ui_fixture {
             "eventFlags": quest_states,
             "research": research::catalogue(),
             "slotWorld": crate::commands::slots::world_summary(&save.file),
+            "patchPreview": patch_preview(&save),
             "bytes": save.file.bytes.iter().map(|b| format!("{b:02x}")).collect::<String>(),
         });
         let world_path = std::path::Path::new(&path).with_file_name("world.json");

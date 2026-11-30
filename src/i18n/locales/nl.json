@@ -1187,6 +1187,8 @@
     "deleteTitle": "Plek {{slot}} ({{name}}) verwijderen?",
     "deleted": "Plek {{slot}} geleegd. Personagebestand bewaard: {{path}}",
     "deletedNoFile": "Plek {{slot}} geleegd.",
+    "editAction": "Bewerken",
+    "editOpened": "{{file}} is geopend in een nieuw editorvenster, op de inventaris. Sluit dat venster als je klaar bent.",
     "errors": {
       "fileMismatch": "De naam in dit personagebestand komt niet overeen met de plek: er is niets gewijzigd.",
       "fileMissing": "Het personagebestand van deze plek staat niet in de map.",
@@ -1235,7 +1237,7 @@
     "noFileNote": "userdata000{{slot}} staat niet in deze map: info en verplaatsen zijn niet beschikbaar, alleen de vermelding van de plek kan worden verwijderd.",
     "noSystem": "Niet gekozen",
     "occupied": "Bezet",
-    "openLocked": "Dit is het geopende personage: open een andere save om het te verplaatsen of te verwijderen.",
+    "openLocked": "Dit is het geopende personage: het staat al in deze editor. Open een andere save om het te verplaatsen of te verwijderen.",
     "pickSlot": "Kies een plek: een lege om het geopende personage te kopiëren, een bezette om die te bekijken, te verplaatsen of te verwijderen.",
     "reencrypt": "Versleutel daarna de hele savemap opnieuw voordat je hem terugzet op de console: met Apollo Save Tool, met een resign-bot op Discord of online met",
     "slots": "Plekken",

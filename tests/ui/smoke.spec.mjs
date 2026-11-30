@@ -1,7 +1,8 @@
 // Every page of the editor opens with the fixture save, without script
 // errors or untranslated keys, in English and in French.
 import { expect, test } from "@playwright/test";
-import { openEditor, rawKeys } from "./fixtures.mjs";
+import fs from "node:fs";
+import { mockData, openEditor, rawKeys } from "./fixtures.mjs";
 
 for (const language of ["en", "fr"]) {
   test(`every page renders (${language})`, async ({ page }) => {
@@ -316,6 +317,21 @@ test("character slots: actions follow the selected slot", async ({ page }) => {
   await info.getByRole("button", { name: "Close" }).click();
   await expect(info).toHaveCount(0);
 
+  // Edit sits between Move and Delete and opens another editor window.
+  await expect(actions.getByRole("button")).toHaveText(["Information", "Move", "Edit", "Delete"]);
+  await expect(actions.locator(".exp-badge")).toHaveCount(0);
+  await actions.getByRole("button", { name: "Edit" }).click();
+  await expect(page.locator(".slots-page")).toContainText(
+    "userdata0001 opened in a new editor window",
+  );
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => window.__MOCK_CALLS__.find(([name]) => name === "open_character_slot")?.[1],
+      ),
+    )
+    .toMatchObject({ slot: 1 });
+
   await actions.getByRole("button", { name: "Move" }).click();
   await expect(slot(3)).toBeDisabled();
   await slot(6).click();
@@ -336,5 +352,45 @@ test("character slots: actions follow the selected slot", async ({ page }) => {
   expect(calls.find(([name]) => name === "delete_character_slot")?.[1]).toMatchObject({
     slot: 3,
   });
+  expect(errors).toEqual([]);
+});
+
+test("a second editor window opens the save it was given", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.addInitScript(
+    `window.__MOCK_DATA__ = ${JSON.stringify(mockData())};
+     window.__STARTUP_SAVE__ = "/saves/userdata0001";
+     ${fs.readFileSync(new URL("./tauri-mock.js", import.meta.url), "utf8")}`,
+  );
+  await page.goto("/");
+  // No file dialog: the save is loaded on its Inventory right away.
+  await expect(page.locator(".sidebar__nav a").first()).toBeVisible();
+  await expect(page.locator(".filters")).toBeVisible();
+  const calls = await page.evaluate(() => window.__MOCK_CALLS__);
+  expect(calls.find(([name]) => name === "make_save")?.[1]).toMatchObject({
+    path: "/saves/userdata0001",
+  });
+  expect(calls.some(([name]) => name === "plugin:dialog|open")).toBe(false);
+  expect(errors).toEqual([]);
+});
+
+test("Gems screen: changing a slot shape keeps the new shape", async ({ page }) => {
+  const consoleErrors = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  const errors = await openEditor(page, "en");
+  await page.locator('.filters-button[aria-label="Right-hand weapons"]').click();
+  await page.locator('[role="listbox"] canvas').first().click();
+  await page.getByRole("button", { name: "Gems", exact: true }).click();
+  const trigger = page.locator(".shape-selector__trigger").first();
+  const before = await trigger.locator("img").getAttribute("src");
+  await trigger.click();
+  await page.locator(".shape-selector button:not(.shape-selector__trigger)").nth(2).click();
+  await expect(trigger.locator("img")).not.toHaveAttribute("src", before);
+  const calls = await page.evaluate(() => window.__MOCK_CALLS__);
+  expect(calls.some(([name]) => name === "edit_slot")).toBe(true);
+  expect(consoleErrors.filter((text) => text.includes("slot shape"))).toEqual([]);
   expect(errors).toEqual([]);
 });

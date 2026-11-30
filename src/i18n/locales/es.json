@@ -1187,6 +1187,8 @@
     "deleteTitle": "¿Eliminar el espacio {{slot}} ({{name}})?",
     "deleted": "Espacio {{slot}} vaciado. Archivo de personaje conservado: {{path}}",
     "deletedNoFile": "Espacio {{slot}} vaciado.",
+    "editAction": "Editar",
+    "editOpened": "{{file}} se abrió en una nueva ventana del editor, en su inventario. Cierra esa ventana cuando termines.",
     "errors": {
       "fileMismatch": "El nombre de este archivo de personaje no coincide con su espacio: no se cambió nada.",
       "fileMissing": "El archivo de personaje de este espacio no está en la carpeta.",
@@ -1235,7 +1237,7 @@
     "noFileNote": "userdata000{{slot}} no está en esta carpeta: la información y el traslado no están disponibles, solo se puede eliminar la entrada del espacio.",
     "noSystem": "Sin elegir",
     "occupied": "Ocupado",
-    "openLocked": "Es el personaje abierto: abre otra partida para moverlo o eliminarlo.",
+    "openLocked": "Es el personaje abierto: ya está en este editor. Abre otra partida para moverlo o eliminarlo.",
     "pickSlot": "Elige un espacio: uno vacío para copiar el personaje abierto, uno ocupado para consultarlo, moverlo o eliminarlo.",
     "reencrypt": "Después, vuelve a cifrar toda la carpeta de partidas antes de ponerla en la consola: con Apollo Save Tool, con un bot de Discord de resign o en línea con",
     "slots": "Espacios",

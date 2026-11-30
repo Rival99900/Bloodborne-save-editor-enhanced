@@ -2,7 +2,6 @@ import { useContext, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import * as dialog from "@tauri-apps/plugin-dialog";
 import ConfirmDialog from "../../components/ConfirmDialog";
-import ExperimentalBadge from "../../components/ExperimentalBadge";
 import PageShell from "../../components/PageShell";
 import { SaveContext } from "../../context/context";
 import { useLocalization } from "../../i18n/localization";
@@ -90,6 +89,19 @@ function CharacterCopy() {
         ? t("slots.deleted", { slot: selected, path: kept })
         : t("slots.deletedNoFile", { slot: selected }),
     );
+
+  // Opens the character of the slot in another editor window, on its
+  // Inventory; that window is closed by the user.
+  async function editSlot() {
+    if (current == null || busy) return;
+    const file = `userdata000${current.slot}`;
+    try {
+      await invoke("open_character_slot", { systemPath, slot: current.slot });
+      setNotice({ tone: "success", text: t("slots.editOpened", { file }) });
+    } catch (reason) {
+      setNotice({ tone: "error", text: errorText(reason, t) });
+    }
+  }
 
   function pick(slot) {
     if (action === "move") {
@@ -249,13 +261,20 @@ function CharacterCopy() {
                 </button>
                 <button
                   type="button"
+                  className="control-button control-button--quiet"
+                  disabled={current.slot === source || !current.fileExists || busy}
+                  onClick={editSlot}
+                >
+                  {t("slots.editAction")}
+                </button>
+                <button
+                  type="button"
                   className="control-button control-button--danger"
                   disabled={current.slot === source || busy}
                   onClick={() => setAction("delete")}
                 >
                   {t("slots.deleteAction")}
                 </button>
-                <ExperimentalBadge level="untested" />
               </>
             ) : null}
           </div>

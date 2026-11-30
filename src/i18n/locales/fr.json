@@ -1187,6 +1187,8 @@
     "deleteTitle": "Supprimer l'emplacement {{slot}} ({{name}}) ?",
     "deleted": "Emplacement {{slot}} vidé. Fichier de personnage gardé : {{path}}",
     "deletedNoFile": "Emplacement {{slot}} vidé.",
+    "editAction": "Modifier",
+    "editOpened": "{{file}} est ouvert dans une nouvelle fenêtre de l'éditeur, sur son inventaire. Ferme cette fenêtre quand tu as fini.",
     "errors": {
       "fileMismatch": "Le nom de ce fichier de personnage ne correspond pas à son emplacement : rien n'a été modifié.",
       "fileMissing": "Le fichier de personnage de cet emplacement n'est pas dans le dossier.",
@@ -1235,7 +1237,7 @@
     "noFileNote": "userdata000{{slot}} n'est pas dans ce dossier : les infos et le déplacement sont indisponibles, seule l'entrée de l'emplacement peut être supprimée.",
     "noSystem": "Pas choisi",
     "occupied": "Occupé",
-    "openLocked": "C'est le personnage ouvert : ouvre une autre sauvegarde pour le déplacer ou le supprimer.",
+    "openLocked": "C'est le personnage ouvert : il est déjà dans cet éditeur. Ouvre une autre sauvegarde pour le déplacer ou le supprimer.",
     "pickSlot": "Choisis un emplacement : un vide pour y copier le personnage ouvert, un occupé pour le consulter, le déplacer ou le supprimer.",
     "reencrypt": "Ensuite, rechiffre tout le dossier de sauvegarde avant de le remettre sur la console : avec Apollo Save Tool, avec un bot Discord de resign, ou en ligne avec",
     "slots": "Emplacements",

@@ -1187,6 +1187,8 @@
     "deleteTitle": "Eliminare lo slot {{slot}} ({{name}})?",
     "deleted": "Slot {{slot}} svuotato. File personaggio conservato: {{path}}",
     "deletedNoFile": "Slot {{slot}} svuotato.",
+    "editAction": "Modifica",
+    "editOpened": "{{file}} è aperto in una nuova finestra dell'editor, sul suo inventario. Chiudi quella finestra quando hai finito.",
     "errors": {
       "fileMismatch": "Il nome in questo file personaggio non corrisponde alla voce dello slot: non è stato modificato nulla.",
       "fileMissing": "Il file personaggio di questo slot non è nella cartella.",
@@ -1235,7 +1237,7 @@
     "noFileNote": "userdata000{{slot}} non è in questa cartella: informazioni e spostamento non disponibili, si può eliminare solo la voce dello slot.",
     "noSystem": "Non scelto",
     "occupied": "Occupato",
-    "openLocked": "È il personaggio aperto: apri un altro salvataggio per spostarlo o eliminarlo.",
+    "openLocked": "È il personaggio aperto: è già in questo editor. Apri un altro salvataggio per spostarlo o eliminarlo.",
     "pickSlot": "Scegli uno slot: uno vuoto per copiarci il personaggio aperto, uno occupato per consultarlo, spostarlo o eliminarlo.",
     "reencrypt": "Dopo, ricrittografa tutta la cartella dei salvataggi prima di rimetterla sulla console: con Apollo Save Tool, con un bot Discord di resign o online con",
     "slots": "Slot",

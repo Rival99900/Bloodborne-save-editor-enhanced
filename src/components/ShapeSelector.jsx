@@ -37,7 +37,9 @@ function ShapeSelector({ shape, isStorage, article, setArticle, slotIndex }) {
       if (!updatedSave) return;
 
       setSelected(nextShape);
-      setArticle((previous) => {
+      // The Gems screen reads its weapon from the saved data, so it has no
+      // local copy to update (setArticle is optional).
+      setArticle?.((previous) => {
         const copy = JSON.parse(JSON.stringify(previous));
         if (copy.slots?.[slotIndex]) copy.slots[slotIndex].shape = nextShape;
         return copy;

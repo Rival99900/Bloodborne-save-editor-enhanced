@@ -194,3 +194,16 @@ pub(crate) async fn inspect_character_slot(
         "world": world,
     }))
 }
+
+/// Opens the character of a slot in another editor window.
+#[tauri::command]
+pub(crate) fn open_character_slot(system_path: String, slot: usize) -> Result<(), String> {
+    if slot >= save_slots::SLOTS {
+        return Err("slots.errors.slotRange".to_string());
+    }
+    let folder = Path::new(&system_path)
+        .parent()
+        .ok_or_else(|| "slots.errors.sameFolder".to_string())?;
+    let path = save_slots::character_file(folder, slot);
+    super::window::open_editor_window(path.to_string_lossy().into_owned())
+}

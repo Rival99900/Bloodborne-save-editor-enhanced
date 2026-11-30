@@ -1187,6 +1187,8 @@
     "deleteTitle": "Platz {{slot}} ({{name}}) löschen?",
     "deleted": "Platz {{slot}} geleert. Charakterdatei behalten: {{path}}",
     "deletedNoFile": "Platz {{slot}} geleert.",
+    "editAction": "Bearbeiten",
+    "editOpened": "{{file}} ist in einem neuen Editorfenster geöffnet, im Inventar. Schließe dieses Fenster, wenn du fertig bist.",
     "errors": {
       "fileMismatch": "Der Name in dieser Charakterdatei passt nicht zum Eintrag des Platzes: Nichts wurde geändert.",
       "fileMissing": "Die Charakterdatei dieses Platzes liegt nicht im Ordner.",
@@ -1235,7 +1237,7 @@
     "noFileNote": "userdata000{{slot}} liegt nicht in diesem Ordner: Infos und Verschieben sind nicht verfügbar, nur der Eintrag des Platzes kann gelöscht werden.",
     "noSystem": "Nicht gewählt",
     "occupied": "Belegt",
-    "openLocked": "Das ist der geöffnete Charakter: Öffne einen anderen Spielstand, um ihn zu verschieben oder zu löschen.",
+    "openLocked": "Das ist der geöffnete Charakter: Er ist bereits in diesem Editor. Öffne einen anderen Spielstand, um ihn zu verschieben oder zu löschen.",
     "pickSlot": "Wähle einen Platz: einen leeren, um den geöffneten Charakter dorthin zu kopieren, einen belegten, um ihn anzusehen, zu verschieben oder zu löschen.",
     "reencrypt": "Verschlüssele danach den ganzen Speicherordner neu, bevor du ihn auf die Konsole zurückspielst: mit Apollo Save Tool, mit einem Resign-Bot auf Discord oder online mit",
     "slots": "Plätze",

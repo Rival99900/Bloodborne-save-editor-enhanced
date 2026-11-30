@@ -23,6 +23,12 @@
         return window.__OPEN_PATH__ ?? "/home/hunter/saves/userdata0000";
       if (cmd === "plugin:dialog|save") return window.__SAVE_PATH__ ?? null;
       if (cmd === "read_text_document") return window.__IMPORT_TEXT__ ?? "";
+      // Save handed to a second editor window (Character copy → Edit).
+      if (cmd === "take_startup_save") {
+        const path = window.__STARTUP_SAVE__ ?? null;
+        window.__STARTUP_SAVE__ = null;
+        return path;
+      }
       if (cmd === "write_text_document") {
         window.__WRITTEN__ = args;
         return null;
@@ -160,6 +166,8 @@
           });
           return kept ? `/saves/userdata000${args.slot}.deleted-1.bak` : null;
         }
+        if (cmd === "open_character_slot") return null;
+        if (cmd === "preview_bloodborne_patches") return structuredClone(world.patchPreview.review);
         if (cmd === "inspect_character_slot")
           return { save: structuredClone(data.make_save), world: structuredClone(world.slotWorld) };
         if (cmd === "read_save_bytes")
