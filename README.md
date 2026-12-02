@@ -1,4 +1,4 @@
-<div align="center"><img alt="Bloodborne Save Editor Enhanced logo" src="./assets/icon.png" width="300px"></div>
+<div align="center"><img alt="Bloodborne Save Editor Enhanced logo" src="./assets/icon.webp" width="300px"></div>
 <h1 align="center">Bloodborne Save Editor Enhanced</h1>
 <p align="center">
   <a href="https://github.com/Rival99900/Bloodborne-save-editor-enhanced/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/Rival99900/Bloodborne-save-editor-enhanced/total"></a>
@@ -7,6 +7,10 @@
   <img alt="Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-2f6f9f">
   <img alt="Ubuntu/Linux x64" src="https://img.shields.io/badge/platform-Ubuntu%2FLinux%20x64-f28c28">
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-c8b364"></a>
+</p>
+
+<p align="center">
+  <a href="https://ko-fi.com/rival960" target="_blank"><img height="36" src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Support Rival960 on Ko-fi"></a>
 </p>
 
 <p align="center"><em>A passion-driven modernisation of the original Bloodborne save editor: clearer, safer and more comfortable advanced save editing.</em></p>
@@ -29,6 +33,7 @@
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Automatic updates](#automatic-updates)
 - [Development](#development)
+- [Support the people behind it](#support-the-people-behind-it)
 - [Credits and license](#credits-and-license)
 
 ## What's new in v0.8.0
@@ -259,6 +264,38 @@ The workflow requires these repository secrets:
 | `RELEASE_TOKEN` | A fine-grained personal token with Contents read/write access, used to publish releases. |
 
 </details>
+
+## Support the people behind it
+
+This editor exists thanks to the work of several people. If it saved you some time, you can support them directly:
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <p><b>Rival960</b><br><em>Bloodborne Save Editor Enhanced</em></p>
+      <p>
+      <a href="https://ko-fi.com/rival960" target="_blank"><img height="32" src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Support Rival960 on Ko-fi"></a>
+      </p>
+    </td>
+    <td align="center" width="33%">
+      <p><b>Noxde</b><br><em>original <a href="https://github.com/Noxde/Bloodborne-save-editor">Bloodborne Save Editor</a></em></p>
+      <p>
+      <a href="https://ko-fi.com/R5R8106WUY" target="_blank"><img height="32" src="https://storage.ko-fi.com/cdn/kofi5.png?v=6" alt="Support Noxde on Ko-fi"></a>
+      </p>
+    </td>
+    <td align="center" width="33%">
+      <p><b>bucanero</b><br><em><a href="https://github.com/bucanero/apollo-ps4">Apollo Save Tool</a> and its patch catalogs</em></p>
+      <p>
+      <a href="https://patreon.com/dparrino" target="_blank"><img height="26" src="https://img.shields.io/badge/Patreon-dparrino-F96854?style=for-the-badge&logo=patreon&logoColor=white" alt="Support bucanero on Patreon"></a>
+      <a href="https://www.paypal.me/bucanerodev" target="_blank"><img height="26" src="https://img.shields.io/badge/PayPal-bucanerodev-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Support bucanero on PayPal"></a>
+      </p>
+    </td>
+  </tr>
+</table>
+</div>
+
+[valentinoamato](https://github.com/valentinoamato), [Argagaes](https://github.com/Argagaes) and [Yharnam Together](https://bloodborne.seamlesscoop.dev) have no donation page: a star on their projects is the best thanks.
 
 ## Credits and license
 

@@ -23,6 +23,8 @@
         return window.__OPEN_PATH__ ?? "/home/hunter/saves/userdata0000";
       if (cmd === "plugin:dialog|save") return window.__SAVE_PATH__ ?? null;
       if (cmd === "read_text_document") return window.__IMPORT_TEXT__ ?? "";
+      if (cmd === "add_direct_equipment")
+        return { save: structuredClone(data.make_save), article: null };
       // Save handed to a second editor window (Character copy → Edit).
       if (cmd === "take_startup_save") {
         const path = window.__STARTUP_SAVE__ ?? null;

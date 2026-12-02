@@ -29,7 +29,12 @@ function Item({ index, item, isSmall, className, ...props }) {
       {...props}
     ></canvas>
   ) : (
-    <div className={className}>
+    <div
+      className={className}
+      role="option"
+      aria-selected={className === "selectedItem"}
+      aria-label={item.info?.item_name ?? item.info?.name}
+    >
       <canvas
         data-index={index}
         data-item-id={item.id}

@@ -202,3 +202,90 @@ fn real_saves() {
     assert!(save_slots::delete_character(&system_path, 0, Some(0), reader).is_err());
     std::fs::remove_dir_all(&folder).unwrap();
 }
+
+/// Every entry of the Research catalogue added to a copy of each test save
+/// (one entry per copy), written, read back and found under its research
+/// name. With `BBSE_REAL_SAVES`, the character files of that folder are used.
+#[test]
+fn research_entries_on_saves() {
+    use super::enums::Location;
+    let saves: Vec<PathBuf> = match std::env::var("BBSE_REAL_SAVES") {
+        Ok(folder) => (0..10)
+            .map(|slot| save_slots::character_file(Path::new(&folder), slot))
+            .filter(|path| path.exists())
+            .collect(),
+        Err(_) => ["testsave5", "testsave9", "testsave0", "testsave3"]
+            .iter()
+            .map(|name| PathBuf::from(format!("saves/{name}")))
+            .collect(),
+    };
+    let dir = std::env::temp_dir().join(format!("bbse-research-all-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let catalogue = research::catalogue();
+    let mut added = 0;
+    let mut covered = std::collections::HashSet::new();
+    for path in &saves {
+        let base = SaveData::inspect(path.to_str().unwrap(), PathBuf::from("resources")).unwrap();
+        let families = [
+            ("items", &catalogue.items),
+            ("weapons", &catalogue.weapons),
+            ("armors", &catalogue.armors),
+        ];
+        for (family, entries) in families {
+            for entry in entries.iter() {
+                let mut save =
+                    SaveData::inspect(path.to_str().unwrap(), PathBuf::from("resources")).unwrap();
+                let result = if family == "items" {
+                    save.inventory
+                        .add_item(&mut save.file, entry.id, 1, false)
+                        .map(|_| ())
+                } else {
+                    save.add_direct_equipment_at(entry.id, family == "armors", Location::Inventory)
+                        .map(|_| ())
+                };
+                if let Err(error) = result {
+                    // A save may hold no room for one more equipment block.
+                    println!(
+                        "{}: {} {} not added: {error}",
+                        path.display(),
+                        family,
+                        entry.id
+                    );
+                    continue;
+                }
+                let temp = dir.join(format!("{family}-{}", entry.id));
+                std::fs::write(&temp, &save.file.bytes).unwrap();
+                let reread = SaveData::inspect(temp.to_str().unwrap(), PathBuf::from("resources"))
+                    .unwrap_or_else(|error| panic!("{family} {} unreadable: {error}", entry.id));
+                std::fs::remove_file(&temp).unwrap();
+                let count = |save: &SaveData| {
+                    save.inventory
+                        .articles
+                        .values()
+                        .flatten()
+                        .filter(|article| article.id == entry.id)
+                        .count()
+                };
+                assert!(
+                    count(&reread) > count(&base),
+                    "{} {} {} missing after reading back",
+                    path.display(),
+                    family,
+                    entry.id
+                );
+                added += 1;
+                covered.insert((family, entry.id));
+            }
+        }
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+    println!("research entries added and read back: {added}");
+    // Each entry was added to at least one save. Real saves may have no
+    // room left for one more equipment block: there, the items must pass.
+    let expected = if std::env::var("BBSE_REAL_SAVES").is_ok() {
+        catalogue.items.len()
+    } else {
+        catalogue.items.len() + catalogue.weapons.len() + catalogue.armors.len()
+    };
+    assert!(covered.len() >= expected, "{} of {expected}", covered.len());
+}

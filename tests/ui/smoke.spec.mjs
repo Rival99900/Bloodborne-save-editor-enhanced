@@ -236,12 +236,19 @@ test("NPC quests: flags are read, writing needs the unlock", async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
-test("research catalogue stays behind its confirmation", async ({ page }) => {
+test("research catalogue: every family can be added, with a risk note", async ({ page }) => {
   const errors = await openEditor(page, "en");
-  await page.getByRole("button", { name: "Add an item" }).click();
-  await page.locator(".inventory-dialog__controls .dark-select__trigger").first().click();
-  await page.locator('[role="option"]', { hasText: "Research" }).click();
-  await page.locator(".research-catalog__row").first().click();
+  const openResearch = async () => {
+    await page.getByRole("button", { name: "Add an item" }).click();
+    await page.locator(".inventory-dialog__controls .dark-select__trigger").first().click();
+    await expect(page.locator('[role="option"]', { hasText: "Research" })).toHaveText("Research");
+    await page.locator('[role="option"]', { hasText: "Research" }).click();
+  };
+  await openResearch();
+  const dialog = page.locator("#replaceScreen");
+  await expect(dialog).toContainText("The hair and body parts were tested in game");
+  await expect(dialog).not.toContainText(/untested|not tested/i);
+  await expect(dialog.locator(".exp-badge, .chalices__crash")).toHaveCount(0);
   await expect(page.locator("#confirmReplace")).toBeDisabled();
   // Styles shared with the Chalices page must load without opening it first.
   const chip = await page
@@ -249,14 +256,23 @@ test("research catalogue stays behind its confirmation", async ({ page }) => {
     .first()
     .evaluate((element) => getComputedStyle(element).borderTopStyle);
   expect(chip).toBe("solid");
-  const crash = await page
-    .locator(".chalices__crash")
-    .evaluate((element) => getComputedStyle(element).display);
-  expect(crash).toBe("flex");
-  await page.locator(".chalices__crash input").check();
+  await page.locator(".research-catalog__row").first().click();
   await page.locator("#confirmReplace").click();
+
+  // One entry of each family: items, Roaming weapons, hair and body parts.
+  for (const family of ["Roaming", "Hair"]) {
+    await openResearch();
+    await page.locator(".chalices__chip", { hasText: family }).click();
+    await page.locator(".research-catalog__row").first().click();
+    await page.locator("#confirmReplace").click();
+    await expect(page.locator("#replaceScreen")).toHaveCount(0);
+  }
   const calls = await page.evaluate(() => window.__MOCK_CALLS__);
   expect(calls.find(([name]) => name === "add_item")?.[1]).toMatchObject({ id: 800 });
+  const equipment = calls
+    .filter(([name]) => name === "add_direct_equipment")
+    .map(([, args]) => args);
+  expect(equipment.map((args) => args.isArmor)).toEqual([false, true]);
   expect(errors).toEqual([]);
 });
 
@@ -392,5 +408,15 @@ test("Gems screen: changing a slot shape keeps the new shape", async ({ page }) 
   const calls = await page.evaluate(() => window.__MOCK_CALLS__);
   expect(calls.some(([name]) => name === "edit_slot")).toBe(true);
   expect(consoleErrors.filter((text) => text.includes("slot shape"))).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test("the All list keeps the category order of the buttons", async ({ page }) => {
+  const errors = await openEditor(page, "en");
+  const save = mockData().make_save;
+  const first = save.inventory.articles.Consumable[0].info.item_name;
+  await expect(page.locator('[role="listbox"] [role="option"]').first()).toHaveAccessibleName(
+    new RegExp(first.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+  );
   expect(errors).toEqual([]);
 });

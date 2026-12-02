@@ -95,6 +95,22 @@
       "sv": "Lyktstyrning, oändliga ampuller och kulor, öppning av ädelstensplatser i bulk, export och import av inventarium och förråd (med ädelstenar), ädelstenssök, fullständig jämförelse och snabbare inläsning. Detaljer i GitHub-utgåvan.",
       "tr": "Fener kontrolü, sonsuz şişe ve mermi, mücevher yuvalarını toplu açma, envanter ve depo dışa/içe aktarma (mücevherlerle), mücevher arama, tam karşılaştırma ve daha hızlı yükleme. Ayrıntılar GitHub sürümünde.",
       "pt-PT": "Controlo de lanternas, frascos e balas infinitos, abertura em massa de ranhuras de gemas, exportação e importação do Inventário e do Armazém (com gemas), pesquisa de gemas, comparação completa e carregamento mais rápido. Detalhes na versão do GitHub."
+    },
+    "0.8.0": {
+      "en": "Chalice altars, shortcuts with area maps and NPC quest flags, character slots (copy, move, edit in a second window, delete, information), a hex editor, the Research catalogue and personal custom effects. See the GitHub release for details.",
+      "fr": "Autels de calices, raccourcis avec cartes des zones et drapeaux de quêtes des PNJ, emplacements de personnage (copier, déplacer, modifier dans une 2e fenêtre, supprimer, infos), éditeur hexa, catalogue Research et effets personnalisés. Détails dans la release GitHub.",
+      "it": "Altari dei calici, scorciatoie con mappe delle zone e flag delle missioni dei PNG, slot dei personaggi (copia, sposta, modifica in una seconda finestra, elimina, informazioni), editor esadecimale, catalogo Ricerca ed effetti personalizzati. Dettagli nella release su GitHub.",
+      "de": "Kelchaltäre, Abkürzungen mit Gebietskarten und NPC-Quest-Flags, Charakterplätze (kopieren, verschieben, in einem zweiten Fenster bearbeiten, löschen, Infos), Hex-Editor, Forschungskatalog und eigene Effekte. Details im GitHub-Release.",
+      "es": "Altares de cálices, atajos con mapas de las zonas y banderas de misiones de PNJ, espacios de personaje (copiar, mover, editar en una segunda ventana, eliminar, información), editor hexadecimal, catálogo de Investigación y efectos personalizados. Detalles en la versión de GitHub.",
+      "nl": "Kelkaltaren, kortere routes met gebiedskaarten en NPC-missievlaggen, personageplekken (kopiëren, verplaatsen, bewerken in een tweede venster, verwijderen, info), hex-editor, onderzoekscatalogus en eigen effecten. Details in de GitHub-release.",
+      "pl": "Ołtarze kielichów, skróty z mapami obszarów i flagi zadań NPC, miejsca postaci (kopiowanie, przenoszenie, edycja w drugim oknie, usuwanie, informacje), edytor szesnastkowy, katalog badań i własne efekty. Szczegóły w wydaniu na GitHubie.",
+      "ru": "Алтари чаш, срезки с картами областей и флаги квестов NPC, слоты персонажей (копирование, перенос, правка во втором окне, удаление, сведения), шестнадцатеричный редактор, каталог исследований и свои эффекты. Подробности в релизе на GitHub.",
+      "da": "Kalkaltre, genveje med områdekort og NPC-opgaveflag, karakterpladser (kopiér, flyt, redigér i et andet vindue, slet, info), hex-editor, forskningskatalog og egne effekter. Detaljer i GitHub-udgivelsen.",
+      "nb": "Kalkaltere, snarveier med områdekart og NPC-oppdragsflagg, karakterplasser (kopier, flytt, rediger i et nytt vindu, slett, info), hex-redigerer, forskningskatalog og egne effekter. Detaljer i GitHub-utgivelsen.",
+      "fi": "Maljojen alttarit, oikotiet alueiden kartoilla ja NPC-tehtävien liput, hahmopaikat (kopioi, siirrä, muokkaa toisessa ikkunassa, poista, tiedot), heksaeditori, tutkimusluettelo ja omat efektit. Tiedot GitHub-julkaisussa.",
+      "sv": "Bägaraltare, genvägar med områdeskartor och NPC-uppdragsflaggor, karaktärsplatser (kopiera, flytta, redigera i ett andra fönster, ta bort, info), hexredigerare, forskningskatalog och egna effekter. Detaljer i GitHub-utgåvan.",
+      "tr": "Kadeh sunakları, bölge haritalı kestirmeler ve NPC görev bayrakları, karakter yuvaları (kopyala, taşı, ikinci pencerede düzenle, sil, bilgi), onaltılık düzenleyici, araştırma kataloğu ve özel efektler. Ayrıntılar GitHub sürümünde.",
+      "pt-PT": "Altares de cálices, atalhos com mapas das zonas e sinalizadores de missões de NPC, espaços de personagem (copiar, mover, editar numa segunda janela, eliminar, informações), editor hexadecimal, catálogo de Investigação e efeitos personalizados. Detalhes na versão do GitHub."
     }
   }
 }

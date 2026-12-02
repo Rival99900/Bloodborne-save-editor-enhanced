@@ -376,7 +376,11 @@ test("research", async ({ page }) => {
   await wait(page, 900);
   await point(page, page.locator(".research-catalog__row").nth(2));
   await wait(page, 700);
-  await point(page, page.locator(".chalices__crash input"));
+  await point(page, page.locator(".chalices__chip").nth(2));
+  await wait(page, 800);
+  await point(page, page.locator(".research-catalog__row").nth(1));
+  await wait(page, 600);
+  await point(page, page.locator("#confirmReplace"));
   await wait(page, 1500);
   await rec.save("research");
 });

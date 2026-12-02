@@ -2,6 +2,54 @@
 
 Generated from `.github/release-notes` by `npm run changelog`: edit the release notes, not this file.
 
+## v0.8.0
+
+World pages (chalice altars, shortcuts, NPC quest flags), character slots with copy, move, edit and delete, a hex editor, a Research catalogue and personal custom effects, in English and the 13 translated languages.
+
+> After editing, re-encrypt the whole save folder before putting it back on the console: with Apollo Save Tool, a resigning Discord bot or [garlicsaves.com](https://garlicsaves.com/).
+
+### Additions
+
+- **World → Chalices**: the six altars of the Hunter's Dream read from the save. Put any of the 458 catalogued dungeons on an altar, search by glyph or reward (Uncanny, Lost, Gems, Echoes, materials), keep favorites and check a typed glyph against the catalogue. The 145 research maps reported to crash stay hidden behind a confirmation. Catalogue from [Argagaes' bloodborne-save-editor-tool](https://github.com/Argagaes/bloodborne-save-editor-tool).
+- **World → Shortcuts**: 65 doors, levers and lifts in 14 areas, opened or locked one by one or by area, applied with **Confirm**. Clicking an area title shows its map with every shortcut open or locked (maps rendered by Yharnam Together with Argagaes' tool).
+- **World → NPCs**: the quest flags of 24 characters (486 flags) read from the save, with sections, research notes and search. Writing needs an explicit unlock and goes through **Confirm** and the undo history.
+- **Tools → Character copy**: every slot of `userdata0010` with its name and level.
+  - An empty slot: **copy** the open character into it.
+  - An occupied slot: **Information** (level, attributes, Inventory and Storage with pictures, bosses, chalice altars, shortcuts and NPC quests, each counter opening its list), **Move** to an empty slot, **Edit** in a second editor window on its Inventory, and **Delete**.
+  - A dated copy of `userdata0010` is kept before every change, a character file is never overwritten, and a deleted character is only renamed to a `.bak` file.
+- **Tools → Hex editor**: every byte of the save by page, the regions found by the parser in colour, lamps and shortcuts as known fields, hex or text search, and writes of up to 256 bytes checked like the Patch page and kept in the undo history. **View bytes** in the Inventory jumps to the selected item.
+- **Add an item → Research**: 52 items and gestures, 26 Roaming weapons and 24 hair and body parts found in the game files but not obtainable in normal play. Saves that already hold one show its research name.
+- **Custom effects**: effect numbers outside the catalogue are kept and named (1,722 cut effects from Argagaes' 1.09 data), and a personal effect library (number, name, value seen in game, Gem or Rune, test status, notes) with JSON export and import. The Gem/Rune editor and the direct add dialog choose their effect list: game, custom or both.
+- Diagnostics: interface errors are written to `editor.log`, and **Copy diagnostics** is in the file menu.
+- Recent saves: a remove button on each entry.
+
+### Modifications
+
+- The sidebar is grouped (Items, Character, World, Tools); groups fold and the group of the current page stays open.
+- The NPCs entry of the sidebar reads **Quest flags** instead of "Restoration research".
+- One **Experimental** badge (tested in game, inferred, not tested) for the writes that are not fully confirmed.
+- Gem Forge and Rune Forge presets keep custom and cut effects instead of replacing them with **No Effect**.
+- PS4/PS5 over FTP: several Apollo folders are picked from a dropdown.
+- Items without a picture in the game files (cut content) show **?** instead of an empty frame.
+- Chalice rewards use the same variant wording as the items (Uncanny, Lost) in every language.
+- The interface code is split: the 14 languages and the dependencies are in their own files.
+- README: every animation recorded again from the current interface (`npm run readme:record`), a Ko-fi button and the donation links of the people credited.
+- Release notes for every version since v0.1.0 in `.github/release-notes`, and `CHANGELOG.md` built from them.
+
+### Fixes
+
+- Gems screen: changing the shape of a weapon slot showed the old shape again after the save was updated.
+- Inventory and Storage: the **All** view could list its categories in a different order from one save or one edit to the next; it now follows the order of the category buttons. Screen readers announce each entry by its name.
+- Mistranslated item names: Chikage (German), Loran (Danish, Spanish), Isz and Reiterpallasch (Italian), Pthumeru (Finnish), the Yharnam Hunter and Cainhurst sets, Maria Hunter and Eileen in several languages.
+- The v0.5.0 notes had no title, so the changelog showed them under v0.6.0.
+- Long labels no longer overflow: Norwegian sidebar title, Spanish hex offset, long item names in the trophy lists.
+
+### Removals
+
+- The **Not tested** marks, the confirmation checkbox and the "(untested)" label of the Research catalogue: hair and body parts were tested in game; the other records may still not work, as the dialog says.
+- The **Not tested** mark of the NPCs page.
+- Unused images `assets/1.png`, `2.png` and `3.png`; the logo is now `assets/icon.webp`.
+
 ## v0.7.5
 
 Lamps, more bulk actions, Inventory/Storage export and import, infinite Blood Vials and Quicksilver Bullets, a Gem finder and a full save comparison, in English and the 13 translated languages.
@@ -221,7 +269,11 @@ The release workflow also validates catalogs, localized update summaries, patch 
 
 Thanks to [Noxde](https://github.com/Noxde) for the original editor, [Valentino Amato](https://github.com/valentinoamato) for the equipment insertion method and GA-slot correction, and [Bucanero / Damián Parrino](https://github.com/bucanero) for Apollo. Bloodborne patch credits: xdgmods, officialahmed0, krustytoe and XGamerManX. Pinned sources and licensing are recorded in [Apollo provenance](../../src-tauri/resources/patches/NOTICE.md).
 
-### Added
+## v0.5.0
+
+Character presets, before/after comparisons and experimental weapon and armor addition in Inventory and Storage, with English and all 13 translated languages.
+
+### Additions
 
 - Character presets for the nine displayed statistics, with up to 20 named presets stored on the device. Preview the values, load the draft, then Confirm before applying an undoable edit.
 - Before/after comparisons in the revision panel: one overview against the last opened/saved snapshot, accompanied by the timestamped operation log. Item names and effects reuse the existing translation catalogues.
@@ -229,7 +281,7 @@ Thanks to [Noxde](https://github.com/Noxde) for the original editor, [Valentino 
 - English and all 13 existing translations for the new controls and comparison labels; no additional language is introduced.
 - Regression coverage for preset validation, storage failures, immutable comparison history, equipment insertion, shifted offsets and rejection without mutation.
 
-### Changed
+### Modifications
 
 - Flags feedback now uses the application's dark/gold dialogs with keyboard dismissal and focus management.
 - Confirmation dialogs, preset lists and comparison tables wrap long translated text and scroll within their panels.
@@ -237,7 +289,7 @@ Thanks to [Noxde](https://github.com/Noxde) for the original editor, [Valentino 
 - README credits now explicitly acknowledge Valentino Amato.
 - Release packaging preserves the Windows/Linux naming scheme and publishes only after both signed builds succeed.
 
-### Fixed
+### Fixes
 
 - Applied [valentinoamato's GA-slot correction](https://github.com/Noxde/Bloodborne-save-editor/commit/f562c2893a4efdf3b281dc21dc89845c080d8d34) to equipment insertion in both destinations: scan 4096 typed records and replace an 8-byte vacancy with a 60-byte equipment block.
 - Rebuild all shifted offsets and parsed views after insertion so subsequent edits do not use stale positions. Reject invalid sections, exhausted/colliding handles, full destinations and insufficient verified zero padding.
@@ -245,7 +297,7 @@ Thanks to [Noxde](https://github.com/Noxde) for the original editor, [Valentino 
 - Corrected Chalice filtering in the Add catalogue and removed obsolete instructions that only recommended replacement.
 - Fixed dialog overflow and keyboard focus behavior; comparison values remain stable after subsequent edits.
 
-### Removed or deliberately limited
+### Removals and limits
 
 - Removed native-style Flags feedback and obsolete Add instructions.
 - Removed the old fixed-region overwrite from the experimental equipment path. The upstream debug prints, developer-specific export path and intentional test panic are not included.
@@ -291,7 +343,7 @@ This release focuses on safer decrypted-save handling, clearer progression track
 
 > Use only decrypted copies of your saves. Keep the automatic `.bak` and an independent backup until the edited character has loaded successfully in-game.
 
-### Added
+### Additions
 
 - Extended validation for runtime Gem/Rune names and notes, empty translations, and known English fragments across all 13 translated locales.
 - Maintainable translated labels for 3,662 distinct Gem/Rune effects across 68 source families, with checks preserving source signs, numeric values, percentages and internal levels.
@@ -314,7 +366,7 @@ This release focuses on safer decrypted-save handling, clearer progression track
 - Automated tagged-source validation in GitHub Actions before release packaging.
 - Automated `SHA256SUMS.txt` generation for the Windows installer and Linux AppImage.
 
-### Changed
+### Modifications
 
 - Inventory and Storage free-slot counts use matching compact search headers, with controls aligned near Favorites. Gem/Rune capacity panels have been removed from navigation to restore direct access to the tabs.
 - Teleport menus use non-selectable category headings followed by their destinations; repeated category/area text is removed from each destination. Keyboard navigation selects destinations only.
@@ -339,7 +391,7 @@ This release focuses on safer decrypted-save handling, clearer progression track
 - GitHub Actions continue to produce signed Windows NSIS and Ubuntu/Linux AppImage bundles using the established asset-name pattern.
 - The combined updater manifest continues to publish Windows and Linux URLs with their embedded signature contents.
 
-### Fixed
+### Fixes
 
 - Corrected weapon names, uncanny/lost/bloody variants, mixed English item/armor/chalice terminology, and inconsistent names between numbered tiers in all 13 translated locales.
 - Corrected residual English effect abbreviations, malformed hidden-effect labels and duplicate signs such as `++` and `--`; effect values and save identifiers remain canonical.
@@ -353,7 +405,7 @@ This release focuses on safer decrypted-save handling, clearer progression track
 - Search and favorites buttons no longer accidentally change the selected inventory category.
 - The four Rust helpers used only by unit tests (`get_slot_mut`, `get_article_mut`, `get_equipped_upgrade_mut`, and `get_upgrade_mut`) are compiled under `#[cfg(test)]`, removing their production `dead_code` warnings without suppressing unrelated warnings.
 
-### Removed or deliberately disabled
+### Removals and limits
 
 - Duplicate Inventory/Storage capacity entries in the scrolling sidebar.
 - Repeated category text in teleport options and the unused English-only search helper.
@@ -388,3 +440,90 @@ The release workflow validates catalog/localization coverage, builds the product
 ### Updating an existing installation
 
 This publication replaces the earlier v0.4.0 packages with the corrected build while retaining version 0.4.0 and the established asset names. Installations older than v0.4.0 can use the built-in updater. If v0.4.0 is already installed, download and reinstall the refreshed Windows installer or replace the Linux AppImage: the updater does not treat the same version number as a newer release.
+
+## v0.3.0
+
+Gem and Rune names, descriptions and effects in the language of the interface, stable Gem and Rune artwork, a safer face import, and signed Windows and Linux packages with automatic updates.
+
+> Work on a decrypted copy of your save, keep the generated `.bak` backup and test the edited save offline before replacing a working one.
+
+### Additions
+
+- Gem and Rune thumbnails in the language of the interface for the 13 translated languages: names, descriptions, shapes (Circle, Radial, Triangle, Waning, Droplet, Oath), Damp, Abyssal, Cursed and unique families, and the alternate **Lake** Rune descriptions.
+- The Rune editor's preset list uses the translated Rune Forge names (73 built-in presets).
+- `exampleFaces/`: eight valid face-data files (one 235-byte appearance block each, no personal data) with a README for **Character → Import face**.
+- Signed x64 **AppImage** for Ubuntu/Linux next to the Windows installer. The updater manifest lists both signed packages and is served from the `main` branch.
+
+### Modifications
+
+- Gem and Rune artwork is chosen from the effect data, not from the translated text: changing language can no longer change an icon, a category or a Gem colour. A Gem with a Rune-origin effect uses the Rune artwork, and the reverse.
+- Translations only change displayed text; effect identifiers and saved bytes are untouched.
+
+### Fixes
+
+- Duplicate or contradictory signs such as `++18.8%` are shown as `+18.8%`.
+- Remaining English fragments in composed names (**Tempering**, **Bloodtinge**, **Gold Blood Gem**…) are translated.
+- Face import is cancelled and the save restored if it would change Max HP, Stamina or any other statistic. An accepted import shows a confirmation; an invalid file still shows an error.
+
+## v0.2.0
+
+A safer and more complete editor: hardened save loading, direct addition of items and equipment, a unified dark interface, more languages and keyboard shortcuts.
+
+> Always keep an independent copy of your decrypted save and the automatic `.bak` backup until you have checked the result in game.
+
+### Additions
+
+- Direct addition of compatible items, key items, chalices, Gems, Runes, weapons and armor. Weapon and armor addition reserves its space explicitly, so existing equipment data is never reused; Lost and Uncanny variants keep their identity.
+- Character page: identity, playtime, coordinates, teleport destinations, appearance import and export, Isz correction, Blood Echoes and Insight.
+- Undo and Redo synchronised with the save, so a restored change also refreshes the editor.
+- Keyboard shortcuts: **Ctrl+O** open, **Ctrl+S** save, **Ctrl+Z** / **Ctrl+Y** (or **Ctrl+Shift+Z**) undo and redo, **Ctrl** + **+**, **-**, **0** zoom. **Ctrl+R** no longer reloads the window.
+- English and 23 other interface languages; dialogs, forge controls, presets, save messages and every page reviewed for leftover English text.
+- Compact or comfortable density for long translated labels.
+
+### Modifications
+
+- Save loading: file size, offsets, sections and derived ranges are checked before parsing. Truncated, incomplete or unsupported data is refused with a clear error instead of closing the application, and the error detail is shown in the opening dialog.
+- A failed import leaves the open save, its history and its file name untouched.
+- The `.bak` backup is written only after a save has passed the whole check, so a refused file leaves no misleading backup.
+- Blood Echoes are limited to the game maximum of **999,999,999** and Insight to **99**; the other numeric fields still accept up to **2,000,000,000**.
+- One dark interface for selectors, dialogs, status messages, the save confirmation, the revision history and the inventory tools; long lists scroll inside their panel and the Add dialog keeps its buttons visible.
+- The Rune editor starts on the neutral **Select a rune preset** placeholder.
+
+### Fixes
+
+- Malformed coordinates, stats, flags, user name or playtime no longer crash the application; any unexpected parser failure becomes a clean import error.
+- **Reset** in Character and Stats restores the values of the open save without adding a change, and confirming unchanged values no longer marks the save as edited.
+- Rune-origin effects stay visible in Gem contexts with their description and preview.
+- Previews of the interface outside the desktop window no longer show a black screen.
+
+## v0.1.0
+
+First public release of the enhanced editor, built on [Noxde's Bloodborne Save Editor](https://github.com/Noxde/Bloodborne-save-editor): Gem Forge and Rune Forge, a reworked Gem and Rune editor, a safer save flow and signed updates.
+
+> Edit only decrypted saves. Keep the automatic `.bak` backup until the edited character has been tested in game, and avoid using modified saves online.
+
+### Additions
+
+- **Gem Forge**: validated built-in effect presets (attack, elemental, recovery and experimental loadouts) and a six-slot custom-set builder. Selected effects are checked against the embedded catalogue before a change is confirmed.
+- **Rune Forge**: built-in Caryll Rune presets, a six-slot custom builder and reliable Rune previews.
+- **My presets**: one personal library shared by Gem Forge and Rune Forge. A preset saved in one can be loaded in the other; the destination keeps a valid Shape or Type. Older personal Gem and Rune presets are moved into the shared library.
+- **Ctrl+O** opens a save and **Ctrl+S** saves it. Closing an edited save asks what to do with the unsaved changes.
+- Signed Windows NSIS installer and a built-in updater that checks every package against the public signing key before installing it.
+
+### Modifications
+
+- Gem and Rune editor: bounded effect panels, reliable scrolling, visible actions and a layout that fits smaller windows.
+- The Shape selector of Blood Gems and the Type selector of Caryll Runes show the stored value, whether it is saved as a number or a label; their menus stay as wide as the field.
+- Forge controls (tabs, categories, preset actions, custom sets, **Load custom set into draft**) use compact, readable buttons instead of the large in-game typography.
+- The Add item dialog has a close button, Escape, search and a list that scrolls inside the dialog.
+- Stats accept values up to **2,000,000,000**.
+- Flags have clearer descriptions, expandable details, a confirmation before they are applied and lighter scrolling.
+- Releases are published under **Rival99900**; the updater manifest and signature are kept outside the release assets.
+
+### Fixes
+
+- Applying a preset fills the six slots of the draft, with **No Effect** where needed, and Confirm writes the whole draft.
+- Gem slots holding a Rune-origin effect keep their effect and preview instead of losing them.
+- Effect text, dividers, actions and dialogs stay inside the editor workspace.
+- **Close without saving** really closes the application.
+- Confirmation errors are shown in the editor instead of failing silently; saving keeps the `.bak` backup.

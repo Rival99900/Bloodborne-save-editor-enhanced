@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import PageShell from "../../components/PageShell";
-import ExperimentalBadge, { ExperimentalNotice } from "../../components/ExperimentalBadge";
+import { ExperimentalNotice } from "../../components/ExperimentalBadge";
 import { SaveContext } from "../../context/context";
 import { useLocalization } from "../../i18n/localization";
 import "./npcs.css";
@@ -205,7 +205,6 @@ function Npcs() {
           </p>
         ) : (
           <p className="tools-note">
-            <ExperimentalBadge level="untested" compact />{" "}
             {changes.length
               ? t("shortcuts.pending", { count: changes.length })
               : t("npcs.compareHint")}{" "}

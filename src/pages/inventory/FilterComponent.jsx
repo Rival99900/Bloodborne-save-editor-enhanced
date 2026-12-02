@@ -64,7 +64,11 @@ function FilterComponent({
     const categoryItems =
       selectedFilter !== "0" && selectedFilter !== 0
         ? (all[FILTERS[Number(selectedFilter) - 1]] ?? [])
-        : Object.values(all).flat();
+        : // The save lists its categories in no fixed order: show them in the
+          // order of the category buttons so the list never reshuffles.
+          [...FILTERS, ...Object.keys(all).filter((key) => !FILTERS.includes(key))].flatMap(
+            (key) => all[key] ?? [],
+          );
     const normalizedQuery = normalizeSearch(searchQuery);
 
     return categoryItems.filter((item) => {

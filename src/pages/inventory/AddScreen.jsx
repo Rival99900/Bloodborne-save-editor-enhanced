@@ -50,7 +50,6 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
   const isEquipment = ["weapon", "armor"].includes(catalog);
   const isUpgrade = ["gem", "rune"].includes(catalog);
   const isResearch = catalog === "research";
-  const [researchAccepted, setResearchAccepted] = useState(false);
   const isDirectUpgradeUnavailable = isUpgrade && hasDirectUpgradeCapacity === false;
   const upgradeShapeOptions = useMemo(
     () =>
@@ -123,7 +122,6 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
   function resetCatalog(nextCatalog) {
     setCatalog(nextCatalog);
     setSelected(null);
-    setResearchAccepted(false);
     setError("");
     setEffects(Array(6).fill(null));
     setShape(nextCatalog === "rune" ? "-" : "Radial");
@@ -144,7 +142,7 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
     try {
       setIsSubmitting(true);
       if (isResearch) {
-        if (!selected || !researchAccepted) return;
+        if (!selected) return;
         const editedSave =
           selected.family === "items"
             ? await setSave(t("revision.itemAdded"), () =>
@@ -230,7 +228,7 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
   const canConfirm = isUpgrade
     ? effects[0] != null
     : isResearch
-      ? selected != null && researchAccepted
+      ? selected != null
       : selected != null;
 
   return (
@@ -355,14 +353,6 @@ function AddScreen({ type = "item", setAddScreen, isStorage }) {
             <section className="inventory-dialog__standard-content">
               <p className="inventory-dialog__notice">{t("inventory.researchNotice")}</p>
               <ResearchCatalog selected={selected} onSelect={setSelected} />
-              <label className="chalices__crash">
-                <input
-                  type="checkbox"
-                  checked={researchAccepted}
-                  onChange={(event) => setResearchAccepted(event.target.checked)}
-                />
-                {t("inventory.researchAccept")}
-              </label>
             </section>
           ) : (
             <section className="inventory-dialog__standard-content">

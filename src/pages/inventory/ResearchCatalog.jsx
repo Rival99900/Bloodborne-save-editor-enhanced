@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import ExperimentalBadge from "../../components/ExperimentalBadge";
 import { useLocalization } from "../../i18n/localization";
 
 const FAMILIES = ["items", "weapons", "armors"];
@@ -67,7 +66,6 @@ function ResearchCatalog({ selected, onSelect }) {
                 <code>{entry.id}</code>
                 <span>{entry.name}</span>
                 <small>{entry.kind}</small>
-                <ExperimentalBadge level="untested" compact />
               </button>
             </li>
           );
