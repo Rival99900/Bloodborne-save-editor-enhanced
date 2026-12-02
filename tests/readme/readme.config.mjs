@@ -21,7 +21,7 @@ export default defineConfig({
       : {},
   },
   webServer: {
-    command: "npx vite --port 5181 --strictPort",
+    command: "npx vite --host 127.0.0.1 --port 5181 --strictPort",
     cwd: "../..",
     url: "http://127.0.0.1:5181",
     reuseExistingServer: true,

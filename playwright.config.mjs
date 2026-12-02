@@ -16,9 +16,11 @@ export default defineConfig({
       : {},
   },
   webServer: {
-    command: "npx vite --port 5180 --strictPort",
+    // Bind IPv4 explicitly: on the CI runners "localhost" resolves to ::1 and the
+    // check on 127.0.0.1 then waits forever.
+    command: "npx vite --host 127.0.0.1 --port 5180 --strictPort",
     url: "http://127.0.0.1:5180",
     reuseExistingServer: true,
-    timeout: 60_000,
+    timeout: 120_000,
   },
 });
