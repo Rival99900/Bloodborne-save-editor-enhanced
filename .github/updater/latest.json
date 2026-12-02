@@ -1,39 +1,39 @@
 {
-  "version": "0.7.5",
-  "notes": "Lamp control, infinite Blood Vials and Quicksilver Bullets, Gem slot bulk actions, Inventory/Storage export and import (with Gems), Gem finder, full save comparison and faster save loading. See the GitHub release for details.",
+  "version": "0.8.0",
+  "notes": "Chalice altars, shortcuts with area maps and NPC quest flags, character slots (copy, move, edit in a second window, delete, information), a hex editor, the Research catalogue and personal custom effects. See the GitHub release for details.",
   "localized_notes": {
-    "en": "Lamp control, infinite Blood Vials and Quicksilver Bullets, Gem slot bulk actions, Inventory/Storage export and import (with Gems), Gem finder, full save comparison and faster save loading. See the GitHub release for details.",
-    "fr": "Contrôle des lanternes, fioles et balles infinies, ouverture groupée des emplacements de gemmes, export et import de l’Inventaire et du Stockage (avec gemmes), recherche de gemmes, comparaison complète et chargement plus rapide. Détails dans la release GitHub.",
-    "it": "Controllo delle lanterne, fiale e proiettili infiniti, apertura di gruppo degli slot gemme, esportazione e importazione di Inventario e Deposito (con gemme), ricerca gemme, confronto completo e caricamento più rapido. Dettagli nella release su GitHub.",
-    "de": "Laternensteuerung, unendliche Phiolen und Kugeln, Sammelöffnung der Edelsteinplätze, Export und Import von Inventar und Lager (mit Edelsteinen), Edelsteinsuche, vollständiger Vergleich und schnelleres Laden. Details im GitHub-Release.",
-    "es": "Control de faroles, viales y balas infinitos, apertura en bloque de huecos de gemas, exportación e importación del Inventario y el Almacén (con gemas), buscador de gemas, comparación completa y carga más rápida. Detalles en la versión de GitHub.",
-    "nl": "Lantaarnbeheer, oneindige flacons en kogels, edelsteensleuven in bulk openen, export en import van Inventaris en Opslag (met edelstenen), edelsteenzoeker, volledige vergelijking en sneller laden. Details in de GitHub-release.",
-    "pl": "Sterowanie latarniami, nieskończone fiolki i kule, zbiorcze otwieranie gniazd klejnotów, eksport i import ekwipunku oraz magazynu (z klejnotami), wyszukiwarka klejnotów, pełne porównanie i szybsze wczytywanie. Szczegóły w wydaniu na GitHubie.",
-    "ru": "Управление фонарями, бесконечные флаконы и пули, групповое открытие ячеек самоцветов, экспорт и импорт инвентаря и хранилища (с самоцветами), поиск самоцветов, полное сравнение и более быстрая загрузка. Подробности в релизе на GitHub.",
-    "da": "Lanternestyring, uendelige ampuller og kugler, åbning af ædelstenspladser i bulk, eksport og import af inventar og lager (med ædelsten), ædelstenssøgning, fuld sammenligning og hurtigere indlæsning. Detaljer i GitHub-udgivelsen.",
-    "nb": "Lyktekontroll, uendelige ampuller og kuler, åpning av edelsteinsplasser samlet, eksport og import av inventar og lager (med edelsteiner), edelsteinsøk, full sammenligning og raskere lasting. Detaljer i GitHub-utgivelsen.",
-    "fi": "Lyhtyjen hallinta, loputtomat ampullit ja luodit, jalokivipaikkojen avaus kerralla, varusteiden ja varaston vienti ja tuonti (jalokivineen), jalokivihaku, täysi vertailu ja nopeampi lataus. Lisätiedot GitHub-julkaisussa.",
-    "sv": "Lyktstyrning, oändliga ampuller och kulor, öppning av ädelstensplatser i bulk, export och import av inventarium och förråd (med ädelstenar), ädelstenssök, fullständig jämförelse och snabbare inläsning. Detaljer i GitHub-utgåvan.",
-    "tr": "Fener kontrolü, sonsuz şişe ve mermi, mücevher yuvalarını toplu açma, envanter ve depo dışa/içe aktarma (mücevherlerle), mücevher arama, tam karşılaştırma ve daha hızlı yükleme. Ayrıntılar GitHub sürümünde.",
-    "pt-PT": "Controlo de lanternas, frascos e balas infinitos, abertura em massa de ranhuras de gemas, exportação e importação do Inventário e do Armazém (com gemas), pesquisa de gemas, comparação completa e carregamento mais rápido. Detalhes na versão do GitHub."
+    "en": "Chalice altars, shortcuts with area maps and NPC quest flags, character slots (copy, move, edit in a second window, delete, information), a hex editor, the Research catalogue and personal custom effects. See the GitHub release for details.",
+    "fr": "Autels de calices, raccourcis avec cartes des zones et drapeaux de quêtes des PNJ, emplacements de personnage (copier, déplacer, modifier dans une 2e fenêtre, supprimer, infos), éditeur hexa, catalogue Research et effets personnalisés. Détails dans la release GitHub.",
+    "it": "Altari dei calici, scorciatoie con mappe delle zone e flag delle missioni dei PNG, slot dei personaggi (copia, sposta, modifica in una seconda finestra, elimina, informazioni), editor esadecimale, catalogo Ricerca ed effetti personalizzati. Dettagli nella release su GitHub.",
+    "de": "Kelchaltäre, Abkürzungen mit Gebietskarten und NPC-Quest-Flags, Charakterplätze (kopieren, verschieben, in einem zweiten Fenster bearbeiten, löschen, Infos), Hex-Editor, Forschungskatalog und eigene Effekte. Details im GitHub-Release.",
+    "es": "Altares de cálices, atajos con mapas de las zonas y banderas de misiones de PNJ, espacios de personaje (copiar, mover, editar en una segunda ventana, eliminar, información), editor hexadecimal, catálogo de Investigación y efectos personalizados. Detalles en la versión de GitHub.",
+    "nl": "Kelkaltaren, kortere routes met gebiedskaarten en NPC-missievlaggen, personageplekken (kopiëren, verplaatsen, bewerken in een tweede venster, verwijderen, info), hex-editor, onderzoekscatalogus en eigen effecten. Details in de GitHub-release.",
+    "pl": "Ołtarze kielichów, skróty z mapami obszarów i flagi zadań NPC, miejsca postaci (kopiowanie, przenoszenie, edycja w drugim oknie, usuwanie, informacje), edytor szesnastkowy, katalog badań i własne efekty. Szczegóły w wydaniu na GitHubie.",
+    "ru": "Алтари чаш, срезки с картами областей и флаги квестов NPC, слоты персонажей (копирование, перенос, правка во втором окне, удаление, сведения), шестнадцатеричный редактор, каталог исследований и свои эффекты. Подробности в релизе на GitHub.",
+    "da": "Kalkaltre, genveje med områdekort og NPC-opgaveflag, karakterpladser (kopiér, flyt, redigér i et andet vindue, slet, info), hex-editor, forskningskatalog og egne effekter. Detaljer i GitHub-udgivelsen.",
+    "nb": "Kalkaltere, snarveier med områdekart og NPC-oppdragsflagg, karakterplasser (kopier, flytt, rediger i et nytt vindu, slett, info), hex-redigerer, forskningskatalog og egne effekter. Detaljer i GitHub-utgivelsen.",
+    "fi": "Maljojen alttarit, oikotiet alueiden kartoilla ja NPC-tehtävien liput, hahmopaikat (kopioi, siirrä, muokkaa toisessa ikkunassa, poista, tiedot), heksaeditori, tutkimusluettelo ja omat efektit. Tiedot GitHub-julkaisussa.",
+    "sv": "Bägaraltare, genvägar med områdeskartor och NPC-uppdragsflaggor, karaktärsplatser (kopiera, flytta, redigera i ett andra fönster, ta bort, info), hexredigerare, forskningskatalog och egna effekter. Detaljer i GitHub-utgåvan.",
+    "tr": "Kadeh sunakları, bölge haritalı kestirmeler ve NPC görev bayrakları, karakter yuvaları (kopyala, taşı, ikinci pencerede düzenle, sil, bilgi), onaltılık düzenleyici, araştırma kataloğu ve özel efektler. Ayrıntılar GitHub sürümünde.",
+    "pt-PT": "Altares de cálices, atalhos com mapas das zonas e sinalizadores de missões de NPC, espaços de personagem (copiar, mover, editar numa segunda janela, eliminar, informações), editor hexadecimal, catálogo de Investigação e efeitos personalizados. Detalhes na versão do GitHub."
   },
-  "pub_date": "2026-11-20T22:02:26Z",
+  "pub_date": "2026-12-02T19:42:21Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/Rival99900/Bloodborne-save-editor-enhanced/releases/download/v0.7.5/Bloodborne_Save_Editor_Enhanced_0.7.5_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEY1UXFjNXBvemJrTnhnWUJRYjMwYTBsQTIvZW1MaWIrU0tWTFl2bVBjandhSm94bnJtemxrZlBBN2N0NGZIK0xYc3IvZHdqQk1lK2JTNDdkSEtHRHpqVklQalhxM2dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1MjEyMDg4CWZpbGU6Qmxvb2Rib3JuZSBTYXZlIEVkaXRvcl8wLjcuNV94NjQtc2V0dXAuZXhlClVWc085M1BaazBkTkJNd3ZRRFVxOEMzQkRWaTRvVXVXQ01kcTZEOWZ0S0J0NWNkeVdCQWJPRUdEZXFXWk85TVNMTWVLL2VKcGJDQ2E3VXZmL1RrL0RRPT0K"
+      "url": "https://github.com/Rival99900/Bloodborne-save-editor-enhanced/releases/download/v0.8.0/Bloodborne_Save_Editor_Enhanced_0.8.0_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEY1UXFjNXBvemFQSVg4UEFpR1JhS1lRN1ZyNU9WQmxFRnJFbkFQWE4vSmF4NFViei9LRWpjQkNTQUNUcW83VkFZdHJMc0o5cHYwS1UxYng3eFZzUUo2UkdhZGdvOEFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MjQwNDg0CWZpbGU6Qmxvb2Rib3JuZSBTYXZlIEVkaXRvcl8wLjguMF94NjQtc2V0dXAuZXhlCngyMGtReCtYczlCSHZ6dlRxVEhXTk91Z3FLWVVwbXdVTnU2ZzFFNHdERkMwYXJiNE53dUhpYnJISUJ5ZXhlMmI0YmNSWkx0QUpWb3UzL1BwSG5NZ0JRPT0K"
     },
     "linux-x86_64": {
-      "url": "https://github.com/Rival99900/Bloodborne-save-editor-enhanced/releases/download/v0.7.5/Bloodborne_Save_Editor_Enhanced_0.7.5_amd64.AppImage",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEY1UXFjNXBvelNZeDNrb0Y2am5OaXN0WGlmUHVEbDdLcjd6YjVhNWVOdzlPRTJYVzl3OGRtM21KZ2NwTUZIZ3pqY05ka1FRYk8xdUpUalZ1T29lKzk5L2NHV1NqV2cwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1MjExOTMxCWZpbGU6Qmxvb2Rib3JuZSBTYXZlIEVkaXRvcl8wLjcuNV9hbWQ2NC5BcHBJbWFnZQp3SGhUSkI1NDBHUWV3L1pjZDFpVHBjazcwa0RXR1ZZM2ZUaDhJTTRCdDlrNWl6blROTGJreTNnTUpPZzE2T2pEblFpSjFOT0dPZ002YXMxc053VTJBQT09Cg=="
+      "url": "https://github.com/Rival99900/Bloodborne-save-editor-enhanced/releases/download/v0.8.0/Bloodborne_Save_Editor_Enhanced_0.8.0_amd64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEY1UXFjNXBvelZ3cHdka1RWcHlnR2pIemgwd2R4RlhiU0UzclBxYkpDdDlyUzYyNGhKcm5ISTBXN29FV0NhanFKYzQrcTVKNjVxRXJxbTZnUHR0N2MzK0NJSmZhMHc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MjQwNDczCWZpbGU6Qmxvb2Rib3JuZSBTYXZlIEVkaXRvcl8wLjguMF9hbWQ2NC5BcHBJbWFnZQpuVWoyd2NhZW42QjljWHVqQWtmM1BKUUozZ3p2cUJBRVk2WVd4TS9NeEVqY1M0VDc1TldIYWpFK0RET3ErbUsvY0pmNVF1bHlDSmZ4YncwMWJBTGNEUT09Cg=="
     },
     "windows-x86_64-nsis": {
-      "url": "https://github.com/Rival99900/Bloodborne-save-editor-enhanced/releases/download/v0.7.5/Bloodborne_Save_Editor_Enhanced_0.7.5_x64-setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEY1UXFjNXBvemJrTnhnWUJRYjMwYTBsQTIvZW1MaWIrU0tWTFl2bVBjandhSm94bnJtemxrZlBBN2N0NGZIK0xYc3IvZHdqQk1lK2JTNDdkSEtHRHpqVklQalhxM2dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1MjEyMDg4CWZpbGU6Qmxvb2Rib3JuZSBTYXZlIEVkaXRvcl8wLjcuNV94NjQtc2V0dXAuZXhlClVWc085M1BaazBkTkJNd3ZRRFVxOEMzQkRWaTRvVXVXQ01kcTZEOWZ0S0J0NWNkeVdCQWJPRUdEZXFXWk85TVNMTWVLL2VKcGJDQ2E3VXZmL1RrL0RRPT0K"
+      "url": "https://github.com/Rival99900/Bloodborne-save-editor-enhanced/releases/download/v0.8.0/Bloodborne_Save_Editor_Enhanced_0.8.0_x64-setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEY1UXFjNXBvemFQSVg4UEFpR1JhS1lRN1ZyNU9WQmxFRnJFbkFQWE4vSmF4NFViei9LRWpjQkNTQUNUcW83VkFZdHJMc0o5cHYwS1UxYng3eFZzUUo2UkdhZGdvOEFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MjQwNDg0CWZpbGU6Qmxvb2Rib3JuZSBTYXZlIEVkaXRvcl8wLjguMF94NjQtc2V0dXAuZXhlCngyMGtReCtYczlCSHZ6dlRxVEhXTk91Z3FLWVVwbXdVTnU2ZzFFNHdERkMwYXJiNE53dUhpYnJISUJ5ZXhlMmI0YmNSWkx0QUpWb3UzL1BwSG5NZ0JRPT0K"
     },
     "windows-x86_64-msi": {
-      "url": "https://github.com/Rival99900/Bloodborne-save-editor-enhanced/releases/download/v0.7.5/Bloodborne_Save_Editor_Enhanced_0.7.5_x64.msi",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEY1UXFjNXBvemZyc1dBTVNBZXhVVWd0SnJLaFhMdUdHV0RpVnppekxTZ3ZpMXhLSlZmenhteXpkTXBlcnZVV1RsdEczYjJFQVdUaDRoby9kSDNCUmMvV1p0VTVmbWdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1MjEyMDg4CWZpbGU6Qmxvb2Rib3JuZSBTYXZlIEVkaXRvcl8wLjcuNV94NjRfZW4tVVMubXNpClRVR09EWjAxQSs1YzNDKzVyelA2R1pNS2RGbFZ3YkhiYytDY1g3cDh5MHZiREorM2N2STEzTm03VHZDUXkwLzRkNS9wSVhkZ2NwcUNiMXROWkZKbkRBPT0K"
+      "url": "https://github.com/Rival99900/Bloodborne-save-editor-enhanced/releases/download/v0.8.0/Bloodborne_Save_Editor_Enhanced_0.8.0_x64.msi",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEY1UXFjNXBvelo2RS8zYWdIbTZkVmo5NFk5UDRSSmtiUEpCTXoyS1pmS1E1Z3UvaWcrWXpvcytHampDL1FXWDh4NDJ2QXNhWUdkUUZaeDAwYnhWbVE1TnViVVFLTnd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MjQwNDg0CWZpbGU6Qmxvb2Rib3JuZSBTYXZlIEVkaXRvcl8wLjguMF94NjRfZW4tVVMubXNpCmlnMmk5TCt2SjNLSnVLem43TUU2Y2tWZW00S3dUZmVMNnpydU5adzhyZE0veFFUSXhrSE9qaGhzS1djcG9TUDljcmpTL1kyTGtPb1oveGhacDNad0JnPT0K"
     }
   }
 }
