@@ -253,7 +253,7 @@ cargo test --all-targets
 
 1. Update the version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json` together, add `.github/release-notes/vX.Y.Z.md` and run `npm run changelog`.
 2. Validate locally with the commands above.
-3. Push to `main` with `[release]` in the commit message: the workflow reads the version from `package.json`, builds, signs and publishes the release. `[refresh]` rebuilds the assets of an existing release.
+3. Push to `main` with `[release]` in the commit message: the workflow reads the version from `package.json`, builds, signs and publishes the release. `[refresh]` rebuilds the assets of an existing release. If a push does not start the workflow, run **Publish signed desktop release** by hand with the tag and **New release** checked.
 
 The workflow requires these repository secrets:
 

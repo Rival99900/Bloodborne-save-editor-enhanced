@@ -10,9 +10,14 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing version tag to build and publish (for example v0.7.0)"
+        description: "Version tag to build and publish (for example v0.7.0)"
         required: true
         type: string
+      new_release:
+        description: "New release: build the selected branch; the tag is created with the release (must match package.json)"
+        required: false
+        default: false
+        type: boolean
       refresh_existing:
         description: "Replace the existing packages of this tag from the selected branch (same version)"
         required: false
@@ -35,18 +40,29 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ inputs.tag && !inputs.refresh_existing && inputs.tag || github.sha }}
+          ref: ${{ inputs.tag && !inputs.refresh_existing && !inputs.new_release && inputs.tag || github.sha }}
       - id: version
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
           INPUT_TAG: ${{ inputs.tag }}
           INPUT_REFRESH: ${{ inputs.refresh_existing }}
+          INPUT_NEW: ${{ inputs.new_release }}
         run: |
           tag="v$(node -p 'require("./package.json").version')"
           run=false; refresh=false; ref="$GITHUB_SHA"
           if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             run=true
-            if [ "$INPUT_REFRESH" = "true" ]; then refresh=true; else ref="$INPUT_TAG"; fi
+            if [ "$INPUT_REFRESH" = "true" ]; then
+              refresh=true
+            elif [ "$INPUT_NEW" = "true" ]; then
+              # The tag does not exist yet: the release created from this commit adds it.
+              if [ "$INPUT_TAG" != "$tag" ]; then
+                echo "::error::New release $INPUT_TAG does not match package.json ($tag)." >&2
+                exit 1
+              fi
+            else
+              ref="$INPUT_TAG"
+            fi
             tag="$INPUT_TAG"
           else
             # "[release]", or the older "[release vX.Y.Z]" form for this exact version.
